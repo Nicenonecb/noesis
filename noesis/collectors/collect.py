@@ -124,4 +124,9 @@ def collect(config, source="all", *, replay=False, backfill=None, dry_run=False)
         if config.values['sources']['git'] and source in {'all','git'}:
             with db.transaction():
                 db.reproject()
+        usage_sources = ({'claude_code', 'codex', 'dsh', 'noesis'} if source == 'all'
+                         else ({source} if source in {'claude_code', 'codex', 'dsh'} else set()))
+        if usage_sources:
+            from ..usage import sync_usage
+            sync_usage(config, db, sources=usage_sources, replay=replay, reset=backfill is not None)
     return results

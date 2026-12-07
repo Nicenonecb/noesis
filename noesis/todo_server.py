@@ -10,6 +10,7 @@ import sqlite3
 import subprocess
 import sys
 import threading
+import time
 from urllib.parse import parse_qs, urlsplit
 
 from .config import ConfigError
@@ -17,13 +18,14 @@ from .files import atomic_write
 from .runtime import file_lock
 from .projects import resolve_project
 from .todo import STATUSES, TAGS, change_todo, read_todos
+from .usage import PERIODS, parse_usage_filter, read_usage, try_sync_usage
 from .render.markdown import PLUGINS, BriefingRenderer
 from ._vendor.mistune import create_markdown
 from ._vendor.mistune.plugins.table import table_in_list
 from .todo_page import PAGE
 
 MAX_BODY = 64 * 1024
-DEFAULT_PREFS = {'lang': 'zh', 'view': 'todo', 'folded': ['done'], 'expanded': [], 'widths': {}}
+DEFAULT_PREFS = {'lang': 'zh', 'view': 'todo', 'folded': ['done'], 'expanded': [], 'widths': {}, 'usage_period': '30d'}
 GROUPS = (*STATUSES, 'done_today')
 COLUMNS = ('title', 'tag', 'status', 'cat', 'note', 'folder', 'dur', 'upd', 'crt', 'parent')
 DAY = re.compile(r'\d{4}-\d{2}-\d{2}')
@@ -63,6 +65,7 @@ class Board:
         self.port = port
         self.token = secrets.token_urlsafe(24)
         self._projects = {}
+        self._last_usage_sync = 0.0
 
     @property
     def url(self):
@@ -106,6 +109,16 @@ class Board:
         text = WIKILINK.sub(lambda match: '📎 ' + (match.group(2) or Path(match.group(1)).stem), text)
         return {'date': day, 'html': render_daily(text)}
 
+    def usage(self, params, *, force_sync=False):
+        period = params.get('period', ['30d'])[0]
+        day = params.get('day', [''])[0] or None
+        source = params.get('source', ['all'])[0]
+        parse_usage_filter(period, day, source)
+        if force_sync or params.get('sync', ['0'])[0] == '1' or (time.monotonic() - self._last_usage_sync >= 15.0):
+            if try_sync_usage(self.config)[0]:
+                self._last_usage_sync = time.monotonic()
+        return read_usage(self.config, period=period, day=day, source=source)
+
     def prefs(self):
         path = self.config.root / 'ui.json'
         stored = json.loads(path.read_text()) if path.exists() else {}
@@ -113,7 +126,8 @@ class Board:
 
     def save_prefs(self, changes):
         """Interface choices live in the data dir: the app's loopback origin changes port every launch."""
-        checks = {'lang': lambda v: v in ('zh', 'en'), 'view': lambda v: v in ('todo', 'daily', 'settings'),
+        checks = {'lang': lambda v: v in ('zh', 'en'), 'view': lambda v: v in ('todo', 'daily', 'usage', 'settings'),
+                  'usage_period': lambda v: v in PERIODS,
                   'folded': lambda v: isinstance(v, list) and set(v) <= set(GROUPS),
                   'expanded': lambda v: isinstance(v, list) and len(v) <= 500
                   and all(isinstance(i, str) and len(i) <= 32 for i in v),
@@ -161,6 +175,10 @@ class Board:
                 result = {'days': self.daily_days()}
             elif method == 'GET' and parsed.path.startswith('/api/daily/'):
                 result = self.daily(parsed.path.rsplit('/', 1)[1])
+            elif route == ('GET', '/api/usage'):
+                result = self.usage(parse_qs(parsed.query))
+            elif route == ('POST', '/api/usage/sync'):
+                result = self.usage(parse_qs(parsed.query), force_sync=True)
             elif route == ('POST', '/api/todos'):
                 result = change_todo(self.config, 'create', **data)
             elif method == 'PATCH' and parsed.path.startswith('/api/todos/'):

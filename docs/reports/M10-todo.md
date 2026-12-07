@@ -204,6 +204,44 @@
   顶层排序、`Esc` 取消、普通点击编辑）全部通过并目视核对截图；重新运行 `scripts/install.sh` 打包本地应用并验证签名。
 - 未验证：原生 macOS `NOESIS.app` 窗口内的实际拖动手感需重启应用后实机确认。
 
+## AI 额度消耗（模型与 Token 统计）
+
+- `noesis/migrations/v005.py`（schema v5）新增独立 `token_usage` 账本表与时间/模型/来源索引，不混入对话 `events`：
+  - `noesis/usage.py` 使用独立 `token_usage` 游标增量扫描 Codex（`token_usage_record` 及旧版 `token_count` 回退，
+    从 `turn_context` / `thread_settings_applied` 追踪会话内模型切换，跳过 `compacted` 快照防重）、
+    Claude Code（按 `session:message.id` 幂等合并多段流式分片，将 `input_tokens + cache_creation + cache_read`
+    归一化为总输入，且包含 `subagents/` 消耗）、DSH（同时采集含文本与纯工具调用步的 `assistant/message`
+    以及 `compaction/summary` 用量）和 NOESIS 自身 DeepSeek 调用（`briefings/*.json` 与收藏 `organize`）。
+  - `collect`、`digest`、`organize` 执行时自动同步 `token_usage`；`noesis usage` CLI 与桌面服务
+    `GET /api/usage`、`POST /api/usage/sync` 支持 `today`（24 小时）、`7d`、`30d`、`365d`（按月）及单日下钻与来源筛选。
+- `noesis/todo_page.py` 侧边栏新增「额度消耗 / AI Usage」（带今日消耗徽标）：顶部提供来源筛选、
+  `当天 / 近 7 天 / 近 30 天 / 近 365 天` 切换与手动同步；展示 4 张核心指标卡（总 Token 与调用数、输入与缓存命中率、
+  输出与思考推理、日均/主力模型与峰值）、GitHub 提交记录风格 365 天 5 级绿色热力图（支持悬停浮层与点击任意日期下钻至
+  24 小时分布）、按模型堆叠的趋势柱状图，以及模型消耗排行表、客户端来源占比与每日明细列表。
+- 已直接精简：提取 `usage.read_usage` 合并 `todo_server.py` 与 `cli.py` 的只读连接与同步样板；
+  合并 `_parse_codex_record` 中 `session_meta` 与 `turn_context` 的重复 `cwd`/`model` 提取；
+  `db.upsert_token_usage` 直接复用 `TokenUsage.id` 计算主键哈希；移除 `sync_usage` 中会导致部分回填污染完整历史游标的 `start` 截断；
+  去除首屏 `#usage` 启动时的重复请求；提取 `usage._new_totals` / `_add_usage` / `_first_model` 合并 `usage_report` 中
+  3 处重复的 7 字段累加与 7 次 `sum(...)` 扫描，将 `make_noesis_usage` 的时间格式异常收敛到内部，删除 `_sync_noesis` 两处重复捕获与冗余空字典兜底；
+  前端提取 `bindUsageTip` 与 `toggleUsageDay` 合并热力图、趋势柱状图和每日明细列表的重复浮层与日期切换绑定，并清理 `db.py` 未使用导入。
+- Bug（已修复）：
+  1. 初版 `.day-chip` 的 `display: inline-flex` 覆盖了 `[hidden]`，未选单日时标题旁残留空白圆点；已补 `.day-chip[hidden] { display: none }`。
+  2. 初版「当天」模式第 4 张指标卡用 24px 字号展示较长模型名会被截断；已为模型名设专用字号与悬停完整标题。
+  3. 初版 `_sync_noesis` 每次同步都会对已整理的收藏重复执行 `upsert` 写事务；改为跳过已入库 `usage_id`，空闲同步零写事务。
+  4. 初版按单一客户端筛选时 `summary.today_tokens` 只统计当前筛选来源；改为始终返回本机当日全来源总消耗，保证侧边栏徽标一致。
+  5. 补齐 `tests/test_todo.py` 默认偏好断言对 `usage_period` 的校验。
+  6. `read_usage` 与 `Board.usage` 原先在校验 `period` / `day` / `source` 前就执行 `sync_usage` 磁盘扫描，且 `collection.lock` 被其他采集任务占用跳过同步时仍刷新 15 秒节流时间戳；已抽离 `parse_usage_filter` 前置校验，并通过 `try_sync_usage` 仅在实际完成同步后更新节流时间。
+  7. `_sync_dsh` 原先仅捕获 `OSError`，未捕获 `zstd` 子进程超时等 `subprocess.SubprocessError` 及单文件 `sqlite3.Error`，且独立 `reasoningTokens` 在 `total - output` 兜底时会误计入 `input_tokens`；已补齐单文件异常隔离并将独立推理 Token 归入 `output_tokens`。
+  8. `todo_page.py` 的 `loadUsage` 缺少请求序号保护，同步请求与快速切换周期/来源并发时旧响应会覆盖新筛选结果（或同步完成后新筛选仍停留在旧快照）；已增加请求序号与在途同步计数，过期同步完成后自动按当前筛选刷新一次。
+  9. 热力图月份表头固定 `span 3` 在末尾两列（如 53 列网格第 52 列进入新月份）会撑出 CSS Grid 隐式第 54/55 列，导致月份标题与下方周列错位；已将跨度钳制在 `totalCols - col` 内，并为内部横向滚动与窗口失焦补齐浮层关闭、仅对可下钻的按日柱状图显示手型光标。
+  10. Claude Code 与 Codex 缺失消息 ID 时的行号回退键补入 `path.stem`，避免共享 `sessionId` 的多文件（如 `subagents/`）发生行号冲突。
+- Bug：除此之外本轮未发现已证实 bug。
+- 验证：完整测试 **267 passed**（含 `tests/test_usage.py` 覆盖 v4→v5 迁移、Codex 新旧格式防重与切模型、
+  Claude Code 多段与 subagents、DSH 纯工具步/压缩摘要/独立推理 Token 与子进程超时隔离、参数前置校验与锁竞争节流、
+  时区跨日分桶、热力图连续天数、接口鉴权与 CLI）；Node VM JS 语法检查与
+  `git diff --check` 通过；无头 Chrome 1440×1040 核对当天/30天/365天及中英文截图无异常。
+- 未验证：若需在已安装的 `~/Applications/NOESIS.app` 中直接看到新界面，需运行 `scripts/install.sh` 更新本地运行包后实机查看。
+
 ## 已知限制
 
 - 命令行方式下页面需要终端中的 `noesis todo` 进程保持运行；桌面应用无此问题。

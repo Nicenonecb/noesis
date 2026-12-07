@@ -210,6 +210,13 @@ def generate(config, day, *, force=False):
             'focuses': payload['focuses'], 'result': result})
         atomic_write(target, json.dumps(record, ensure_ascii=False, indent=2) + '\n')
         write_briefing(config, record)
+        if mode == 'model':
+            from ..usage import make_noesis_usage
+            usage_item = make_noesis_usage(f"digest:{delivery}:{record['generated_at']}", record['generated_at'],
+                                           response_model or config.values['digest']['model'], usage)
+            if usage_item:
+                with Database(config.db_path) as db, db.transaction():
+                    db.upsert_token_usage([usage_item])
         logger.info('digest day=%s status=%s evidence=%d omitted=%d tokens=%d', day, mode,
                     len(payload['evidence']), payload['omitted_events'], usage.get('total_tokens', 0))
         return {'status': 'generated', 'delivery_day': delivery, 'path': str(target.with_suffix('.html')),

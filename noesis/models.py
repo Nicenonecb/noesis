@@ -15,6 +15,9 @@ SOURCE_KINDS = {
 }
 
 
+USAGE_SOURCES = {"claude_code", "codex", "dsh", "noesis"}
+
+
 def utc_timestamp(value: str | datetime) -> str:
     parsed = datetime.fromisoformat(value.replace("Z", "+00:00")) if isinstance(value, str) else value
     if parsed.tzinfo is None or parsed.utcoffset() is None:
@@ -129,3 +132,40 @@ class SourceStats:
 @dataclass(frozen=True)
 class Stats:
     sources: list[SourceStats]
+
+
+@dataclass(frozen=True)
+class TokenUsage:
+    source: str
+    usage_id: str
+    ts: str
+    model: str
+    session_id: str | None = None
+    project: str | None = None
+    input_tokens: int = 0
+    output_tokens: int = 0
+    cache_read_tokens: int = 0
+    cache_write_tokens: int = 0
+    reasoning_tokens: int = 0
+    total_tokens: int = 0
+
+    def __post_init__(self) -> None:
+        if self.source not in USAGE_SOURCES or not isinstance(self.usage_id, str) or not self.usage_id:
+            raise ValueError("不支持的用量来源或标识。")
+        if not isinstance(self.model, str) or not self.model.strip():
+            raise ValueError("模型名称不能为空。")
+        for key in ("session_id", "project"):
+            value = getattr(self, key)
+            if value is not None and not isinstance(value, str):
+                raise ValueError(f"{key} 必须是字符串或 None。")
+        for key in ("input_tokens", "output_tokens", "cache_read_tokens",
+                    "cache_write_tokens", "reasoning_tokens", "total_tokens"):
+            value = getattr(self, key)
+            if type(value) is not int or value < 0:
+                raise ValueError(f"{key} 必须是非负整数。")
+        object.__setattr__(self, "ts", utc_timestamp(self.ts))
+        object.__setattr__(self, "model", self.model.strip()[:120])
+
+    @property
+    def id(self) -> str:
+        return hashlib.sha1(f"{self.source}|{self.usage_id}".encode("utf-8")).hexdigest()

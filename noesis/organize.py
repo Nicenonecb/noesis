@@ -98,6 +98,11 @@ def _organize_locked(config, identity, force):
                                    'ai': ai, 'ai_status': 'done'}
             meta.pop('ai_error', None)
             db.replace_event(replace(current, title=result['title'], meta=meta))
+            from .usage import make_noesis_usage
+            usage_item = make_noesis_usage(f"organize:{current.id}:{ai['generated_at']}", ai['generated_at'],
+                                           response_model, usage, project=result['project'] or current.project)
+            if usage_item:
+                db.upsert_token_usage([usage_item])
     render_capture(config, identity)
     with run_logger(config) as logger:
         logger.info('capture=%s organize=done tokens=%d tags=%d', identity,

@@ -95,7 +95,7 @@ def test_dsh_backfill_filters_events(tmp_path):
 
 
 def test_v004_migration_preserves_existing_events_and_sessions(tmp_path):
-    from noesis.migrations import v001, v002, v003
+    from noesis.migrations import SCHEMA_VERSION, v001, v002, v003
     path = tmp_path / 'old.sqlite'
     connection = sqlite3.connect(path)
     for migration in (v001, v002, v003):
@@ -108,7 +108,7 @@ def test_v004_migration_preserves_existing_events_and_sessions(tmp_path):
     connection.commit()
     connection.close()
     with Database(path) as db:
-        assert db.connection.execute('PRAGMA user_version').fetchone()[0] == 4
+        assert db.connection.execute('PRAGMA user_version').fetchone()[0] == SCHEMA_VERSION
         assert db.connection.execute('SELECT count(*) FROM events').fetchone()[0] == 1
         assert db.connection.execute('SELECT count(*) FROM sessions').fetchone()[0] == 1
         assert db.connection.execute("SELECT count(*) FROM events_fts WHERE events_fts MATCH 'hello'").fetchone()[0] == 1

@@ -227,7 +227,9 @@ def test_daily_restores_flattened_message_markdown():
 
 def test_prefs_persist_in_data_dir_and_reject_unknown_values(config):
     board = Board(config, 8765)
-    assert json.loads(request(board, 'GET', '/api/prefs')[1]) == {'lang': 'zh', 'view': 'todo', 'folded': ['done'], 'expanded': [], 'widths': {}}
+    assert json.loads(request(board, 'GET', '/api/prefs')[1]) == {
+        'lang': 'zh', 'view': 'todo', 'folded': ['done'], 'expanded': [], 'widths': {}, 'usage_period': '30d',
+    }
     assert request(board, 'PUT', '/api/prefs', {'lang': 'en', 'folded': [], 'widths': {'title': 320}})[0] == 200
     # A new board (new port after an app restart) still sees the saved choices.
     again = Board(config, 9999)
@@ -236,6 +238,7 @@ def test_prefs_persist_in_data_dir_and_reject_unknown_values(config):
     assert request(board, 'PUT', '/api/prefs', {'folded': ['done', 'done_today']})[0] == 200
     assert json.loads(request(again, 'GET', '/api/prefs')[1])['folded'] == ['done', 'done_today']
     for bad in ({'lang': 'fr'}, {'view': 'admin'}, {'folded': ['archived']}, {'expanded': ['x' * 40]}, {'theme': 'dark'},
-                {'widths': {'title': 20}}, {'widths': {'id': 100}}, {'widths': {'tag': 100.5}}, {'widths': []}):
+                {'widths': {'title': 20}}, {'widths': {'id': 100}}, {'widths': {'tag': 100.5}}, {'widths': []},
+                {'usage_period': '90d'}):
         assert request(board, 'PUT', '/api/prefs', bad)[0] == 400
     assert stat.S_IMODE((config.root / 'ui.json').stat().st_mode) == 0o600

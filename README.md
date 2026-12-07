@@ -15,7 +15,8 @@ NOESIS 是面向 macOS 的个人活动记录工具，将散落在对话、代码
 | 截图收藏 | 快捷键收藏窗口或区域，补充备注、网页正文和本地 Vision OCR。 |
 | 中文搜索 | 按关键词检索记录，可限定来源与返回数量。 |
 | 每日日志 | 按项目生成 Markdown 日志，通过后台任务定期采集与整理。 |
-| 桌面应用 | 侧边栏切换待办与日报；待办为多维表格样式，支持标签、分组、子任务和关联文件夹。 |
+| 额度消耗 | 统计 Codex、Claude Code、DSH 与 NOESIS 的模型与 Token 消耗，提供 GitHub 风格 365 天热力图及当天/7天/30天/365天趋势图表。 |
+| 桌面应用 | 侧边栏切换待办、日报与额度消耗；待办为多维表格样式，支持标签、分组、子任务和关联文件夹。 |
 
 采集、搜索、截图 OCR 和日志生成均在本机完成。Python 运行时无第三方依赖需要另行安装；
 Markdown 解析器 Mistune 已随代码打包。
@@ -82,6 +83,10 @@ noesis collect --source codex --backfill all --dry-run
 noesis collect --source git
 noesis collect --source browser_history
 noesis collect --source dsh
+
+# 查看本机 AI 模型与 Token 消耗（支持 today / 7d / 30d / 365d）
+noesis usage --period 30d
+noesis usage --day 2026-12-07
 
 # 管理 Git 仓库与项目归属
 noesis repos list

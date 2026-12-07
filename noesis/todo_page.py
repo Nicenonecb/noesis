@@ -214,6 +214,126 @@ body.dragging .data:not(.drop-inside) .cell.editable:hover { box-shadow: none; }
 .segment { margin-left: auto; display: inline-flex; padding: 2px; background: #f0f1f2; border-radius: 6px; flex: none; }
 .segment button { height: 28px; padding: 0 14px; border-radius: 5px; color: var(--text-2); }
 .segment button.on { background: #fff; color: var(--text); font-weight: 500; box-shadow: 0 1px 2px rgba(31,35,41,.12); }
+
+.top .segment { margin-left: 0; }
+.top .segment button { height: 26px; padding: 0 11px; font-size: 12.5px; }
+.day-chip { display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 10px; border-radius: 13px;
+  background: var(--blue-bg); color: var(--blue); font-size: 12px; font-weight: 500; flex: none; font-variant-numeric: tabular-nums; }
+.day-chip:hover { background: #d0dfff; }
+.day-chip[hidden] { display: none; }
+.usage-wrap { flex: 1; min-height: 0; overflow: auto; padding: 20px 28px 56px; background: #fafbfc; }
+.usage-inner { max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+.u-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 1020px) { .u-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.u-card { background: #fff; border: 1px solid var(--line-2); border-radius: 10px; padding: 14px 16px;
+  box-shadow: 0 1px 2px rgba(31,35,41,.03); display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.u-card .k-label { color: var(--text-2); font-size: 12px; display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.u-card .k-val { font-size: 24px; font-weight: 600; line-height: 1.25; letter-spacing: -.3px; font-variant-numeric: tabular-nums;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.u-card .k-val.model-val { font-size: 16.5px; line-height: 30px; letter-spacing: -.1px; }
+.u-card .k-sub { color: var(--text-3); font-size: 12px; font-variant-numeric: tabular-nums;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.u-panel { background: #fff; border: 1px solid var(--line-2); border-radius: 10px; padding: 16px 20px;
+  box-shadow: 0 1px 2px rgba(31,35,41,.03); min-width: 0; }
+.u-phead { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 16px; margin-bottom: 14px; }
+.u-ptitle { font-size: 14px; font-weight: 600; }
+.u-psub { color: var(--text-3); font-size: 12px; font-variant-numeric: tabular-nums; }
+.u-stats-pills { margin-left: auto; display: flex; align-items: center; flex-wrap: wrap; gap: 8px; font-size: 12px; color: var(--text-2); font-variant-numeric: tabular-nums; }
+.u-stat-pill { padding: 2px 9px; border-radius: 10px; background: var(--bg-hover); }
+.u-stat-pill strong { font-weight: 600; color: var(--text); }
+
+.hm-scroll { overflow-x: auto; padding-bottom: 2px; }
+.hm-grid-wrap { display: flex; flex-direction: column; width: 100%; min-width: 780px; }
+.hm-months { display: grid; grid-template-columns: repeat(var(--hm-cols, 53), minmax(0, 1fr)); gap: 3px;
+  height: 18px; margin-left: 32px; color: var(--text-3); font-size: 11px; }
+.hm-months span { white-space: nowrap; }
+.hm-body { display: flex; align-items: stretch; gap: 6px; }
+.hm-wlabels { width: 26px; flex: none; display: grid; grid-template-rows: repeat(7, 1fr); gap: 3px;
+  color: var(--text-3); font-size: 11px; align-items: center; }
+.hm-weeks { display: grid; grid-template-columns: repeat(var(--hm-cols, 53), minmax(0, 1fr)); gap: 3px; flex: 1; }
+.hm-col { display: grid; grid-template-rows: repeat(7, auto); gap: 3px; }
+.hm-cell { width: 100%; aspect-ratio: 1 / 1; border-radius: 3px; background: #ebedf0; cursor: pointer;
+  box-shadow: inset 0 0 0 1px rgba(27,31,36,.05); transition: transform .08s ease; }
+.hm-cell:hover { transform: scale(1.18); z-index: 2; box-shadow: 0 0 0 1.5px var(--text); }
+.hm-cell.lv-1 { background: #9be9a8; }
+.hm-cell.lv-2 { background: #40c463; }
+.hm-cell.lv-3 { background: #30a14e; }
+.hm-cell.lv-4 { background: #216e39; }
+.hm-cell.out { opacity: .28; cursor: default; pointer-events: none; }
+.hm-cell.future { background: transparent; box-shadow: none; cursor: default; pointer-events: none; }
+.hm-cell.sel { outline: 2px solid var(--blue); outline-offset: 1px; z-index: 2; }
+.hm-foot { display: flex; align-items: center; justify-content: space-between; margin-top: 10px; color: var(--text-3); font-size: 11.5px; }
+.hm-legend { display: inline-flex; align-items: center; gap: 4px; }
+.hm-legend i { display: inline-block; width: 11px; height: 11px; border-radius: 2.5px; box-shadow: inset 0 0 0 1px rgba(27,31,36,.05); }
+
+.u-legend { margin-left: auto; display: flex; flex-wrap: wrap; gap: 6px 12px; font-size: 12px; color: var(--text-2); }
+.u-leg-item { display: inline-flex; align-items: center; gap: 5px; max-width: 220px; }
+.u-dot { width: 9px; height: 9px; border-radius: 50%; flex: none; display: inline-block; }
+.u-chart { position: relative; height: 212px; display: flex; flex-direction: column; padding-top: 6px; }
+.u-plot { position: relative; flex: 1; display: flex; margin-left: 46px; border-bottom: 1px solid var(--line); }
+.u-ylines { position: absolute; inset: 0 0 0 -46px; pointer-events: none; display: flex; flex-direction: column; justify-content: space-between; }
+.u-yline { display: flex; align-items: center; gap: 6px; width: 100%; height: 0; }
+.u-yline span { width: 40px; text-align: right; color: var(--text-3); font-size: 11px; font-variant-numeric: tabular-nums; transform: translateY(-1px); }
+.u-yline i { flex: 1; border-top: 1px dashed var(--line-2); }
+.u-yline:last-child i { border-top-color: transparent; }
+.u-bars { position: relative; z-index: 1; flex: 1; display: flex; align-items: flex-end; gap: 4px; padding: 0 4px; height: 100%; }
+.u-bcol { flex: 1; min-width: 0; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center;
+  border-radius: 4px 4px 0 0; padding: 0 1px; }
+.u-bcol.clickable { cursor: pointer; }
+.u-bcol:hover { background: rgba(51,112,255,.05); }
+.u-bcol.active { background: rgba(51,112,255,.09); }
+.u-bstack { width: 100%; max-width: 34px; display: flex; flex-direction: column-reverse; border-radius: 4px 4px 0 0; overflow: hidden; min-height: 0; }
+.u-bseg { width: 100%; min-height: 1.5px; transition: height .18s ease; }
+.u-xlabels { display: flex; gap: 4px; margin-left: 46px; padding: 6px 4px 0; height: 22px; }
+.u-xlabel { flex: 1; min-width: 0; text-align: center; color: var(--text-3); font-size: 11px; font-variant-numeric: tabular-nums;
+  white-space: nowrap; overflow: visible; }
+
+.u-split { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+@media (max-width: 1040px) { .u-split { grid-template-columns: minmax(0, 1fr); } }
+.u-share-bar { display: flex; height: 10px; border-radius: 5px; overflow: hidden; background: var(--line-2); margin-bottom: 14px; gap: 1px; }
+.u-share-bar i { display: block; height: 100%; min-width: 3px; }
+.u-table { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+.u-table th { text-align: right; color: var(--text-3); font-weight: 500; font-size: 12px; padding: 6px 8px; border-bottom: 1px solid var(--line-2); white-space: nowrap; }
+.u-table th:first-child, .u-table td:first-child { text-align: left; padding-left: 2px; }
+.u-table td { text-align: right; padding: 9px 8px; border-bottom: 1px solid var(--line-2); vertical-align: middle; }
+.u-table tr:last-child td { border-bottom: 0; }
+.u-table tr:hover td { background: #fafbfc; }
+.u-mcell { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.u-mname { font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 230px; }
+.u-src-tag { display: inline-flex; align-items: center; height: 18px; padding: 0 6px; border-radius: 4px;
+  background: var(--bg-hover); color: var(--text-2); font-size: 11px; font-weight: 400; flex: none; }
+.u-subnum { display: block; color: var(--text-3); font-size: 11px; }
+.u-bar-inline { display: flex; align-items: center; justify-content: flex-end; gap: 6px; }
+.u-mini-track { width: 48px; height: 5px; border-radius: 3px; background: var(--line-2); overflow: hidden; flex: none; }
+.u-mini-fill { height: 100%; border-radius: 3px; }
+
+.u-side-stack { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.u-src-row { display: flex; flex-direction: column; gap: 5px; padding: 8px 10px; border-radius: 7px; cursor: pointer; }
+.u-src-row:hover { background: var(--bg-hover); }
+.u-src-row.on { background: var(--blue-bg); }
+.u-src-top { display: flex; align-items: center; justify-content: space-between; font-size: 13px; font-variant-numeric: tabular-nums; }
+.u-src-name { font-weight: 500; display: flex; align-items: center; gap: 6px; }
+.u-src-track { height: 6px; border-radius: 3px; background: var(--line-2); overflow: hidden; }
+.u-src-fill { height: 100%; border-radius: 3px; background: var(--blue); }
+.u-days-list { display: flex; flex-direction: column; max-height: 310px; overflow: auto; }
+.u-day-row { display: flex; align-items: center; gap: 10px; padding: 8px 8px; border-bottom: 1px solid var(--line-2);
+  font-size: 12.5px; font-variant-numeric: tabular-nums; cursor: pointer; border-radius: 5px; }
+.u-day-row:last-child { border-bottom: 0; }
+.u-day-row:hover { background: var(--bg-hover); }
+.u-day-row.on { background: var(--blue-bg); color: var(--blue); }
+.u-day-date { font-weight: 500; width: 84px; flex: none; }
+.u-day-models { flex: 1; min-width: 0; color: var(--text-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; }
+.u-day-tot { font-weight: 600; flex: none; }
+.u-empty { padding: 32px 16px; text-align: center; color: var(--text-3); font-size: 13px; }
+
+.u-tip { position: fixed; z-index: 40; pointer-events: none; background: #1f2329; color: #fff; padding: 9px 12px;
+  border-radius: 8px; font-size: 12px; line-height: 1.55; box-shadow: 0 8px 24px rgba(0,0,0,.22);
+  max-width: 300px; font-variant-numeric: tabular-nums; }
+.u-tip-head { font-weight: 600; margin-bottom: 3px; color: #fff; }
+.u-tip-sub { color: rgba(255,255,255,.72); font-size: 11.5px; }
+.u-tip-models { margin-top: 5px; padding-top: 5px; border-top: 1px solid rgba(255,255,255,.14); display: flex; flex-direction: column; gap: 2px; }
+.u-tip-mrow { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 11.5px; }
+.u-tip-mname { display: flex; align-items: center; gap: 5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 </style>
 <style id="colw"></style>
 </head>
@@ -223,6 +343,7 @@ body.dragging .data:not(.drop-inside) .cell.editable:hover { box-shadow: none; }
   <div class="brand">NOESIS<small data-t="brand"></small></div>
   <button class="nav" data-view="todo"><svg viewBox="0 0 16 16"><rect x="2" y="2" width="12" height="12" rx="2.5"/><path d="M5 8.2l2 2 4-4.2"/></svg><span data-t="todo"></span><span class="badge" id="todo-count"></span></button>
   <button class="nav" data-view="daily"><svg viewBox="0 0 16 16"><rect x="2.5" y="1.5" width="11" height="13" rx="2"/><path d="M5 5h6M5 8h6M5 11h3.5"/></svg><span data-t="daily"></span><span class="badge" id="daily-count"></span></button>
+  <button class="nav" data-view="usage"><svg viewBox="0 0 16 16"><path d="M2.5 13.5h11M4.5 11V7.5M8 11V3.5M11.5 11V5.5"/></svg><span data-t="usage"></span><span class="badge" id="usage-badge"></span></button>
   <button class="nav bottom" data-view="settings"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="2.2"/><path d="M8 1.8v1.6M8 12.6v1.6M1.8 8h1.6M12.6 8h1.6M3.6 3.6l1.1 1.1M11.3 11.3l1.1 1.1M3.6 12.4l1.1-1.1M11.3 4.7l1.1-1.1"/></svg><span data-t="settings"></span></button>
 </nav>
 <main>
@@ -240,6 +361,28 @@ body.dragging .data:not(.drop-inside) .cell.editable:hover { box-shadow: none; }
 <section class="view" id="view-daily" hidden>
   <div class="top"><h1 data-t="daily"></h1><span class="sub" data-t="dailySub"></span></div>
   <div class="daily"><div class="days" id="days"></div><div class="doc" id="doc"></div></div>
+</section>
+<section class="view" id="view-usage" hidden>
+  <div class="top">
+    <h1 data-t="usage"></h1><span class="sub" data-t="usageSub"></span>
+    <button class="day-chip" id="usage-day-chip" hidden></button>
+    <span class="spacer"></span>
+    <div class="segment" id="usage-source">
+      <button data-src="all" data-t="srcAll"></button>
+      <button data-src="codex">Codex</button>
+      <button data-src="claude_code">Claude</button>
+      <button data-src="dsh">DSH</button>
+      <button data-src="noesis">NOESIS</button>
+    </div>
+    <div class="segment" id="usage-period">
+      <button data-period="today" data-t="pToday"></button>
+      <button data-period="7d" data-t="p7d"></button>
+      <button data-period="30d" data-t="p30d"></button>
+      <button data-period="365d" data-t="p365d"></button>
+    </div>
+    <button class="btn" id="usage-sync" data-t="syncUsage"></button>
+  </div>
+  <div class="usage-wrap" id="usage-wrap"><div class="usage-inner" id="usage-inner"></div></div>
 </section>
 <section class="view" id="view-settings" hidden>
   <div class="top"><h1 data-t="settings"></h1></div>
@@ -262,7 +405,8 @@ if (BRIDGE) document.documentElement.classList.add('native');
 // Interface text only; task contents and daily logs stay as written.
 const TEXT = {
   zh: {
-    brand: '求是', todo: '待办', daily: '日报', settings: '设置', todoSub: '本机保存，可关联文件夹', dailySub: '每日活动日志',
+    brand: '求是', todo: '待办', daily: '日报', usage: '额度消耗', settings: '设置',
+    todoSub: '本机保存，可关联文件夹', dailySub: '每日活动日志', usageSub: '本机 AI 模型与 Token 消耗记录',
     search: '搜索任务、类别、备忘', create: '＋ 新建任务', bulk: n => '删除所选（' + n + '）',
     cols: {title: '任务名称', tag: '任务标签', status: '状态', cat: '任务类别', note: '解决办法/备忘', folder: '关联文件夹',
       dur: '任务耗时', upd: '更新时间', crt: '创建时间', parent: '父记录'},
@@ -282,10 +426,42 @@ const TEXT = {
     dragHandle: '拖动排序、拖入子任务或向左/向外拖出', dragOutTop: '拖出到顶层', dragOutUp: '拖出到上一级',
     dragInto: title => '设为「' + title + '」的子任务', dragToGroup: name => '移至「' + name + '」',
     dragOutToGroup: name => '拖出到「' + name + '」', dragReorder: '调整顺序',
+    srcAll: '全部', pToday: '当天', p7d: '近 7 天', p30d: '近 30 天', p365d: '近 365 天',
+    syncUsage: '↻ 同步', syncingUsage: '同步中…',
+    sourceNames: {codex: 'Codex', claude_code: 'Claude Code', dsh: 'DSH', noesis: 'NOESIS'},
+    otherModels: '其他模型',
+    uTotal: '总 Token 消耗', uInput: '输入与缓存', uOutput: '输出与思考', uPace: '节奏与峰值', uTopModel: '主力模型与峰值',
+    uCalls: n => n + ' 次调用',
+    uModelCount: n => n + ' 个模型',
+    perDay: v => v + ' / 天',
+    uCacheSub: (rate, hit, miss) => '缓存命中 ' + rate + '（' + hit + '）· 新输入 ' + miss,
+    uOutSub: (think, plain) => think ? ('含思考推理 ' + think + ' · 回复 ' + plain) : '模型生成输出',
+    uAvgSub: (avg, active, total) => '活跃日均 ' + avg + ' · 活跃 ' + active + '/' + total + ' 天',
+    uPeakDay: (label, val) => '峰值 ' + label + ' · ' + val,
+    uPeakHour: (label, val) => '峰值时段 ' + label + ' · ' + val,
+    uNoDataSub: '当前范围内暂无消耗',
+    hmTitle: '近 365 天 AI 消耗记录',
+    hmHint: '点击任意日期方格可下钻查看当日 24 小时与模型明细',
+    hmYearTotal: v => '累计 ' + v, hmActive: n => '活跃 ' + n + ' 天',
+    hmStreak: n => '连续 ' + n + ' 天', hmBestStreak: n => '最长 ' + n + ' 天',
+    hmLess: '少', hmMore: '多',
+    hmMonths: '1月 2月 3月 4月 5月 6月 7月 8月 9月 10月 11月 12月'.split(' '),
+    hmWeekRows: ['', '周一', '', '周三', '', '周五', ''],
+    trendDayTitle: d => d + ' 按小时消耗分布',
+    trendTitles: {today: '今日 24 小时消耗分布', '7d': '近 7 天每日消耗趋势', '30d': '近 30 天每日消耗趋势', '365d': '近 365 天按月消耗趋势'},
+    modelsTitle: '模型消耗排行',
+    modelsCols: {model: '模型', calls: '调用', input: '输入', cache: '缓存命中', output: '输出', total: '总 Token / 占比'},
+    thinkTag: v => '思考 ' + v,
+    sourcesTitle: '客户端来源占比',
+    dailyListTitle: '每日消耗明细',
+    emptyUsage: '暂无 AI Token 消耗记录。使用 Codex、Claude Code 或 DSH 后点击右上角「同步」即可更新。',
+    tipInputOut: (inp, cache, out) => '输入 ' + inp + '（缓存 ' + cache + '）· 输出 ' + out,
+    clearDay: d => '📅 ' + d + '  ×',
   },
   en: {
-    brand: 'Seek truth', todo: 'To-do', daily: 'Daily', settings: 'Settings', todoSub: 'Stored locally · link folders to tasks',
-    dailySub: 'Daily activity logs', search: 'Search tasks, categories, notes', create: '＋ New task', bulk: n => 'Delete selected (' + n + ')',
+    brand: 'Seek truth', todo: 'To-do', daily: 'Daily', usage: 'AI Usage', settings: 'Settings',
+    todoSub: 'Stored locally · link folders to tasks', dailySub: 'Daily activity logs',
+    usageSub: 'Local AI model & token consumption', search: 'Search tasks, categories, notes', create: '＋ New task', bulk: n => 'Delete selected (' + n + ')',
     cols: {title: 'Task', tag: 'Priority', status: 'Status', cat: 'Category', note: 'Notes', folder: 'Folders',
       dur: 'Time spent', upd: 'Updated', crt: 'Created', parent: 'Parent'},
     tags: {urgent_important: 'Critical', important: 'Important', urgent: 'Urgent', neither: 'Low'},
@@ -306,9 +482,40 @@ const TEXT = {
     dragHandle: 'Drag to reorder, nest, or pull out', dragOutTop: 'Move out to top level', dragOutUp: 'Move up one level',
     dragInto: title => 'Subtask of “' + title + '”', dragToGroup: name => 'Move to “' + name + '”',
     dragOutToGroup: name => 'Move out to “' + name + '”', dragReorder: 'Reorder',
+    srcAll: 'All', pToday: 'Today', p7d: '7D', p30d: '30D', p365d: '365D',
+    syncUsage: '↻ Sync', syncingUsage: 'Syncing…',
+    sourceNames: {codex: 'Codex', claude_code: 'Claude Code', dsh: 'DSH', noesis: 'NOESIS'},
+    otherModels: 'Other models',
+    uTotal: 'Total Tokens', uInput: 'Input & Cache', uOutput: 'Output & Thinking', uPace: 'Daily Pace & Peak', uTopModel: 'Top Model & Peak',
+    uCalls: n => n + (n === 1 ? ' call' : ' calls'),
+    uModelCount: n => n + (n === 1 ? ' model' : ' models'),
+    perDay: v => v + ' / day',
+    uCacheSub: (rate, hit, miss) => 'Cache hit ' + rate + ' (' + hit + ') · Miss ' + miss,
+    uOutSub: (think, plain) => think ? ('Thinking ' + think + ' · Reply ' + plain) : 'Generated output tokens',
+    uAvgSub: (avg, active, total) => 'Active avg ' + avg + ' · ' + active + '/' + total + ' days',
+    uPeakDay: (label, val) => 'Peak ' + label + ' · ' + val,
+    uPeakHour: (label, val) => 'Peak hour ' + label + ' · ' + val,
+    uNoDataSub: 'No usage in selected window',
+    hmTitle: '365-Day AI Activity',
+    hmHint: 'Click any square to inspect hourly & per-model usage for that day',
+    hmYearTotal: v => 'Total ' + v, hmActive: n => n + ' active days',
+    hmStreak: n => n + 'd streak', hmBestStreak: n => 'Best ' + n + 'd',
+    hmLess: 'Less', hmMore: 'More',
+    hmMonths: 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' '),
+    hmWeekRows: ['', 'Mon', '', 'Wed', '', 'Fri', ''],
+    trendDayTitle: d => d + ' Hourly Usage',
+    trendTitles: {today: "Today's Hourly Usage", '7d': 'Last 7 Days Trend', '30d': 'Last 30 Days Trend', '365d': 'Last 365 Days Monthly Trend'},
+    modelsTitle: 'Usage by Model',
+    modelsCols: {model: 'Model', calls: 'Calls', input: 'Input', cache: 'Cached', output: 'Output', total: 'Total / Share'},
+    thinkTag: v => 'think ' + v,
+    sourcesTitle: 'Usage by Client',
+    dailyListTitle: 'Daily Ledger',
+    emptyUsage: 'No AI token usage recorded yet. Click “Sync” after using Codex, Claude Code, or DSH.',
+    tipInputOut: (inp, cache, out) => 'In ' + inp + ' (cache ' + cache + ') · Out ' + out,
+    clearDay: d => '📅 ' + d + '  ×',
   },
 };
-let prefs = {lang: 'zh', view: 'todo', folded: ['done'], expanded: [], widths: {}};
+let prefs = {lang: 'zh', view: 'todo', folded: ['done'], expanded: [], widths: {}, usage_period: '30d'};
 const T = () => TEXT[prefs.lang] || TEXT.zh;
 const TAG_ICON = {urgent_important: '🔥', important: '🚀', urgent: '⚡', neither: '🍃'};
 const ORDER = ['todo', 'doing', 'done'];
@@ -935,7 +1142,8 @@ function editTextById(id, field) {
 }
 function closeFloating() {
   document.querySelector('.editor')?.blur();  // Saves through the editor's blur handler.
-  document.querySelectorAll('.editor, .menu').forEach(node => node.remove());
+  hideUsageTip();
+  document.querySelectorAll('.editor, .menu, .u-tip').forEach(node => node.remove());
 }
 function editText(cell, item, field, limit, multiline) {
   closeFloating();
@@ -1028,11 +1236,447 @@ async function openDay(value) {
   } catch (error) { doc.replaceChildren(el('div', 'empty-board', error.message)); }
   await loadDays();
 }
+const MODEL_COLORS = ['#3370ff', '#00b42a', '#ff7d00', '#722ed1', '#14c9c9', '#f53f3f', '#eb0aa4', '#0fc6c2'];
+let usageData = null;
+let usagePeriod = '30d';
+let usageDay = null;
+let usageSource = 'all';
+let usageTip = null;
+let usageReqSeq = 0;
+let usageSyncCount = 0;
+
+function fmtTokens(num) {
+  const val = Number(num || 0);
+  if (val >= 1e9) return (val / 1e9).toFixed(2).replace(/\.?0+$/, '') + 'B';
+  if (val >= 1e6) return (val / 1e6).toFixed(val >= 1e8 ? 1 : 2).replace(/\.0$/, '') + 'M';
+  if (val >= 1e3) return (val / 1e3).toFixed(val >= 1e5 ? 0 : 1).replace(/\.0$/, '') + 'K';
+  return String(val);
+}
+function fmtExact(num) { return Number(num || 0).toLocaleString('en-US'); }
+function fmtPct(rate) { return (Math.round(Number(rate || 0) * 1000) / 10) + '%'; }
+function modelLabel(name) { return name === '__other__' ? T().otherModels : name; }
+
+function makeColorMap(data) {
+  const map = new Map([['__other__', '#aeb5c0']]);
+  (data.models || []).forEach((item, idx) => {
+    map.set(item.model, MODEL_COLORS[idx % MODEL_COLORS.length]);
+  });
+  return map;
+}
+function hideUsageTip() {
+  if (usageTip) { usageTip.remove(); usageTip = null; }
+}
+function showUsageTip(event, title, subLines, modelRows, colorMap) {
+  hideUsageTip();
+  const tip = el('div', 'u-tip');
+  tip.append(el('div', 'u-tip-head', title));
+  for (const line of subLines) tip.append(el('div', 'u-tip-sub', line));
+  if (modelRows && modelRows.length) {
+    const list = el('div', 'u-tip-models');
+    for (const row of modelRows) {
+      const item = el('div', 'u-tip-mrow');
+      const left = el('span', 'u-tip-mname');
+      const dot = el('span', 'u-dot');
+      dot.style.background = (colorMap && colorMap.get(row.model)) || '#3370ff';
+      left.append(dot, el('span', 'clip', modelLabel(row.model)));
+      item.append(left, el('span', '', fmtTokens(row.total_tokens)));
+      list.append(item);
+    }
+    tip.append(list);
+  }
+  document.body.append(tip);
+  usageTip = tip;
+  moveUsageTip(event);
+}
+function moveUsageTip(event) {
+  if (!usageTip) return;
+  const rect = usageTip.getBoundingClientRect();
+  let left = event.clientX + 14;
+  let top = event.clientY - rect.height - 12;
+  if (left + rect.width > innerWidth - 8) left = Math.max(8, event.clientX - rect.width - 14);
+  if (top < 8) top = Math.min(innerHeight - rect.height - 8, event.clientY + 16);
+  usageTip.style.left = left + 'px';
+  usageTip.style.top = top + 'px';
+}
+function bindUsageTip(node, title, stats, models, colorMap) {
+  const lines = stats.total_tokens
+    ? [fmtExact(stats.total_tokens) + ' tokens · ' + T().uCalls(stats.calls),
+       T().tipInputOut(fmtTokens(stats.input_tokens), fmtTokens(stats.cache_read_tokens), fmtTokens(stats.output_tokens))]
+    : [T().uNoDataSub];
+  node.onmouseenter = event => showUsageTip(event, title, lines, models, colorMap);
+  node.onmousemove = moveUsageTip;
+  node.onmouseleave = hideUsageTip;
+}
+function toggleUsageDay(day) {
+  usageDay = usageDay === day ? null : day;
+  loadUsage(false);
+}
+
+function updateUsageControls() {
+  document.querySelectorAll('#usage-period button').forEach(btn => {
+    btn.classList.toggle('on', !usageDay && btn.dataset.period === usagePeriod);
+  });
+  document.querySelectorAll('#usage-source button').forEach(btn => {
+    btn.classList.toggle('on', btn.dataset.src === usageSource);
+  });
+  const chip = document.getElementById('usage-day-chip');
+  chip.hidden = !usageDay;
+  if (usageDay) chip.textContent = T().clearDay(usageDay);
+  const btn = document.getElementById('usage-sync');
+  btn.disabled = usageSyncCount > 0;
+  btn.textContent = usageSyncCount > 0 ? T().syncingUsage : T().syncUsage;
+  if (!document.getElementById('view-usage').hidden) reportDragArea();
+}
+
+async function loadUsage(forceSync = false) {
+  const reqId = ++usageReqSeq;
+  if (forceSync) usageSyncCount++;
+  updateUsageControls();
+  const qs = new URLSearchParams({period: usagePeriod, source: usageSource});
+  if (usageDay) qs.set('day', usageDay);
+  if (forceSync) qs.set('sync', '1');
+  try {
+    const method = forceSync ? 'POST' : 'GET';
+    const path = (forceSync ? '/api/usage/sync?' : '/api/usage?') + qs.toString();
+    const data = await api(method, path, forceSync ? {} : undefined);
+    if (data.summary) {
+      document.getElementById('usage-badge').textContent = data.summary.today_tokens > 0 ? fmtTokens(data.summary.today_tokens) : '';
+    }
+    if (reqId !== usageReqSeq) {
+      if (forceSync) loadUsage(false);
+      return;
+    }
+    usageData = data;
+    renderUsage();
+  } catch (error) {
+    if (reqId === usageReqSeq || forceSync) toast(error.message);
+  } finally {
+    if (forceSync) {
+      usageSyncCount = Math.max(0, usageSyncCount - 1);
+      updateUsageControls();
+    }
+  }
+}
+
+function renderUsage() {
+  hideUsageTip();
+  updateUsageControls();
+  const root = document.getElementById('usage-inner');
+  root.replaceChildren();
+  if (!usageData) return;
+  const summary = usageData.summary;
+  const colorMap = makeColorMap(usageData);
+  const singleDay = Boolean(usageData.selected_day || usageData.period === 'today');
+
+  const cards = el('div', 'u-cards');
+  const makeCard = (label, badge, value, sub, valCls = '') => {
+    const card = el('div', 'u-card');
+    const head = el('div', 'k-label');
+    head.append(el('span', '', label));
+    if (badge) head.append(el('span', 'muted', badge));
+    const valNode = el('div', 'k-val' + (valCls ? ' ' + valCls : ''), value);
+    valNode.title = value;
+    card.append(head, valNode, el('div', 'k-sub', sub));
+    return card;
+  };
+  cards.append(
+    makeCard(T().uTotal, T().uCalls(summary.calls), fmtTokens(summary.total_tokens),
+      summary.total_tokens ? fmtExact(summary.total_tokens) + ' tokens' : T().uNoDataSub),
+    makeCard(T().uInput, summary.input_tokens ? fmtPct(summary.cache_hit_rate) : '', fmtTokens(summary.input_tokens),
+      summary.input_tokens
+        ? T().uCacheSub(fmtPct(summary.cache_hit_rate), fmtTokens(summary.cache_read_tokens), fmtTokens(summary.uncached_input_tokens))
+        : T().uNoDataSub),
+    makeCard(T().uOutput, '', fmtTokens(summary.output_tokens),
+      summary.output_tokens
+        ? T().uOutSub(summary.reasoning_tokens ? fmtTokens(summary.reasoning_tokens) : '',
+                      fmtTokens(Math.max(0, summary.output_tokens - summary.reasoning_tokens)))
+        : T().uNoDataSub),
+    singleDay
+      ? makeCard(T().uTopModel, summary.top_model ? fmtPct(summary.top_model.share) : '',
+          summary.top_model ? summary.top_model.model : '—',
+          summary.peak ? T().uPeakHour(summary.peak.label, fmtTokens(summary.peak.total_tokens)) : T().uNoDataSub, 'model-val')
+      : makeCard(T().uPace, summary.peak ? T().uPeakDay(summary.peak.label, fmtTokens(summary.peak.total_tokens)) : '',
+          T().perDay(fmtTokens(summary.daily_average)),
+          summary.active_days ? T().uAvgSub(fmtTokens(summary.active_day_average), summary.active_days, summary.window_days) : T().uNoDataSub),
+  );
+  root.append(cards);
+
+  const hm = usageData.heatmap;
+  const hmPanel = el('div', 'u-panel');
+  const hmHead = el('div', 'u-phead');
+  hmHead.append(el('span', 'u-ptitle', T().hmTitle), el('span', 'u-psub', T().hmHint));
+  const hmPills = el('div', 'u-stats-pills');
+  for (const text of [T().hmYearTotal(fmtTokens(hm.total_tokens)), T().hmActive(hm.active_days),
+                      T().hmStreak(hm.current_streak), T().hmBestStreak(hm.longest_streak)]) {
+    hmPills.append(el('span', 'u-stat-pill', text));
+  }
+  hmHead.append(hmPills);
+  hmPanel.append(hmHead);
+
+  const hmScroll = el('div', 'hm-scroll');
+  const hmWrap = el('div', 'hm-grid-wrap');
+  const hmMonths = el('div', 'hm-months');
+  const hmBody = el('div', 'hm-body');
+  const hmWlabels = el('div', 'hm-wlabels');
+  for (const label of T().hmWeekRows) hmWlabels.append(el('span', '', label));
+  const hmWeeks = el('div', 'hm-weeks');
+
+  const totalCols = Math.ceil(hm.days.length / 7);
+  hmWrap.style.setProperty('--hm-cols', String(totalCols));
+  let lastMonth = -1;
+  let lastLabelCol = -10;
+  for (let col = 0; col < totalCols; col++) {
+    const weekCol = el('div', 'hm-col');
+    for (let row = 0; row < 7; row++) {
+      const idx = col * 7 + row;
+      if (idx >= hm.days.length) {
+        weekCol.append(el('span', 'hm-cell future'));
+        continue;
+      }
+      const cellData = hm.days[idx];
+      const [cy, cm, cd] = cellData.date.split('-').map(Number);
+      if (cellData.in_year && cm !== lastMonth) {
+        lastMonth = cm;
+        if (col - lastLabelCol >= 3) {
+          const span = Math.max(1, Math.min(3, totalCols - col));
+          const mSpan = el('span', '', T().hmMonths[cm - 1]);
+          mSpan.style.gridColumn = (col + 1) + ' / span ' + span;
+          if (span === 1) mSpan.style.justifySelf = 'end';
+          hmMonths.append(mSpan);
+          lastLabelCol = col;
+        }
+      }
+      const cls = ['hm-cell', 'lv-' + cellData.level];
+      if (!cellData.in_year) cls.push('out');
+      if (usageData.selected_day === cellData.date) cls.push('sel');
+      const cell = el('span', cls.join(' '));
+      if (cellData.in_year) {
+        const wname = T().week[new Date(cy, cm - 1, cd).getDay()];
+        bindUsageTip(cell, cellData.date + ' · ' + wname, cellData, cellData.top_models, colorMap);
+        cell.onclick = () => toggleUsageDay(cellData.date);
+      }
+      weekCol.append(cell);
+    }
+    hmWeeks.append(weekCol);
+  }
+  hmBody.append(hmWlabels, hmWeeks);
+  hmWrap.append(hmMonths, hmBody);
+  hmScroll.append(hmWrap);
+
+  const hmFoot = el('div', 'hm-foot');
+  hmFoot.append(el('span', '', hm.year_start + ' — ' + hm.end));
+  const hmLegend = el('div', 'hm-legend');
+  hmLegend.append(el('span', '', T().hmLess));
+  for (const bg of ['#ebedf0', '#9be9a8', '#40c463', '#30a14e', '#216e39']) {
+    const swatch = el('i'); swatch.style.background = bg; hmLegend.append(swatch);
+  }
+  hmLegend.append(el('span', '', T().hmMore));
+  hmFoot.append(hmLegend);
+  hmPanel.append(hmScroll, hmFoot);
+  root.append(hmPanel);
+
+  const ser = usageData.series;
+  const chartPanel = el('div', 'u-panel');
+  const chartHead = el('div', 'u-phead');
+  const chartTitle = usageData.selected_day ? T().trendDayTitle(usageData.selected_day) : T().trendTitles[usageData.period];
+  chartHead.append(el('span', 'u-ptitle', chartTitle));
+  if (ser.models.length) {
+    const leg = el('div', 'u-legend');
+    for (const mdl of ser.models) {
+      const item = el('span', 'u-leg-item');
+      const dot = el('span', 'u-dot');
+      dot.style.background = colorMap.get(mdl) || '#3370ff';
+      item.append(dot, el('span', 'clip', modelLabel(mdl)));
+      leg.append(item);
+    }
+    chartHead.append(leg);
+  }
+  chartPanel.append(chartHead);
+
+  const maxBucket = Math.max(0, ...ser.buckets.map(bucket => bucket.total_tokens));
+  if (maxBucket <= 0) {
+    chartPanel.append(el('div', 'u-empty', T().emptyUsage));
+  } else {
+    const chart = el('div', 'u-chart');
+    const plot = el('div', 'u-plot');
+    const ylines = el('div', 'u-ylines');
+    for (const ratio of [1, 0.66, 0.33, 0]) {
+      const line = el('div', 'u-yline');
+      line.append(el('span', '', ratio === 0 ? '0' : fmtTokens(Math.round(maxBucket * ratio))), el('i'));
+      ylines.append(line);
+    }
+    const bars = el('div', 'u-bars');
+    const xlabels = el('div', 'u-xlabels');
+    const count = ser.buckets.length;
+    const step = count > 24 ? 4 : (count > 14 ? 3 : 1);
+    ser.buckets.forEach((bucket, idx) => {
+      const colCls = 'u-bcol' + (ser.granularity === 'day' ? ' clickable' : '')
+        + (usageData.selected_day === bucket.key ? ' active' : '');
+      const col = el('div', colCls);
+      const stack = el('div', 'u-bstack');
+      if (bucket.total_tokens > 0) {
+        const totalPct = Math.max(2, (bucket.total_tokens / maxBucket) * 100);
+        stack.style.height = totalPct.toFixed(2) + '%';
+        for (const mdl of ser.models) {
+          const val = bucket.by_model[mdl] || 0;
+          if (val <= 0) continue;
+          const seg = el('div', 'u-bseg');
+          seg.style.height = ((val / bucket.total_tokens) * 100).toFixed(2) + '%';
+          seg.style.background = colorMap.get(mdl) || '#3370ff';
+          stack.append(seg);
+        }
+      }
+      const breakdown = ser.models
+        .filter(mdl => (bucket.by_model[mdl] || 0) > 0)
+        .map(mdl => ({model: mdl, total_tokens: bucket.by_model[mdl]}))
+        .sort((left, right) => right.total_tokens - left.total_tokens);
+      const tipTitle = ser.granularity === 'hour'
+        ? ((usageData.selected_day || usageData.today) + ' ' + bucket.label)
+        : bucket.key;
+      bindUsageTip(col, tipTitle, bucket, breakdown, colorMap);
+      if (ser.granularity === 'day') col.onclick = () => toggleUsageDay(bucket.key);
+      col.append(stack);
+      bars.append(col);
+      const showLabel = (idx % step === 0 && count - 1 - idx >= Math.ceil(step / 2)) || idx === count - 1;
+      xlabels.append(el('span', 'u-xlabel', showLabel ? (ser.granularity === 'hour' ? bucket.key + 'h' : bucket.label) : ''));
+    });
+    plot.append(ylines, bars);
+    chart.append(plot, xlabels);
+    chartPanel.append(chart);
+  }
+  root.append(chartPanel);
+
+  const split = el('div', 'u-split');
+  const modelPanel = el('div', 'u-panel');
+  const mHead = el('div', 'u-phead');
+  mHead.append(el('span', 'u-ptitle', T().modelsTitle),
+               el('span', 'u-psub', usageData.models.length ? T().uModelCount(usageData.models.length) : ''));
+  modelPanel.append(mHead);
+
+  if (!usageData.models.length) {
+    modelPanel.append(el('div', 'u-empty', T().uNoDataSub));
+  } else {
+    const shareBar = el('div', 'u-share-bar');
+    for (const item of usageData.models) {
+      if (item.share <= 0) continue;
+      const seg = el('i');
+      seg.style.flex = String(Math.max(0.01, item.share));
+      seg.style.background = colorMap.get(item.model) || '#3370ff';
+      seg.title = item.model + ' · ' + fmtTokens(item.total_tokens) + ' (' + fmtPct(item.share) + ')';
+      shareBar.append(seg);
+    }
+    modelPanel.append(shareBar);
+
+    const table = el('table', 'u-table');
+    const thead = el('thead');
+    const htr = el('tr');
+    for (const key of ['model', 'calls', 'input', 'cache', 'output', 'total']) {
+      htr.append(el('th', '', T().modelsCols[key]));
+    }
+    thead.append(htr);
+    const tbody = el('tbody');
+    for (const item of usageData.models) {
+      const tr = el('tr');
+      const tdModel = el('td');
+      const mWrap = el('div', 'u-mcell');
+      const dot = el('span', 'u-dot');
+      dot.style.background = colorMap.get(item.model) || '#3370ff';
+      const nameNode = el('span', 'u-mname', item.model);
+      nameNode.title = item.model;
+      mWrap.append(dot, nameNode);
+      for (const src of item.sources) {
+        mWrap.append(el('span', 'u-src-tag', T().sourceNames[src] || src));
+      }
+      tdModel.append(mWrap);
+
+      const tdCalls = el('td', '', fmtExact(item.calls));
+      const tdIn = el('td', '', fmtTokens(item.input_tokens));
+      const tdCache = el('td');
+      tdCache.append(el('span', '', fmtTokens(item.cache_read_tokens)));
+      if (item.cache_read_tokens > 0) tdCache.append(el('span', 'u-subnum', fmtPct(item.cache_hit_rate)));
+
+      const tdOut = el('td');
+      tdOut.append(el('span', '', fmtTokens(item.output_tokens)));
+      if (item.reasoning_tokens > 0) tdOut.append(el('span', 'u-subnum', T().thinkTag(fmtTokens(item.reasoning_tokens))));
+
+      const tdTot = el('td');
+      const inline = el('div', 'u-bar-inline');
+      inline.append(el('strong', '', fmtTokens(item.total_tokens)), el('span', 'muted', fmtPct(item.share)));
+      const track = el('span', 'u-mini-track');
+      const fill = el('div', 'u-mini-fill');
+      fill.style.width = Math.max(3, Math.round(item.share * 100)) + '%';
+      fill.style.background = colorMap.get(item.model) || '#3370ff';
+      track.append(fill);
+      inline.append(track);
+      tdTot.append(inline);
+      tdTot.title = fmtExact(item.total_tokens) + ' tokens';
+
+      tr.append(tdModel, tdCalls, tdIn, tdCache, tdOut, tdTot);
+      tbody.append(tr);
+    }
+    table.append(thead, tbody);
+    modelPanel.append(table);
+  }
+
+  const sideStack = el('div', 'u-side-stack');
+  const srcPanel = el('div', 'u-panel');
+  const sHead = el('div', 'u-phead');
+  sHead.append(el('span', 'u-ptitle', T().sourcesTitle));
+  srcPanel.append(sHead);
+  if (!usageData.sources.length) {
+    srcPanel.append(el('div', 'u-empty', T().uNoDataSub));
+  } else {
+    for (const item of usageData.sources) {
+      const row = el('div', 'u-src-row' + (usageSource === item.source ? ' on' : ''));
+      const top = el('div', 'u-src-top');
+      const name = el('span', 'u-src-name', T().sourceNames[item.source] || item.source);
+      name.append(el('span', 'muted', T().uCalls(item.calls)));
+      top.append(name, el('span', '', fmtTokens(item.total_tokens) + ' · ' + fmtPct(item.share)));
+      const track = el('div', 'u-src-track');
+      const fill = el('div', 'u-src-fill');
+      fill.style.width = Math.max(2, Math.round(item.share * 100)) + '%';
+      track.append(fill);
+      row.onclick = () => {
+        usageSource = usageSource === item.source ? 'all' : item.source;
+        loadUsage(false);
+      };
+      row.append(top, track);
+      srcPanel.append(row);
+    }
+  }
+
+  const dayPanel = el('div', 'u-panel');
+  const dHead = el('div', 'u-phead');
+  dHead.append(el('span', 'u-ptitle', T().dailyListTitle));
+  dayPanel.append(dHead);
+  if (!usageData.daily.length) {
+    dayPanel.append(el('div', 'u-empty', T().uNoDataSub));
+  } else {
+    const list = el('div', 'u-days-list');
+    for (const item of usageData.daily) {
+      const row = el('div', 'u-day-row' + (usageData.selected_day === item.date ? ' on' : ''));
+      const mText = item.top_models.map(entry => entry.model + ' (' + fmtTokens(entry.total_tokens) + ')').join(' · ');
+      row.append(
+        el('span', 'u-day-date', item.date),
+        el('span', 'u-day-models', mText),
+        el('span', 'u-day-tot', fmtTokens(item.total_tokens)),
+      );
+      row.title = fmtExact(item.total_tokens) + ' tokens · ' + T().uCalls(item.calls);
+      row.onclick = () => toggleUsageDay(item.date);
+      list.append(row);
+    }
+    dayPanel.append(list);
+  }
+  sideStack.append(srcPanel, dayPanel);
+  split.append(modelPanel, sideStack);
+  root.append(split);
+}
+
 async function route() {
   const [view, day] = location.hash.slice(1).split('/');
-  const name = ['daily', 'settings'].includes(view) ? view : 'todo';
+  const name = ['daily', 'usage', 'settings'].includes(view) ? view : 'todo';
   closeFloating();
-  for (const key of ['todo', 'daily', 'settings']) document.getElementById('view-' + key).hidden = name !== key;
+  for (const key of ['todo', 'daily', 'usage', 'settings']) document.getElementById('view-' + key).hidden = name !== key;
   document.querySelectorAll('.nav').forEach(node => node.classList.toggle('active', node.dataset.view === name));
   document.title = 'NOESIS · ' + T()[name];
   reportDragArea();
@@ -1042,12 +1686,14 @@ async function route() {
     const wanted = /^\d{4}-\d{2}-\d{2}$/.test(day || '') ? day : (currentDay || days[0]);
     if (wanted && wanted !== day) history.replaceState(null, '', '#daily/' + wanted);
     await openDay(wanted);
+  } else if (name === 'usage') {
+    await loadUsage(false);
   }
 }
 function setLanguage(lang) {
   if (lang === prefs.lang) return;
   savePrefs({lang});
-  applyText(); render(); loadDays(); route();
+  applyText(); render(); if (usageData) renderUsage(); loadDays(); route();
 }
 
 document.getElementById('create').onclick = () => createIn('todo');
@@ -1058,6 +1704,19 @@ document.getElementById('today-pill').onclick = () => {
 };
 document.getElementById('search').oninput = render;
 document.getElementById('wrap').addEventListener('scroll', closeFloating);
+document.getElementById('usage-wrap').addEventListener('scroll', hideUsageTip, {capture: true, passive: true});
+document.getElementById('usage-sync').onclick = () => loadUsage(true);
+document.getElementById('usage-day-chip').onclick = () => { usageDay = null; loadUsage(false); };
+document.querySelectorAll('#usage-period button').forEach(node => node.onclick = () => {
+  usageDay = null;
+  usagePeriod = node.dataset.period;
+  savePrefs({usage_period: usagePeriod});
+  loadUsage(false);
+});
+document.querySelectorAll('#usage-source button').forEach(node => node.onclick = () => {
+  usageSource = node.dataset.src;
+  loadUsage(false);
+});
 document.querySelectorAll('#lang button').forEach(node => node.onclick = () => setLanguage(node.dataset.lang));
 document.querySelectorAll('.nav').forEach(node => node.onclick = () => {
   const view = node.dataset.view;
@@ -1065,18 +1724,21 @@ document.querySelectorAll('.nav').forEach(node => node.onclick = () => {
 });
 window.addEventListener('hashchange', route);
 window.addEventListener('resize', () => { closeFloating(); reportDragArea(); });
+window.addEventListener('blur', hideUsageTip);
 window.addEventListener('focus', () => {
   if (!document.querySelector('.editor, .menu') && !document.body.classList.contains('dragging')) load();
   loadDays();
+  if (!document.getElementById('view-usage').hidden) loadUsage(false);
 });
 (async () => {
   try { prefs = await api('GET', '/api/prefs'); } catch (error) { toast(error.message); }
   expanded = new Set(prefs.expanded);
   folded = new Set(prefs.folded);
+  if (prefs.usage_period) usagePeriod = prefs.usage_period;
   applyWidths();
   if (!location.hash && prefs.view !== 'todo') history.replaceState(null, '', '#' + prefs.view);
   applyText();
-  await Promise.all([load(), loadDays()]);
+  await Promise.all([load(), loadDays(), ...(location.hash.startsWith('#usage') ? [] : [loadUsage(false)])]);
   route();
 })();
 </script>

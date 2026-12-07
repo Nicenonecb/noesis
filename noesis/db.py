@@ -69,8 +69,42 @@ def upsert_session(conn, session: Session):
     )
 
 
+def upsert_token_usage(conn, records):
+    rows = []
+    for item in records:
+        clean_uid = redact(item.usage_id)
+        row_id = item.id if clean_uid == item.usage_id else replace(item, usage_id=clean_uid).id
+        rows.append((
+            row_id, item.source, clean_uid, item.ts, redact(item.model),
+            redact(item.session_id) if item.session_id is not None else None,
+            redact(item.project) if item.project is not None else None,
+            item.input_tokens, item.output_tokens, item.cache_read_tokens,
+            item.cache_write_tokens, item.reasoning_tokens, item.total_tokens,
+        ))
+    if not rows:
+        return 0
+    conn.executemany(
+        '''INSERT INTO token_usage
+           (id,source,usage_id,ts,model,session_id,project,input_tokens,output_tokens,
+            cache_read_tokens,cache_write_tokens,reasoning_tokens,total_tokens)
+           VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)
+           ON CONFLICT(source,usage_id) DO UPDATE SET
+           model=excluded.model,
+           session_id=COALESCE(excluded.session_id, token_usage.session_id),
+           project=COALESCE(excluded.project, token_usage.project),
+           input_tokens=MAX(token_usage.input_tokens, excluded.input_tokens),
+           output_tokens=MAX(token_usage.output_tokens, excluded.output_tokens),
+           cache_read_tokens=MAX(token_usage.cache_read_tokens, excluded.cache_read_tokens),
+           cache_write_tokens=MAX(token_usage.cache_write_tokens, excluded.cache_write_tokens),
+           reasoning_tokens=MAX(token_usage.reasoning_tokens, excluded.reasoning_tokens),
+           total_tokens=MAX(token_usage.total_tokens, excluded.total_tokens)''',
+        rows,
+    )
+    return len(rows)
+
+
 def _cursor_key(source, key):
-    if source not in SOURCE_KINDS:
+    if source not in SOURCE_KINDS and source != "token_usage":
         raise ValueError("不支持的 cursor 来源。")
     return hashlib.sha256(key.encode("utf-8")).hexdigest()
 
@@ -134,6 +168,9 @@ class Database:
 
     def upsert_events(self, events):
         return upsert_events(self.connection, events)
+
+    def upsert_token_usage(self, records):
+        return upsert_token_usage(self.connection, records)
 
     def replace_event(self, event):
         """Update in place, retaining rowid and the original created_at."""

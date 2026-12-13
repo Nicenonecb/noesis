@@ -21,13 +21,20 @@ from .runtime import file_lock
 from .projects import resolve_project
 from .todo import STATUSES, TAGS, change_todo, read_todos
 from .usage import PERIODS, parse_usage_filter, read_usage, try_sync_usage
+from .workbench import TOOL_IDS, TOOLS, ack_tool, hook_snippets, tool_descriptor
+from .workbench_dispatch import DispatchManager, list_runs, worktree_diff
+from .workbench_status import collect_statuses, record_hook_event
 from .render.markdown import PLUGINS, BriefingRenderer
 from ._vendor.mistune import create_markdown
 from ._vendor.mistune.plugins.table import table_in_list
 from .todo_page import PAGE
 
-MAX_BODY = 64 * 1024
-DEFAULT_PREFS = {'lang': 'zh', 'view': 'todo', 'folded': ['done'], 'expanded': [], 'widths': {}, 'usage_period': '30d'}
+MAX_BODY = 128 * 1024
+DEFAULT_PREFS = {
+    'lang': 'zh', 'view': 'todo', 'folded': ['done'], 'expanded': [], 'widths': {}, 'usage_period': '30d',
+    'workbench_notify': True, 'workbench_sound': False, 'workbench_auto_submit': False,
+}
+VIEWS = ('goal', 'routine', 'todo', 'daily', 'usage', 'settings', 'dispatch', *(f'tool:{tid}' for tid in TOOL_IDS))
 GROUPS = (*STATUSES, 'done_today')
 COLUMNS = ('title', 'tag', 'status', 'cat', 'note', 'folder', 'dur', 'upd', 'crt', 'parent')
 DAY = re.compile(r'\d{4}-\d{2}-\d{2}')
@@ -62,12 +69,13 @@ WIKILINK = re.compile(r'\[\[([^\]|]+)(?:\|([^\]]*))?\]\]')
 
 
 class Board:
-    def __init__(self, config, port):
+    def __init__(self, config, port, *, command_builder=None):
         self.config = config
         self.port = port
         self.token = secrets.token_urlsafe(24)
         self._projects = {}
         self._last_usage_sync = 0.0
+        self.dispatcher = DispatchManager(config, command_builder=command_builder)
 
     @property
     def url(self):
@@ -121,6 +129,14 @@ class Board:
                 self._last_usage_sync = time.monotonic()
         return read_usage(self.config, period=period, day=day, source=source)
 
+    def workbench_snapshot(self):
+        statuses = collect_statuses(self.config, dispatch_statuses=self.dispatcher.active_statuses())
+        tools = [tool_descriptor(self.config, tool) | {'status': statuses[tool.id]} for tool in TOOLS]
+        return {'tools': tools, 'statuses': statuses, 'hooks': hook_snippets(self.config)}
+
+    def workbench_statuses(self):
+        return {'statuses': collect_statuses(self.config, dispatch_statuses=self.dispatcher.active_statuses())}
+
     def prefs(self):
         path = self.config.root / 'ui.json'
         stored = json.loads(path.read_text()) if path.exists() else {}
@@ -129,8 +145,11 @@ class Board:
     def save_prefs(self, changes):
         """Interface choices live in the data dir: the app's loopback origin changes port every launch."""
         checks = {'lang': lambda v: v in ('zh', 'en'),
-                  'view': lambda v: v in ('goal', 'routine', 'todo', 'daily', 'usage', 'settings'),
+                  'view': lambda v: v in VIEWS,
                   'usage_period': lambda v: v in PERIODS,
+                  'workbench_notify': lambda v: type(v) is bool,
+                  'workbench_sound': lambda v: type(v) is bool,
+                  'workbench_auto_submit': lambda v: type(v) is bool,
                   'folded': lambda v: isinstance(v, list) and set(v) <= set(GROUPS),
                   'expanded': lambda v: isinstance(v, list) and len(v) <= 500
                   and all(isinstance(i, str) and len(i) <= 32 for i in v),
@@ -219,6 +238,45 @@ class Board:
             elif route == ('POST', '/api/open-folder'):
                 subprocess.run(['open', self._folder(data)], check=True, timeout=10)
                 result = {'status': 'opened'}
+            elif route == ('GET', '/api/workbench'):
+                result = self.workbench_snapshot()
+            elif route == ('GET', '/api/workbench/status'):
+                result = self.workbench_statuses()
+            elif route == ('POST', '/api/workbench/ack'):
+                result = {'acks': ack_tool(self.config, data.get('tool'))}
+            elif route == ('POST', '/api/workbench/hook'):
+                result = record_hook_event(
+                    self.config, data.get('tool'), data.get('state'),
+                    summary=data.get('summary', ''), session_id=data.get('session_id', ''),
+                )
+            elif route == ('GET', '/api/workbench/runs'):
+                result = {'runs': list_runs(self.config)}
+            elif route == ('POST', '/api/workbench/dispatch'):
+                result = self.dispatcher.start_run(
+                    prompt=data.get('prompt'),
+                    cwd=data.get('cwd'),
+                    tools=data.get('tools'),
+                    channels=data.get('channels'),
+                    isolate_worktree=bool(data.get('isolate_worktree', True)),
+                    read_only=bool(data.get('read_only', False)),
+                    auto_submit=bool(data.get('auto_submit', False)),
+                )
+            elif parsed.path.startswith('/api/workbench/runs/'):
+                parts = parsed.path[len('/api/workbench/runs/'):].split('/')
+                run_id = parts[0]
+                if method == 'GET' and len(parts) == 1:
+                    result = self.dispatcher.get_run(run_id)
+                elif method == 'GET' and len(parts) == 2 and parts[1] == 'diff':
+                    tool_param = parse_qs(parsed.query).get('tool', [''])[0]
+                    result = worktree_diff(self.config, run_id, tool_param)
+                elif method == 'POST' and len(parts) == 2 and parts[1] == 'stop':
+                    result = self.dispatcher.stop_run(run_id, data.get('tool'))
+                elif method == 'POST' and len(parts) == 2 and parts[1] == 'select':
+                    result = self.dispatcher.select_winner(run_id, data.get('tool'))
+                elif method == 'POST' and len(parts) == 2 and parts[1] == 'cleanup':
+                    result = self.dispatcher.cleanup_worktrees(run_id)
+                else:
+                    return 404, 'application/json', b'{"error":"not_found"}'
             else:
                 return 404, 'application/json', b'{"error":"not_found"}'
         except (ConfigError, ValueError, TypeError) as exc:
@@ -274,5 +332,6 @@ def serve(config, *, port=0, open_browser=True, exit_on_stdin_eof=False):
     except KeyboardInterrupt:
         pass
     finally:
+        board.dispatcher.shutdown()
         server.server_close()
     return 0

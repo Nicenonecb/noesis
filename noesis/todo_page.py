@@ -450,6 +450,67 @@ body.dragging .data:not(.drop-inside) .cell.editable:hover { box-shadow: none; }
 .u-tip-mrow { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 11.5px; }
 .u-tip-mrow > span:last-child { white-space: nowrap; flex: none; }
 .u-tip-mname { display: flex; align-items: center; gap: 5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.side-sep { margin: 12px 10px 4px; padding-top: 10px; border-top: 1px solid var(--line); font-size: 11px; color: var(--text-3);
+  letter-spacing: .4px; display: flex; align-items: center; justify-content: space-between; }
+.nav .wb-dot { margin-left: auto; width: 8px; height: 8px; border-radius: 50%; flex: none; display: none; }
+.nav .wb-dot.running { display: inline-block; background: var(--blue); box-shadow: 0 0 0 3px rgba(51,112,255,.18); animation: wbPulse 1.4s ease-in-out infinite; }
+.nav .wb-dot.waiting { display: inline-block; background: var(--orange); box-shadow: 0 0 0 3px rgba(255,136,0,.18); }
+.nav .wb-dot.done { display: inline-block; background: var(--green); box-shadow: 0 0 0 3px rgba(52,199,36,.2); }
+.nav .wb-key { margin-left: auto; font-size: 11px; color: var(--text-3); opacity: .7; font-variant-numeric: tabular-nums; }
+.nav .wb-dot.running ~ .wb-key, .nav .wb-dot.waiting ~ .wb-key, .nav .wb-dot.done ~ .wb-key { margin-left: 6px; }
+@keyframes wbPulse { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.25); opacity: .55; } }
+.wb-dock-wrap { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; padding: 32px; background: #fafbfc; }
+.wb-dock-card { width: 100%; max-width: 520px; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 24px;
+  display: flex; flex-direction: column; gap: 14px; }
+.wb-dock-head { display: flex; align-items: center; gap: 12px; }
+.wb-dock-badge { width: 38px; height: 38px; border-radius: 10px; display: inline-flex; align-items: center; justify-content: center;
+  color: #fff; font-weight: 600; font-size: 13px; flex: none; }
+.wb-dock-title { font-size: 16px; font-weight: 600; }
+.wb-dock-sub { font-size: 12px; color: var(--text-2); margin-top: 2px; }
+.wb-dock-meta { display: flex; flex-wrap: wrap; gap: 8px; }
+.wb-pill { display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px; border-radius: 99px; font-size: 12px;
+  background: var(--bg-hover); color: var(--text-2); border: 1px solid var(--line-2); }
+.wb-pill.ok { background: #e8f8e6; border-color: #cbeec6; color: #1f7a17; }
+.wb-pill.warn { background: #fff5e5; border-color: #ffd8a8; color: #b85d00; }
+.wb-pill.run { background: var(--blue-bg); border-color: #c2d6ff; color: var(--blue); }
+.wb-dock-actions { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 4px; }
+.wb-layout { flex: 1; min-height: 0; display: flex; }
+.wb-history { width: 248px; flex: none; border-right: 1px solid var(--line-2); overflow: auto; padding: 10px 8px; display: flex; flex-direction: column; gap: 4px; }
+.wb-hist-head { font-size: 11.5px; color: var(--text-3); padding: 4px 8px 6px; font-weight: 500; }
+.wb-hist-item { text-align: left; padding: 8px 10px; border-radius: 8px; border: 1px solid transparent; display: flex; flex-direction: column; gap: 4px; }
+.wb-hist-item:hover { background: var(--bg-hover); }
+.wb-hist-item.active { background: var(--blue-bg); border-color: #c7d9ff; }
+.wb-hist-prompt { font-size: 12.5px; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.wb-hist-meta { display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--text-3); }
+.wb-main { flex: 1; min-width: 0; overflow: auto; padding: 18px 22px 32px; display: flex; flex-direction: column; gap: 16px; }
+.wb-composer { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; display: flex; flex-direction: column; gap: 12px; }
+.wb-textarea { width: 100%; min-height: 86px; max-height: 220px; resize: vertical; border: 1px solid var(--line); border-radius: 8px;
+  padding: 10px 12px; font: inherit; outline: none; line-height: 1.55; }
+.wb-textarea:focus { border-color: var(--blue); }
+.wb-row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.wb-dir { flex: 1; min-width: 220px; height: 30px; border: 1px solid var(--line); border-radius: 6px; padding: 0 10px; font: inherit; outline: none; }
+.wb-dir:focus { border-color: var(--blue); }
+.wb-tools { display: flex; flex-wrap: wrap; gap: 8px; }
+.wb-tool-chip { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 10px; border-radius: 8px;
+  border: 1px solid var(--line); background: #fff; font-size: 12.5px; }
+.wb-tool-chip.on { border-color: var(--blue); background: var(--blue-bg); color: var(--blue); font-weight: 500; }
+.wb-tool-chip select { font: inherit; font-size: 11px; border: 1px solid var(--line); border-radius: 4px; background: #fff; color: var(--text-2); padding: 1px 4px; }
+.wb-check { display: inline-flex; align-items: center; gap: 5px; font-size: 12.5px; color: var(--text-2); cursor: pointer; user-select: none; }
+.wb-quick-dirs { display: flex; flex-wrap: wrap; gap: 6px; }
+.wb-qdir { font-size: 11.5px; padding: 2px 8px; border-radius: 99px; background: var(--bg-hover); color: var(--text-2); border: 1px solid var(--line-2); }
+.wb-qdir:hover { border-color: var(--blue); color: var(--blue); }
+.wb-run-card { background: #fff; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; }
+.wb-run-bar { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border-bottom: 1px solid var(--line-2); background: #fafbfc; flex-wrap: wrap; }
+.wb-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+.wb-tab { display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 11px; border-radius: 6px; border: 1px solid var(--line); background: #fff; font-size: 12.5px; }
+.wb-tab.active { border-color: var(--blue); background: var(--blue-bg); color: var(--blue); font-weight: 500; }
+.wb-tab.winner { border-color: var(--green); }
+.wb-output { padding: 14px 16px; margin: 0; white-space: pre-wrap; word-break: break-word; font: 12.5px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace;
+  max-height: 460px; overflow: auto; background: #fff; }
+.wb-diff-box { border-top: 1px solid var(--line-2); background: #fafbfc; padding: 12px 16px; }
+.wb-diff-box pre { margin: 8px 0 0; white-space: pre-wrap; word-break: break-word; font: 12px/1.55 ui-monospace, SFMono-Regular, Menlo, monospace; max-height: 320px; overflow: auto; }
+.wb-hook-pre { margin: 8px 0 0; padding: 10px 12px; background: var(--bg-hover); border: 1px solid var(--line-2); border-radius: 6px;
+  font: 11.5px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; white-space: pre-wrap; word-break: break-all; }
 </style>
 <style id="colw"></style>
 </head>
@@ -462,6 +523,12 @@ body.dragging .data:not(.drop-inside) .cell.editable:hover { box-shadow: none; }
   <button class="nav" data-view="todo"><svg viewBox="0 0 16 16"><rect x="2" y="2" width="12" height="12" rx="2.5"/><path d="M5 8.2l2 2 4-4.2"/></svg><span data-t="todo"></span><span class="badge" id="todo-count"></span></button>
   <button class="nav" data-view="daily"><svg viewBox="0 0 16 16"><rect x="2.5" y="1.5" width="11" height="13" rx="2"/><path d="M5 5h6M5 8h6M5 11h3.5"/></svg><span data-t="daily"></span><span class="badge" id="daily-count"></span></button>
   <button class="nav" data-view="usage"><svg viewBox="0 0 16 16"><path d="M2.5 13.5h11M4.5 11V7.5M8 11V3.5M11.5 11V5.5"/></svg><span data-t="usage"></span><span class="badge" id="usage-badge"></span></button>
+  <div class="side-sep"><span data-t="wbSection"></span></div>
+  <button class="nav" data-view="dispatch"><svg viewBox="0 0 16 16"><path d="M8.8 1.8L3.5 9h4.2l-.5 5.2L12.5 7H8.3l.5-5.2z"/></svg><span data-t="dispatch"></span><span class="wb-key">⌘0</span></button>
+  <button class="nav wb-nav" data-view="tool:antigravity" data-tool="antigravity"><svg viewBox="0 0 16 16"><path d="M8 2.2l5 10.6H3L8 2.2z"/></svg><span data-t="toolAntigravity"></span><span class="wb-dot" id="wb-dot-antigravity"></span><span class="wb-key">⌘1</span></button>
+  <button class="nav wb-nav" data-view="tool:codex" data-tool="codex"><svg viewBox="0 0 16 16"><path d="M5.5 5L2.5 8l3 3M10.5 5l3 3-3 3M8.8 3.5l-1.6 9"/></svg><span>Codex</span><span class="wb-dot" id="wb-dot-codex"></span><span class="wb-key">⌘2</span></button>
+  <button class="nav wb-nav" data-view="tool:claude_code" data-tool="claude_code"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/><path d="M6 6.5h4M6 9.5h2.8"/></svg><span data-t="toolClaude"></span><span class="wb-dot" id="wb-dot-claude_code"></span><span class="wb-key">⌘3</span></button>
+  <button class="nav wb-nav" data-view="tool:dsh" data-tool="dsh"><svg viewBox="0 0 16 16"><rect x="2.2" y="3" width="11.6" height="10" rx="2"/><path d="M5 6.5l2 1.5-2 1.5M8.5 9.5h2.5"/></svg><span>DSH</span><span class="wb-dot" id="wb-dot-dsh"></span><span class="wb-key">⌘4</span></button>
   <button class="nav bottom" data-view="settings"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="2.2"/><path d="M8 1.8v1.6M8 12.6v1.6M1.8 8h1.6M12.6 8h1.6M3.6 3.6l1.1 1.1M11.3 11.3l1.1 1.1M3.6 12.4l1.1-1.1M11.3 4.7l1.1-1.1"/></svg><span data-t="settings"></span></button>
 </nav>
 <main>
@@ -530,6 +597,29 @@ body.dragging .data:not(.drop-inside) .cell.editable:hover { box-shadow: none; }
   </div>
   <div class="usage-wrap" id="usage-wrap"><div class="usage-inner" id="usage-inner"></div></div>
 </section>
+<section class="view" id="view-dispatch" hidden>
+  <div class="top">
+    <h1 data-t="dispatch"></h1><span class="sub" data-t="dispatchSub"></span>
+    <span class="spacer"></span>
+    <button class="btn" id="wb-refresh" data-t="wbRefresh"></button>
+  </div>
+  <div class="wb-layout">
+    <div class="wb-history" id="wb-history"></div>
+    <div class="wb-main" id="wb-dispatch-main">
+      <div id="wb-composer-slot"></div>
+      <div id="wb-run-slot"></div>
+    </div>
+  </div>
+</section>
+<section class="view" id="view-tool" hidden>
+  <div class="top">
+    <h1 id="wb-tool-title"></h1><span class="sub" id="wb-tool-sub"></span>
+    <span class="spacer"></span>
+    <button class="btn" id="wb-tool-resync" data-t="wbResync"></button>
+    <button class="btn" id="wb-tool-open-ax" data-t="wbOpenAx" hidden></button>
+  </div>
+  <div class="wb-dock-wrap" id="wb-dock-wrap"></div>
+</section>
 <section class="view" id="view-settings" hidden>
   <div class="top"><h1 data-t="settings"></h1></div>
   <div class="settings">
@@ -539,6 +629,7 @@ body.dragging .data:not(.drop-inside) .cell.editable:hover { box-shadow: none; }
         <div class="segment" id="lang"><button data-lang="zh">中文</button><button data-lang="en">English</button></div>
       </div>
     </div>
+    <div class="card" id="wb-settings-card" style="margin-top:14px"></div>
   </div>
 </section>
 </main>
@@ -628,6 +719,36 @@ const TEXT = {
     emptyUsage: '暂无 AI Token 消耗记录。使用 Codex、反重力、Claude Code、DSH 或 Magpie 后点击右上角「同步」即可更新。',
     tipInputOut: (inp, cache, out) => '输入 ' + inp + '（缓存 ' + cache + '）· 输出 ' + out,
     clearDay: d => '📅 ' + d + '  ×',
+    wbSection: 'AI 工作台', dispatch: '协同派发', dispatchSub: '一条任务同时发给多个工具，原生通道不封号',
+    toolAntigravity: '反重力', toolClaude: 'CC',
+    wbRefresh: '↻ 刷新', wbResync: '重新贴合', wbOpenAx: '打开辅助功能设置', wbReqAx: '请求辅助功能授权',
+    wbDockNativeOnly: '外壳贴合需要在 NOESIS.app 桌面应用中使用；状态监控与 CLI 协同派发在浏览器里同样可用。',
+    wbDockNeedsAx: '需要授予 NOESIS macOS「辅助功能」权限，才能将官方桌面窗口精确贴合在右侧区域（纯系统窗口排版，不碰账号与网络）。',
+    wbDockDocked: '已贴合到右侧工作区，拖动或缩放 NOESIS 窗口时自动同步对齐。',
+    wbDockLaunching: '正在启动并等待窗口贴合…',
+    wbDockNotInstalled: '本机未检测到该桌面客户端，可安装官方桌面端或改用官方 CLI。',
+    wbDockWaiting: '正在等待应用主窗口出现，你也可以手动切到该应用后点「重新贴合」。',
+    wbStateLabels: {idle: '空闲', running: '运行中', waiting: '待确认', done: '已完成', error: '失败', stopped: '已停止', dispatched_gui: '已辅助填入'},
+    wbPromptPlaceholder: '输入一条任务，同时发给勾选的多个 AI 工具并行处理…',
+    wbPickDir: '选择目录', wbDirPlaceholder: '目标工作目录（绝对路径）',
+    wbWorktree: 'Git Worktree 隔离（防代码互相覆盖）', wbReadOnly: '只读模式（仅分析不改文件）',
+    wbAutoSubmit: '桌面粘贴后自动回车', wbSend: '⚡ 同时派发', wbSending: '派发中…',
+    wbHistory: '派发记录', wbNoRuns: '还没有协同派发记录。',
+    wbChannelAuto: '自动', wbChannelCli: '官方 CLI', wbChannelGui: '桌面粘贴',
+    wbWinner: '选为主体', wbWinnerOn: '✓ 已选主体', wbStop: '停止', wbViewDiff: '查看改动 Diff',
+    wbCleanWt: '清理 Worktree', wbWtCleaned: '已清理 Worktree', wbNoDiff: '当前 Worktree 暂无文件改动。',
+    wbGuiReady: n => '已向 ' + n + ' 个桌面应用辅助填入任务',
+    wbGuiBrowserCopy: '当前为浏览器模式，已复制任务文本到剪贴板，请切到对应桌面应用粘贴。',
+    wbDoneTitle: name => name + ' 任务已完成',
+    wbDoneBody: '点击 NOESIS 左侧工作台标签查看结果。',
+    wbNotifyLabel: '后台完成桌面通知', wbNotifyHint: '在其他工具干活时，后台工具跑完后弹出本机通知提醒。',
+    wbSoundLabel: '完成提示音', wbSoundHint: '后台任务完成时播放轻提示音。',
+    wbAutoSubLabel: '桌面粘贴默认自动回车', wbAutoSubHint: '关闭时仅填入目标输入框等待人工确认，更稳妥。',
+    wbAxLabel: 'macOS 辅助功能权限', wbAxOk: '已授权，可精确贴合外部桌面窗口', wbAxMissing: '未授权，点击前往系统设置开启',
+    wbHooksTitle: '官方 Hook 配置（可选，毫秒级精准状态）',
+    wbHooksHint: '即使不配置，NOESIS 也会自动只读监听本地会话日志；配置官方 Hook 可获得即时运行/待确认/完成状态。',
+    wbCopy: '复制', wbCopied: '已复制',
+    wbOn: '开启', wbOff: '关闭',
   },
   en: {
     brand: 'Seek truth', goal: 'Goal', todo: 'To-do', daily: 'Daily', usage: 'AI Usage', settings: 'Settings',
@@ -709,9 +830,40 @@ const TEXT = {
     emptyUsage: 'No AI token usage recorded yet. Click “Sync” after using Codex, Antigravity, Claude Code, DSH, or Magpie.',
     tipInputOut: (inp, cache, out) => 'In ' + inp + ' (cache ' + cache + ') · Out ' + out,
     clearDay: d => '📅 ' + d + '  ×',
+    wbSection: 'AI Workbench', dispatch: 'Multi Dispatch', dispatchSub: 'Send one task to multiple official tools safely in parallel',
+    toolAntigravity: 'Antigravity', toolClaude: 'Claude Code',
+    wbRefresh: '↻ Refresh', wbResync: 'Re-align', wbOpenAx: 'Open Accessibility Settings', wbReqAx: 'Request Accessibility',
+    wbDockNativeOnly: 'Window docking runs inside NOESIS.app; status monitoring and CLI multi-dispatch also work in the browser.',
+    wbDockNeedsAx: 'Grant NOESIS macOS Accessibility permission to align official desktop apps beside the sidebar (OS layout only, zero account/network touch).',
+    wbDockDocked: 'Docked to the right pane; moving or resizing NOESIS keeps it aligned automatically.',
+    wbDockLaunching: 'Launching app and waiting for its window…',
+    wbDockNotInstalled: 'Desktop app not found locally; install the official app or use its official CLI.',
+    wbDockWaiting: 'Waiting for the app window; you can open a window and click Re-align.',
+    wbStateLabels: {idle: 'Idle', running: 'Running', waiting: 'Waiting', done: 'Done', error: 'Error', stopped: 'Stopped', dispatched_gui: 'Pasted to GUI'},
+    wbPromptPlaceholder: 'Write one task to dispatch to multiple AI tools in parallel…',
+    wbPickDir: 'Choose folder', wbDirPlaceholder: 'Target working directory (absolute path)',
+    wbWorktree: 'Git Worktree isolation (prevent file conflicts)', wbReadOnly: 'Read-only mode (analyze only)',
+    wbAutoSubmit: 'Auto-press Enter after GUI paste', wbSend: '⚡ Dispatch', wbSending: 'Dispatching…',
+    wbHistory: 'Dispatch History', wbNoRuns: 'No multi-dispatch runs yet.',
+    wbChannelAuto: 'Auto', wbChannelCli: 'Official CLI', wbChannelGui: 'GUI Paste',
+    wbWinner: 'Pick winner', wbWinnerOn: '✓ Winner', wbStop: 'Stop', wbViewDiff: 'View Diff',
+    wbCleanWt: 'Clean Worktrees', wbWtCleaned: 'Worktrees cleaned', wbNoDiff: 'No file changes in this worktree yet.',
+    wbGuiReady: n => 'Prepared paste handoff for ' + n + ' desktop app(s)',
+    wbGuiBrowserCopy: 'Browser mode: copied task text to clipboard for manual paste.',
+    wbDoneTitle: name => name + ' finished',
+    wbDoneBody: 'Switch to its workbench tab in NOESIS to inspect the result.',
+    wbNotifyLabel: 'Desktop completion alerts', wbNotifyHint: 'Notify locally when a background tool finishes while you work elsewhere.',
+    wbSoundLabel: 'Completion sound', wbSoundHint: 'Play a subtle chime when a background task completes.',
+    wbAutoSubLabel: 'Auto-submit GUI paste', wbAutoSubHint: 'When off, NOESIS only pastes into the input box so you can review before hitting Enter.',
+    wbAxLabel: 'macOS Accessibility', wbAxOk: 'Granted · desktop docking enabled', wbAxMissing: 'Not granted · open System Settings to enable',
+    wbHooksTitle: 'Official Hook Snippets (Optional, instant status)',
+    wbHooksHint: 'NOESIS already reads local session logs automatically; adding official hooks enables instant running/waiting/done updates.',
+    wbCopy: 'Copy', wbCopied: 'Copied',
+    wbOn: 'On', wbOff: 'Off',
   },
 };
-let prefs = {lang: 'zh', view: 'todo', folded: ['done'], expanded: [], widths: {}, usage_period: '30d'};
+let prefs = {lang: 'zh', view: 'todo', folded: ['done'], expanded: [], widths: {}, usage_period: '30d',
+  workbench_notify: true, workbench_sound: false, workbench_auto_submit: false};
 const T = () => TEXT[prefs.lang] || TEXT.zh;
 const TAG_ICON = {urgent_important: '🔥', important: '🚀', urgent: '⚡', neither: '🍃'};
 const ORDER = ['todo', 'doing', 'done'];
@@ -2318,11 +2470,562 @@ function renderUsage() {
   root.append(split);
 }
 
+const WB_TOOL_IDS = ['antigravity', 'codex', 'claude_code', 'dsh'];
+let wbData = {tools: [], statuses: {}, hooks: {}};
+let wbDockState = {accessible: false, activeTool: null, docked: false, appRunning: false, launching: false, message: ''};
+let wbRuns = [];
+let wbCurrentRun = null;
+let wbCurrentTab = null;
+let wbCurrentDiff = null;
+let wbPollTimer = null;
+let wbComposer = {prompt: '', cwd: '', selected: new Set(['codex', 'antigravity']), channels: {}, isolate: true, readOnly: false, sending: false};
+const wbNotifiedStamp = {};
+const wbPasteWaiters = new Map();
+let wbPasteSeq = 0;
+
+function wbTool(id) { return (wbData.tools || []).find(item => item.id === id); }
+function wbToolName(id) {
+  const item = wbTool(id);
+  if (!item) return id;
+  return prefs.lang === 'en' ? item.name_en : item.name_zh;
+}
+function wbActiveToolView() {
+  const raw = location.hash.slice(1);
+  return raw.startsWith('tool:') ? raw.slice(5) : null;
+}
+
+function renderWorkbenchDots() {
+  const statuses = wbData.statuses || {};
+  for (const id of WB_TOOL_IDS) {
+    const dot = document.getElementById('wb-dot-' + id);
+    if (!dot) continue;
+    const st = statuses[id] || {state: 'idle', unread_done: false};
+    let cls = '';
+    if (st.state === 'running') cls = 'running';
+    else if (st.state === 'waiting') cls = 'waiting';
+    else if (st.state === 'done' && st.unread_done) cls = 'done';
+    dot.className = 'wb-dot' + (cls ? ' ' + cls : '');
+    dot.title = (T().wbStateLabels[st.state] || st.state) + (st.summary ? ' · ' + st.summary : '');
+  }
+}
+
+async function loadWorkbench() {
+  try {
+    wbData = await api('GET', '/api/workbench');
+    renderWorkbenchDots();
+    if (BRIDGE && wbData.tools && wbData.tools.length) {
+      const bundleIds = wbData.tools.flatMap(t => t.bundle_ids || []);
+      const appNames = wbData.tools.flatMap(t => t.app_names || []);
+      BRIDGE.postMessage({action: 'registerManaged', bundleIds, appNames});
+    }
+    if (!document.getElementById('view-settings').hidden) renderWorkbenchSettings();
+    if (!document.getElementById('view-tool').hidden) renderToolView(wbActiveToolView());
+    if (!document.getElementById('view-dispatch').hidden) renderDispatchView();
+  } catch {}
+}
+
+async function pollWorkbenchStatuses() {
+  try {
+    const res = await api('GET', '/api/workbench/status');
+    const prev = wbData.statuses || {};
+    wbData.statuses = res.statuses || {};
+    renderWorkbenchDots();
+    const activeTool = wbActiveToolView();
+    for (const id of WB_TOOL_IDS) {
+      const cur = wbData.statuses[id];
+      if (!cur || !cur.unread_done || activeTool === id) continue;
+      const key = cur.updated_at || 'done';
+      if (wbNotifiedStamp[id] === key) continue;
+      // Only fire notifications on transition (or after first baseline load).
+      if (Object.keys(prev).length && prefs.workbench_notify && BRIDGE) {
+        BRIDGE.postMessage({
+          action: 'notifyDone',
+          title: T().wbDoneTitle(wbToolName(id)),
+          body: cur.summary || T().wbDoneBody,
+          sound: Boolean(prefs.workbench_sound),
+        });
+      }
+      wbNotifiedStamp[id] = key;
+    }
+    if (!document.getElementById('view-tool').hidden && activeTool) renderToolView(activeTool);
+  } catch {}
+}
+
+function dockToolInNative(toolId, launch) {
+  if (!BRIDGE) return;
+  const item = wbTool(toolId);
+  if (!item) return;
+  const side = document.querySelector('.side');
+  const sideWidth = side ? Math.round(side.getBoundingClientRect().width) : 208;
+  BRIDGE.postMessage({
+    action: 'dockTool',
+    tool: toolId,
+    bundleIds: item.bundle_ids || [],
+    appNames: item.app_names || [],
+    sidebarWidth: sideWidth,
+    launch: Boolean(launch),
+  });
+}
+
+function renderToolView(toolId) {
+  if (!toolId) return;
+  const item = wbTool(toolId) || {id: toolId, name_zh: toolId, name_en: toolId, short: toolId.slice(0, 2).toUpperCase(), accent: '#3370ff'};
+  const st = (wbData.statuses || {})[toolId] || {state: 'idle'};
+  document.getElementById('wb-tool-title').textContent = wbToolName(toolId);
+  document.getElementById('wb-tool-sub').textContent = (T().wbStateLabels[st.state] || st.state)
+    + (st.summary ? ' · ' + st.summary : '');
+  const axBtn = document.getElementById('wb-tool-open-ax');
+  axBtn.hidden = !BRIDGE || Boolean(wbDockState.accessible);
+  const wrap = document.getElementById('wb-dock-wrap');
+  wrap.textContent = '';
+  const card = el('div', 'wb-dock-card');
+  const head = el('div', 'wb-dock-head');
+  const badge = el('div', 'wb-dock-badge', item.short || 'AI');
+  badge.style.background = item.accent || 'var(--blue)';
+  const headText = el('div');
+  headText.append(el('div', 'wb-dock-title', wbToolName(toolId)));
+  let desc = T().wbDockNativeOnly;
+  if (BRIDGE) {
+    if (!wbDockState.accessible) desc = T().wbDockNeedsAx;
+    else if (wbDockState.activeTool === toolId && wbDockState.docked) desc = T().wbDockDocked;
+    else if (wbDockState.activeTool === toolId && wbDockState.launching) desc = T().wbDockLaunching;
+    else if (!item.app_installed) desc = T().wbDockNotInstalled;
+    else desc = T().wbDockWaiting;
+  }
+  headText.append(el('div', 'wb-dock-sub', desc));
+  head.append(badge, headText);
+
+  const meta = el('div', 'wb-dock-meta');
+  const stPill = el('span', 'wb-pill ' + (st.state === 'running' ? 'run' : st.state === 'done' ? 'ok' : st.state === 'waiting' ? 'warn' : ''),
+    T().wbStateLabels[st.state] || st.state);
+  meta.append(stPill);
+  meta.append(el('span', 'wb-pill ' + (item.app_installed ? 'ok' : ''),
+    (item.app_installed ? '✓ ' : '× ') + (prefs.lang === 'en' ? 'Desktop App' : '桌面客户端')));
+  meta.append(el('span', 'wb-pill ' + (item.cli_available ? 'ok' : ''),
+    (item.cli_available ? '✓ ' : '× ') + (prefs.lang === 'en' ? 'Official CLI' : '官方 CLI')));
+
+  const actions = el('div', 'wb-dock-actions');
+  if (BRIDGE) {
+    const syncBtn = el('button', 'btn primary', T().wbResync);
+    syncBtn.onclick = () => dockToolInNative(toolId, true);
+    actions.append(syncBtn);
+    if (!wbDockState.accessible) {
+      const reqBtn = el('button', 'btn', T().wbReqAx);
+      reqBtn.onclick = () => BRIDGE.postMessage({action: 'checkAccessibility', prompt: true});
+      const openBtn = el('button', 'btn', T().wbOpenAx);
+      openBtn.onclick = () => BRIDGE.postMessage({action: 'openAccessibility'});
+      actions.append(reqBtn, openBtn);
+    }
+  }
+  const goDispatch = el('button', 'btn', T().dispatch);
+  goDispatch.onclick = () => { location.hash = 'dispatch'; };
+  actions.append(goDispatch);
+
+  card.append(head, meta, actions);
+  wrap.append(card);
+}
+
+async function loadWorkbenchRuns() {
+  try {
+    const res = await api('GET', '/api/workbench/runs');
+    wbRuns = res.runs || [];
+    if (!wbCurrentRun && wbRuns.length) await openWorkbenchRun(wbRuns[0].id);
+    else if (!document.getElementById('view-dispatch').hidden) renderDispatchHistory();
+  } catch {}
+}
+
+async function openWorkbenchRun(runId) {
+  try {
+    wbCurrentRun = await api('GET', '/api/workbench/runs/' + encodeURIComponent(runId));
+    wbCurrentDiff = null;
+    const keys = Object.keys(wbCurrentRun.targets || {});
+    if (!wbCurrentTab || !keys.includes(wbCurrentTab)) wbCurrentTab = keys[0] || null;
+    renderDispatchHistory();
+    renderDispatchRun();
+    scheduleRunPoll();
+  } catch (error) { toast(error.message); }
+}
+
+function scheduleRunPoll() {
+  if (wbPollTimer) { clearTimeout(wbPollTimer); wbPollTimer = null; }
+  if (!wbCurrentRun) return;
+  const anyRunning = Object.values(wbCurrentRun.targets || {}).some(t => t.state === 'running');
+  if (!anyRunning) return;
+  wbPollTimer = setTimeout(async () => {
+    try {
+      wbCurrentRun = await api('GET', '/api/workbench/runs/' + encodeURIComponent(wbCurrentRun.id));
+      renderDispatchRun();
+      pollWorkbenchStatuses();
+      if (Object.values(wbCurrentRun.targets || {}).some(t => t.state === 'running')) scheduleRunPoll();
+      else loadWorkbenchRuns();
+    } catch {}
+  }, 1200);
+}
+
+function sendPasteToNative(item) {
+  return new Promise(resolve => {
+    const reqId = 'p-' + (++wbPasteSeq);
+    wbPasteWaiters.set(reqId, resolve);
+    BRIDGE.postMessage({
+      action: 'pasteToApp',
+      requestId: reqId,
+      bundleIds: item.bundle_ids || [],
+      appNames: item.app_names || [],
+      text: item.text || '',
+      autoSubmit: Boolean(item.auto_submit),
+    });
+    setTimeout(() => {
+      if (wbPasteWaiters.has(reqId)) { wbPasteWaiters.delete(reqId); resolve({ok: false, error: 'timeout'}); }
+    }, 5000);
+  });
+}
+
+async function submitDispatch() {
+  const tools = [...wbComposer.selected];
+  if (!wbComposer.prompt.trim() || !wbComposer.cwd.trim() || !tools.length) {
+    toast(T().failed);
+    return;
+  }
+  wbComposer.sending = true;
+  renderDispatchView();
+  try {
+    const channels = {};
+    for (const id of tools) channels[id] = wbComposer.channels[id] || 'auto';
+    const created = await api('POST', '/api/workbench/dispatch', {
+      prompt: wbComposer.prompt,
+      cwd: wbComposer.cwd,
+      tools,
+      channels,
+      isolate_worktree: wbComposer.isolate,
+      read_only: wbComposer.readOnly,
+      auto_submit: Boolean(prefs.workbench_auto_submit),
+    });
+    wbCurrentRun = created;
+    wbCurrentDiff = null;
+    wbCurrentTab = Object.keys(created.targets || {})[0] || null;
+    wbComposer.prompt = '';
+    await loadWorkbenchRuns();
+    renderDispatchView();
+    scheduleRunPoll();
+    pollWorkbenchStatuses();
+
+    const guiItems = created.gui_dispatches || [];
+    if (guiItems.length) {
+      if (BRIDGE) {
+        let okCount = 0;
+        for (const g of guiItems) {
+          const res = await sendPasteToNative(g);
+          if (res && res.ok) okCount += 1;
+        }
+        toast(okCount ? T().wbGuiReady(okCount) : T().wbDockNeedsAx);
+      } else if (navigator.clipboard) {
+        await navigator.clipboard.writeText(guiItems[0].text || '').catch(() => {});
+        toast(T().wbGuiBrowserCopy);
+      }
+    }
+  } catch (error) {
+    toast(error.message);
+  } finally {
+    wbComposer.sending = false;
+    renderDispatchView();
+  }
+}
+
+function renderDispatchHistory() {
+  const hist = document.getElementById('wb-history');
+  if (!hist) return;
+  hist.textContent = '';
+  hist.append(el('div', 'wb-hist-head', T().wbHistory));
+  if (!wbRuns.length) {
+    hist.append(el('div', 'empty', T().wbNoRuns));
+    return;
+  }
+  for (const run of wbRuns) {
+    const btn = el('button', 'wb-hist-item' + (wbCurrentRun && wbCurrentRun.id === run.id ? ' active' : ''));
+    btn.append(el('div', 'wb-hist-prompt', run.prompt || run.id));
+    const names = Object.keys(run.targets || {}).map(wbToolName).join(' + ');
+    const meta = el('div', 'wb-hist-meta');
+    meta.append(el('span', '', names), el('span', '', shortTime(run.created_at)));
+    btn.append(meta);
+    btn.onclick = () => openWorkbenchRun(run.id);
+    hist.append(btn);
+  }
+}
+
+function renderDispatchComposer() {
+  const slot = document.getElementById('wb-composer-slot');
+  if (!slot) return;
+  slot.textContent = '';
+
+  const composer = el('div', 'wb-composer');
+  const ta = el('textarea', 'wb-textarea');
+  ta.placeholder = T().wbPromptPlaceholder;
+  ta.value = wbComposer.prompt;
+  ta.oninput = () => { wbComposer.prompt = ta.value; };
+  composer.append(ta);
+
+  const dirRow = el('div', 'wb-row');
+  const dirInput = el('input', 'wb-dir');
+  dirInput.placeholder = T().wbDirPlaceholder;
+  dirInput.value = wbComposer.cwd;
+  dirInput.oninput = () => { wbComposer.cwd = dirInput.value; };
+  const pickBtn = el('button', 'btn', T().wbPickDir);
+  pickBtn.onclick = async () => {
+    const picked = await pickFolder();
+    if (picked && picked.status === 'picked' && picked.path) {
+      wbComposer.cwd = picked.path;
+      renderDispatchComposer();
+    }
+  };
+  dirRow.append(dirInput, pickBtn);
+  composer.append(dirRow);
+
+  const todoDirs = [...new Set((state.todos || []).flatMap(item => item.folders || []))].slice(0, 6);
+  if (todoDirs.length) {
+    const quick = el('div', 'wb-quick-dirs');
+    for (const folder of todoDirs) {
+      const chip = el('button', 'wb-qdir', folder.split('/').filter(Boolean).pop() || folder);
+      chip.title = folder;
+      chip.onclick = () => { wbComposer.cwd = folder; renderDispatchComposer(); };
+      quick.append(chip);
+    }
+    composer.append(quick);
+  }
+
+  const toolsRow = el('div', 'wb-tools');
+  for (const id of WB_TOOL_IDS) {
+    const info = wbTool(id) || {id, cli_available: false};
+    const on = wbComposer.selected.has(id);
+    const chip = el('div', 'wb-tool-chip' + (on ? ' on' : ''));
+    const cb = el('input'); cb.type = 'checkbox'; cb.checked = on;
+    cb.onchange = () => { if (cb.checked) wbComposer.selected.add(id); else wbComposer.selected.delete(id); renderDispatchComposer(); };
+    const nameSpan = el('span', '', wbToolName(id));
+    const sel = el('select');
+    const opts = [
+      ['auto', T().wbChannelAuto + (info.cli_available ? ' (CLI)' : ' (GUI)')],
+      ['cli', T().wbChannelCli],
+      ['gui', T().wbChannelGui],
+    ];
+    for (const [val, label] of opts) {
+      const o = el('option', '', label); o.value = val;
+      if (val === 'cli' && !info.cli_available) o.disabled = true;
+      sel.append(o);
+    }
+    sel.value = wbComposer.channels[id] || 'auto';
+    sel.onchange = () => { wbComposer.channels[id] = sel.value; };
+    chip.append(cb, nameSpan, sel);
+    toolsRow.append(chip);
+  }
+  composer.append(toolsRow);
+
+  const optRow = el('div', 'wb-row');
+  const mkCheck = (checked, label, onChange) => {
+    const l = el('label', 'wb-check');
+    const c = el('input'); c.type = 'checkbox'; c.checked = checked; c.onchange = () => onChange(c.checked);
+    l.append(c, el('span', '', label));
+    return l;
+  };
+  optRow.append(
+    mkCheck(wbComposer.isolate, T().wbWorktree, v => { wbComposer.isolate = v; }),
+    mkCheck(wbComposer.readOnly, T().wbReadOnly, v => { wbComposer.readOnly = v; }),
+    mkCheck(Boolean(prefs.workbench_auto_submit), T().wbAutoSubmit, v => { savePrefs({workbench_auto_submit: v}); }),
+    el('span', 'spacer'),
+  );
+  const sendBtn = el('button', 'btn primary', wbComposer.sending ? T().wbSending : T().wbSend);
+  sendBtn.disabled = wbComposer.sending;
+  sendBtn.onclick = submitDispatch;
+  optRow.append(sendBtn);
+  composer.append(optRow);
+  slot.append(composer);
+}
+
+function renderDispatchRun() {
+  const slot = document.getElementById('wb-run-slot');
+  if (!slot) return;
+  slot.textContent = '';
+  if (!wbCurrentRun) return;
+  const card = el('div', 'wb-run-card');
+  const bar = el('div', 'wb-run-bar');
+  const tabs = el('div', 'wb-tabs');
+  const targetIds = Object.keys(wbCurrentRun.targets || {});
+  for (const tid of targetIds) {
+    const t = wbCurrentRun.targets[tid];
+    const isWin = wbCurrentRun.winner === tid;
+    const btn = el('button', 'wb-tab' + (wbCurrentTab === tid ? ' active' : '') + (isWin ? ' winner' : ''));
+    const label = (isWin ? '✓ ' : '') + wbToolName(tid) + ' · ' + (T().wbStateLabels[t.state] || t.state)
+      + (typeof t.duration_ms === 'number' && t.duration_ms > 0 ? ' (' + (t.duration_ms / 1000).toFixed(1) + 's)' : '');
+    btn.textContent = label;
+    btn.onclick = () => { wbCurrentTab = tid; wbCurrentDiff = null; renderDispatchRun(); };
+    tabs.append(btn);
+  }
+  bar.append(tabs, el('span', 'spacer'));
+
+  const cur = wbCurrentTab ? wbCurrentRun.targets[wbCurrentTab] : null;
+  if (cur) {
+    if (cur.state === 'running') {
+      const stopBtn = el('button', 'btn danger', T().wbStop);
+      stopBtn.onclick = async () => {
+        wbCurrentRun = await api('POST', '/api/workbench/runs/' + encodeURIComponent(wbCurrentRun.id) + '/stop', {tool: wbCurrentTab});
+        renderDispatchRun();
+      };
+      bar.append(stopBtn);
+    }
+    const winBtn = el('button', 'btn', wbCurrentRun.winner === wbCurrentTab ? T().wbWinnerOn : T().wbWinner);
+    winBtn.onclick = async () => {
+      const next = wbCurrentRun.winner === wbCurrentTab ? null : wbCurrentTab;
+      wbCurrentRun = await api('POST', '/api/workbench/runs/' + encodeURIComponent(wbCurrentRun.id) + '/select', {tool: next});
+      renderDispatchRun();
+    };
+    bar.append(winBtn);
+    if (cur.worktree_path && !cur.worktree_cleaned) {
+      const diffBtn = el('button', 'btn', T().wbViewDiff);
+      diffBtn.onclick = async () => {
+        try {
+          wbCurrentDiff = await api('GET', '/api/workbench/runs/' + encodeURIComponent(wbCurrentRun.id) + '/diff?tool=' + encodeURIComponent(wbCurrentTab));
+          renderDispatchRun();
+        } catch (error) { toast(error.message); }
+      };
+      bar.append(diffBtn);
+    }
+  }
+  const hasAnyWt = Object.values(wbCurrentRun.targets || {}).some(t => t.worktree_path && !t.worktree_cleaned);
+  if (hasAnyWt) {
+    const cleanBtn = el('button', 'btn', T().wbCleanWt);
+    cleanBtn.onclick = async () => {
+      try {
+        await api('POST', '/api/workbench/runs/' + encodeURIComponent(wbCurrentRun.id) + '/cleanup', {});
+        toast(T().wbWtCleaned);
+        await openWorkbenchRun(wbCurrentRun.id);
+      } catch (error) { toast(error.message); }
+    };
+    bar.append(cleanBtn);
+  }
+  card.append(bar);
+
+  if (cur) {
+    const meta = el('div', 'wb-run-bar');
+    meta.style.background = '#fff';
+    meta.append(el('span', 'wb-pill', (cur.channel === 'cli' ? T().wbChannelCli : T().wbChannelGui)));
+    if (cur.branch) meta.append(el('span', 'wb-pill ok', '🌿 ' + cur.branch));
+    if (cur.workdir) meta.append(el('span', 'wb-pill', cur.workdir));
+    if (cur.error) meta.append(el('span', 'wb-pill warn', cur.error));
+    card.append(meta);
+
+    const out = el('pre', 'wb-output', cur.output || (cur.state === 'running' ? '…' : cur.state === 'dispatched_gui' ? wbCurrentRun.prompt : ''));
+    card.append(out);
+    if (wbCurrentDiff && wbCurrentDiff.tool === wbCurrentTab) {
+      const box = el('div', 'wb-diff-box');
+      box.append(el('strong', '', 'Git Diff · ' + (wbCurrentDiff.branch || '')));
+      const text = [wbCurrentDiff.status, wbCurrentDiff.stat, wbCurrentDiff.diff].filter(Boolean).join('\n\n') || T().wbNoDiff;
+      box.append(el('pre', '', text));
+      card.append(box);
+    }
+  }
+  slot.append(card);
+}
+
+function renderDispatchView() {
+  renderDispatchHistory();
+  renderDispatchComposer();
+  renderDispatchRun();
+}
+
+function renderWorkbenchSettings() {
+  const card = document.getElementById('wb-settings-card');
+  if (!card) return;
+  card.textContent = '';
+  const mkToggle = (label, hint, value, key) => {
+    const row = el('div', 'setting');
+    row.style.padding = '10px 0';
+    row.style.borderBottom = '1px solid var(--line-2)';
+    const left = el('div');
+    left.append(el('div', 'label', label), el('div', 'hint', hint));
+    const seg = el('div', 'segment');
+    const bOn = el('button', value ? 'on' : '', T().wbOn);
+    const bOff = el('button', !value ? 'on' : '', T().wbOff);
+    bOn.onclick = () => { savePrefs({[key]: true}); renderWorkbenchSettings(); };
+    bOff.onclick = () => { savePrefs({[key]: false}); renderWorkbenchSettings(); };
+    seg.append(bOn, bOff);
+    row.append(left, seg);
+    return row;
+  };
+  card.append(
+    mkToggle(T().wbNotifyLabel, T().wbNotifyHint, Boolean(prefs.workbench_notify), 'workbench_notify'),
+    mkToggle(T().wbSoundLabel, T().wbSoundHint, Boolean(prefs.workbench_sound), 'workbench_sound'),
+    mkToggle(T().wbAutoSubLabel, T().wbAutoSubHint, Boolean(prefs.workbench_auto_submit), 'workbench_auto_submit'),
+  );
+  if (BRIDGE) {
+    const axRow = el('div', 'setting');
+    axRow.style.padding = '10px 0';
+    axRow.style.borderBottom = '1px solid var(--line-2)';
+    const left = el('div');
+    left.append(el('div', 'label', T().wbAxLabel), el('div', 'hint', wbDockState.accessible ? T().wbAxOk : T().wbAxMissing));
+    const btn = el('button', 'btn', T().wbOpenAx);
+    btn.onclick = () => BRIDGE.postMessage({action: 'openAccessibility'});
+    axRow.append(left, btn);
+    card.append(axRow);
+  }
+  const hookWrap = el('div');
+  hookWrap.style.paddingTop = '12px';
+  hookWrap.append(el('div', 'label', T().wbHooksTitle), el('div', 'hint', T().wbHooksHint));
+  const hooks = wbData.hooks || {};
+  for (const [title, snippet] of [['Claude Code (~/.claude/settings.json)', hooks.claude_code], ['Codex (~/.codex/config.toml)', hooks.codex]]) {
+    if (!snippet) continue;
+    const head = el('div', 'wb-row');
+    head.style.marginTop = '10px';
+    const copyBtn = el('button', 'btn', T().wbCopy);
+    copyBtn.onclick = () => {
+      navigator.clipboard?.writeText(snippet).then(() => toast(T().wbCopied)).catch(() => {});
+    };
+    head.append(el('strong', '', title), el('span', 'spacer'), copyBtn);
+    hookWrap.append(head, el('pre', 'wb-hook-pre', snippet));
+  }
+  card.append(hookWrap);
+}
+
+window.noesisDockState = payload => {
+  wbDockState = payload || {};
+  const activeTool = wbActiveToolView();
+  if (activeTool && !document.getElementById('view-tool').hidden) renderToolView(activeTool);
+  if (!document.getElementById('view-settings').hidden) renderWorkbenchSettings();
+};
+window.noesisShortcut = payload => {
+  if (payload && payload.target) location.hash = payload.target;
+};
+window.noesisPasteResult = payload => {
+  const reqId = payload && payload.requestId;
+  if (reqId && wbPasteWaiters.has(reqId)) {
+    const fn = wbPasteWaiters.get(reqId);
+    wbPasteWaiters.delete(reqId);
+    fn(payload);
+  }
+};
+
 async function route() {
-  const [view, day] = location.hash.slice(1).split('/');
-  const name = ['goal', 'routine', 'daily', 'usage', 'settings'].includes(view) ? view : 'todo';
+  const rawHash = location.hash.slice(1);
+  if (rawHash.startsWith('tool:') && WB_TOOL_IDS.includes(rawHash.slice(5))) {
+    const toolId = rawHash.slice(5);
+    closeFloating();
+    for (const key of ['goal', 'routine', 'todo', 'daily', 'usage', 'dispatch', 'settings']) {
+      document.getElementById('view-' + key).hidden = true;
+    }
+    document.getElementById('view-tool').hidden = false;
+    document.querySelectorAll('.nav').forEach(node => node.classList.toggle('active', node.dataset.view === rawHash));
+    document.title = 'NOESIS · ' + wbToolName(toolId);
+    reportDragArea();
+    if (prefs.view !== rawHash) savePrefs({view: rawHash});
+    renderToolView(toolId);
+    api('POST', '/api/workbench/ack', {tool: toolId}).then(() => pollWorkbenchStatuses()).catch(() => {});
+    dockToolInNative(toolId, true);
+    return;
+  }
+  if (BRIDGE) BRIDGE.postMessage({action: 'undock', hideActive: true});
+  const [view, day] = rawHash.split('/');
+  const name = ['goal', 'routine', 'daily', 'usage', 'dispatch', 'settings'].includes(view) ? view : 'todo';
   closeFloating();
-  for (const key of ['goal', 'routine', 'todo', 'daily', 'usage', 'settings']) document.getElementById('view-' + key).hidden = name !== key;
+  for (const key of ['goal', 'routine', 'todo', 'daily', 'usage', 'dispatch', 'tool', 'settings']) {
+    document.getElementById('view-' + key).hidden = name !== key;
+  }
   document.querySelectorAll('.nav').forEach(node => node.classList.toggle('active', node.dataset.view === name));
   document.title = 'NOESIS · ' + T()[name];
   reportDragArea();
@@ -2338,12 +3041,17 @@ async function route() {
     await loadGoal();
   } else if (name === 'routine') {
     await loadRoutine();
+  } else if (name === 'dispatch') {
+    await loadWorkbenchRuns();
+    renderDispatchView();
+  } else if (name === 'settings') {
+    renderWorkbenchSettings();
   }
 }
 function setLanguage(lang) {
   if (lang === prefs.lang) return;
   savePrefs({lang});
-  applyText(); render(); if (usageData) renderUsage(); renderGoalBadge(); renderRoutineBadge(); loadDays(); route();
+  applyText(); render(); if (usageData) renderUsage(); renderGoalBadge(); renderRoutineBadge(); renderWorkbenchDots(); renderWorkbenchSettings(); loadDays(); route();
 }
 
 document.getElementById('create').onclick = () => createIn('todo');
@@ -2395,6 +3103,15 @@ document.querySelectorAll('#usage-source button').forEach(node => node.onclick =
   loadUsage(false);
 });
 document.querySelectorAll('#lang button').forEach(node => node.onclick = () => setLanguage(node.dataset.lang));
+document.getElementById('wb-refresh').onclick = () => { loadWorkbench(); loadWorkbenchRuns(); };
+document.getElementById('wb-tool-resync').onclick = () => { const t = wbActiveToolView(); if (t) dockToolInNative(t, true); };
+document.getElementById('wb-tool-open-ax').onclick = () => { if (BRIDGE) BRIDGE.postMessage({action: 'openAccessibility'}); };
+window.addEventListener('keydown', event => {
+  if (!event.altKey || event.metaKey || event.ctrlKey) return;
+  const map = {'0': 'dispatch', '1': 'tool:antigravity', '2': 'tool:codex', '3': 'tool:claude_code', '4': 'tool:dsh'};
+  if (map[event.key]) { event.preventDefault(); location.hash = map[event.key]; }
+});
+setInterval(pollWorkbenchStatuses, 3000);
 document.querySelectorAll('.nav').forEach(node => node.onclick = () => {
   const view = node.dataset.view;
   location.hash = view === 'daily' && currentDay ? 'daily/' + currentDay : view;
@@ -2417,7 +3134,7 @@ window.addEventListener('focus', () => {
   applyWidths();
   if (!location.hash && prefs.view !== 'todo') history.replaceState(null, '', '#' + prefs.view);
   applyText();
-  await Promise.all([load(), loadDays(), loadGoal(), loadRoutine(), ...(location.hash.startsWith('#usage') ? [] : [loadUsage(false)])]);
+  await Promise.all([load(), loadDays(), loadGoal(), loadRoutine(), loadWorkbench(), ...(location.hash.startsWith('#usage') ? [] : [loadUsage(false)])]);
   route();
 })();
 </script>

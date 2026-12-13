@@ -229,6 +229,7 @@ def test_prefs_persist_in_data_dir_and_reject_unknown_values(config):
     board = Board(config, 8765)
     assert json.loads(request(board, 'GET', '/api/prefs')[1]) == {
         'lang': 'zh', 'view': 'todo', 'folded': ['done'], 'expanded': [], 'widths': {}, 'usage_period': '30d',
+        'workbench_notify': True, 'workbench_sound': False, 'workbench_auto_submit': False,
     }
     assert request(board, 'PUT', '/api/prefs', {'lang': 'en', 'folded': [], 'widths': {'title': 320}})[0] == 200
     # A new board (new port after an app restart) still sees the saved choices.

@@ -138,6 +138,13 @@ def parser() -> argparse.ArgumentParser:
     ack.add_argument('date')
     ack.add_argument('--failure',action='store_true')
     ack.add_argument('--data-dir',type=Path,default=argparse.SUPPRESS)
+    wb_hook = sub.add_parser('workbench-hook', help='接收官方 Hook 回调并更新工作台状态')
+    wb_hook.add_argument('tool', choices=['antigravity', 'codex', 'claude_code', 'dsh'])
+    wb_hook.add_argument('state', choices=['idle', 'running', 'waiting', 'done'])
+    wb_hook.add_argument('--summary', default='')
+    wb_hook.add_argument('--session-id', default='')
+    wb_hook.add_argument('--data-dir', type=Path, default=argparse.SUPPRESS)
+    wb_hook.add_argument('extra', nargs='*', help=argparse.SUPPRESS)
     for name, help_text in [("init", "初始化目录、配置与数据库，可重复运行"), ("doctor", "只读检查路径与权限，列出手动操作")]:
         command = sub.add_parser(name, help=help_text)
         command.add_argument("--data-dir", type=Path, default=argparse.SUPPRESS, help="数据目录")
@@ -269,6 +276,13 @@ def main(argv: list[str] | None = None) -> int:
             from .usage import read_usage
             output = read_usage(config, period=args.period, day=args.day,
                                 source=args.source, sync=not args.no_sync)
+            print(json.dumps(output, ensure_ascii=False))
+            return 0
+        if args.command == 'workbench-hook':
+            from .workbench_status import record_hook_event
+            output = record_hook_event(
+                config, args.tool, args.state, summary=args.summary, session_id=args.session_id
+            )
             print(json.dumps(output, ensure_ascii=False))
             return 0
         if args.command in {"stats", "search"}:

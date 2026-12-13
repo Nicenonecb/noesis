@@ -115,6 +115,8 @@ def test_end_to_end_all_text_sources_redact_before_daily(tmp_path,monkeypatch):
     from noesis.capture import browser_bridge
     config=initialize(tmp_path/'data')
     config.values['sources']['git']=False
+    config.values['sources']['antigravity']=False
+    config.values['sources']['magpie']=False
     secrets=['sk-'+chr(65+i)*24 for i in range(8)]
     now=datetime.now(timezone.utc);day=now.astimezone(config.timezone).date()
     cc=tmp_path/'cc';cc.mkdir();cx=tmp_path/'cx';cx.mkdir()

@@ -11,6 +11,7 @@ import sys
 from . import __version__
 from .config import ConfigError, initialize, load_config
 from .doctor import diagnose
+from .models import USAGE_SOURCES
 from .redact import redact
 from .runtime import AlreadyRunning, run_logger, collection_lock
 
@@ -114,11 +115,12 @@ def parser() -> argparse.ArgumentParser:
     add_todo.add_argument('--tag', choices=['urgent_important', 'important', 'urgent', 'neither'])
     add_todo.add_argument('--category', default='')
     add_todo.add_argument('--folder', action='append', default=[], help='关联文件夹，可重复')
-    usage = sub.add_parser('usage', help='统计本机 AI 模型与 Token 消耗（当天/7天/30天/365天）')
+    from .usage import PERIODS
+    usage = sub.add_parser('usage', help='统计本机 AI 模型与 Token 消耗（当天/7天/30天/本年度/365天/累计）')
     usage.add_argument('--data-dir', type=Path, default=argparse.SUPPRESS)
-    usage.add_argument('--period', choices=['today', '7d', '30d', '365d'], default='30d')
+    usage.add_argument('--period', choices=list(PERIODS), default='30d')
     usage.add_argument('--day', help='查看指定日期 YYYY-MM-DD 的按小时消耗')
-    usage.add_argument('--source', choices=['all', 'claude_code', 'codex', 'dsh', 'noesis'], default='all')
+    usage.add_argument('--source', choices=['all', *sorted(USAGE_SOURCES)], default='all')
     usage.add_argument('--no-sync', action='store_true', help='仅读取已入库数据，不增量扫描会话文件')
     digest=sub.add_parser('digest',help='用 DeepSeek 生成指定完整日期的晨报')
     digest.add_argument('--data-dir',type=Path,default=argparse.SUPPRESS)

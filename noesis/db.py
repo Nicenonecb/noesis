@@ -89,7 +89,12 @@ def upsert_token_usage(conn, records):
             cache_read_tokens,cache_write_tokens,reasoning_tokens,total_tokens)
            VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)
            ON CONFLICT(source,usage_id) DO UPDATE SET
-           model=excluded.model,
+           model=CASE
+               WHEN excluded.model IN ('codex','magpie','deepseek','antigravity')
+                    AND token_usage.model NOT IN ('codex','magpie','deepseek','antigravity')
+               THEN token_usage.model
+               ELSE excluded.model
+           END,
            session_id=COALESCE(excluded.session_id, token_usage.session_id),
            project=COALESCE(excluded.project, token_usage.project),
            input_tokens=MAX(token_usage.input_tokens, excluded.input_tokens),
@@ -97,7 +102,11 @@ def upsert_token_usage(conn, records):
            cache_read_tokens=MAX(token_usage.cache_read_tokens, excluded.cache_read_tokens),
            cache_write_tokens=MAX(token_usage.cache_write_tokens, excluded.cache_write_tokens),
            reasoning_tokens=MAX(token_usage.reasoning_tokens, excluded.reasoning_tokens),
-           total_tokens=MAX(token_usage.total_tokens, excluded.total_tokens)''',
+           total_tokens=MAX(
+               MAX(token_usage.total_tokens, excluded.total_tokens),
+               MAX(token_usage.input_tokens, excluded.input_tokens)
+               + MAX(token_usage.output_tokens, excluded.output_tokens)
+           )''',
         rows,
     )
     return len(rows)

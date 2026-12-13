@@ -204,6 +204,109 @@ body.dragging .data:not(.drop-inside) .cell.editable:hover { box-shadow: none; }
 .doc li h1, .doc li h2, .doc li h3, .doc li h4, .doc li h5, .doc li h6 { font-size: 14px; margin: 10px 0 4px; padding: 0; border: 0; color: var(--text); }
 .doc li p { margin: 4px 0; }
 .doc li table, .doc li pre { margin: 6px 0; }
+.goal-doc .task-list-item { list-style: none; }
+.goal-doc .task-list-item-checkbox { margin: 0 7px 0 -19px; vertical-align: -1px; }
+.goal-doc .task-list-item-checkbox:enabled { cursor: pointer; }
+.goal-doc li:has(> .task-list-item-checkbox:checked), .goal-doc li:has(> p > .task-list-item-checkbox:checked) { color: var(--text-3); }
+.g-hero { max-width: 880px; margin: 0 auto 12px; }
+.g-title { font-size: 22px; font-weight: 600; margin: 0 0 4px; }
+.g-motto { color: var(--text-2); font-size: 14px; margin: 0 0 16px; }
+.g-stage { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; margin: 0 0 14px; padding: 10px 14px;
+  border-radius: 8px; background: var(--blue-bg); }
+.g-stage-label { color: var(--blue); font-size: 12px; font-weight: 500; }
+.g-stage-name { font-size: 15px; font-weight: 600; }
+.g-stage-date { color: var(--text-2); font-size: 12px; margin-left: auto; font-variant-numeric: tabular-nums; }
+.g-hist { max-width: 880px; margin: 0 auto; }
+#view-routine .top { gap: 10px; }
+.r-weeknav { display: inline-flex; gap: 4px; flex: none; }
+.r-weeknav .btn { height: 28px; padding: 0 10px; font-variant-numeric: tabular-nums; }
+.r-weeknav[hidden], #routine-mode[hidden], #goal-tab[hidden] { display: none; }
+.r-strip { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; }
+.r-dbtn { display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 8px 4px; border-radius: 10px; background: #fff;
+  border: 1px solid var(--line-2); font-variant-numeric: tabular-nums; min-width: 0; }
+.r-dbtn:hover { border-color: var(--line); }
+.r-dbtn.on { border-color: var(--blue); box-shadow: inset 0 0 0 1px var(--blue); }
+.r-dw { font-size: 12px; color: var(--text-2); white-space: nowrap; }
+.r-dd { font-size: 15px; font-weight: 600; }
+.r-dn { font-size: 11px; color: var(--text-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.today > .r-dw, .today > .r-dd { color: var(--blue); }
+.r-split { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(280px, 1fr); gap: 16px; align-items: start; }
+@media (max-width: 1040px) { .r-split { grid-template-columns: minmax(0, 1fr); } }
+.r-side { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.r-row { display: grid; grid-template-columns: 50px 16px minmax(0, 1fr) 22px; column-gap: 10px; padding: 10px 8px; border-radius: 8px; }
+.r-row.past { opacity: .5; }
+.r-row.now { background: var(--blue-bg); }
+.r-time { display: flex; flex-direction: column; color: var(--text-3); font-size: 12px; line-height: 1.5; font-variant-numeric: tabular-nums; }
+.r-time b { color: var(--text); font-weight: 600; font-size: 13px; }
+.r-rail { position: relative; display: flex; justify-content: center; }
+.r-rail::before { content: ''; position: absolute; top: -10px; bottom: -10px; width: 2px; background: var(--line-2); }
+.r-row:first-child .r-rail::before { top: 8px; }
+.r-row:last-child .r-rail::before { bottom: calc(100% - 8px); }
+.r-dot { position: relative; width: 12px; height: 12px; margin-top: 3px; border-radius: 50%; background: var(--k); box-shadow: 0 0 0 3px #fff; }
+.r-row.now .r-dot { box-shadow: 0 0 0 3px var(--blue-bg), 0 0 0 5px var(--k); }
+.r-row.gap .r-dot { background: #fff; border: 2px dashed var(--line); }
+.r-body { min-width: 0; }
+.r-title { font-size: 14px; font-weight: 500; }
+.r-row.gap .r-title { color: var(--text-3); font-size: 13px; font-weight: 400; }
+.r-meta { display: flex; align-items: center; gap: 6px; margin-top: 2px; color: var(--text-3); font-size: 12px; font-variant-numeric: tabular-nums; }
+.r-kind { padding: 0 6px; border-radius: 4px; font-size: 11px; line-height: 17px; color: var(--k); background: color-mix(in srgb, var(--k) 13%, #fff); }
+.r-note { margin-top: 4px; color: var(--text-2); font-size: 12.5px; line-height: 1.6; }
+.r-prog { margin-top: 8px; }
+.r-prog-text { margin-top: 4px; color: var(--blue); font-size: 12px; font-weight: 500; }
+.r-check { width: 17px; height: 17px; margin: 2px 0 0; cursor: pointer; accent-color: var(--green); }
+.r-check:disabled { cursor: default; }
+.r-now-title { margin: 8px 0 2px; font-size: 18px; font-weight: 600; }
+.r-now-sub { color: var(--text-2); font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.r-next { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line-2); color: var(--text-2); font-size: 12.5px; }
+.r-tip { color: var(--text-2); font-size: 13px; line-height: 1.7; }
+.r-alloc { display: flex; flex-direction: column; gap: 9px; }
+.r-arow { display: grid; grid-template-columns: 56px minmax(0, 1fr) 84px; align-items: center; gap: 10px; font-size: 12.5px; }
+.r-arow .g-fill { background: var(--k); }
+.r-aval { text-align: right; color: var(--text-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.r-error { padding: 14px 16px; border: 1px solid #f6c7c4; border-radius: 10px; background: #fff5f4; color: var(--red); white-space: pre-wrap; }
+.r-week { display: grid; grid-template-columns: 46px repeat(7, minmax(0, 1fr)); }
+.r-wh { display: flex; flex-direction: column; align-items: center; padding: 4px 2px 8px; border-radius: 8px; font-variant-numeric: tabular-nums; min-width: 0; }
+.r-wh:hover { background: var(--bg-hover); }
+.r-axis { position: relative; }
+.r-axis span { position: absolute; right: 8px; transform: translateY(-50%); color: var(--text-3); font-size: 11px; font-variant-numeric: tabular-nums; }
+.r-col { position: relative; border-left: 1px solid var(--line-2);
+  background-image: repeating-linear-gradient(to bottom, var(--line-2) 0 1px, transparent 1px var(--hour)); }
+.r-col.today { background-color: rgba(51,112,255,.04); }
+.r-blk { position: absolute; left: 3px; right: 3px; display: flex; flex-direction: column; justify-content: flex-start;
+  overflow: hidden; padding: 2px 6px; border-radius: 5px; border-left: 3px solid var(--k);
+  background: color-mix(in srgb, var(--k) 15%, #fff); color: var(--text); font-size: 11.5px; line-height: 1.35; text-align: left; }
+.r-blk:hover { z-index: 2; filter: brightness(.97); }
+.r-blk b { display: block; overflow: hidden; font-weight: 500; white-space: nowrap; text-overflow: ellipsis; }
+.r-blk small { color: var(--text-2); font-size: 10.5px; font-variant-numeric: tabular-nums; }
+.r-blk.done b::after { content: ' ✓'; color: var(--green); font-weight: 700; }
+.r-blk.sleep { border-left-color: #a5a8e6; background: repeating-linear-gradient(135deg, #f0f1fb 0 6px, #f7f7fd 6px 12px); color: var(--text-3); cursor: default; }
+.r-nowline { position: absolute; left: -1px; right: 0; z-index: 3; height: 2px; background: var(--red); pointer-events: none; }
+.r-nowline::before { content: ''; position: absolute; left: -4px; top: -3px; width: 8px; height: 8px; border-radius: 50%; background: var(--red); }
+.g-hist-day { font-size: 14px; font-weight: 600; margin: 22px 0 8px; padding-bottom: 6px; border-bottom: 1px solid var(--line-2); }
+.g-hist-day:first-child { margin-top: 0; }
+.g-rev { display: grid; grid-template-columns: 52px 84px minmax(0, 1fr); gap: 10px; padding: 8px 0; font-size: 13px; }
+.g-rev + .g-rev { border-top: 1px dashed var(--line-2); }
+.g-rev-time { color: var(--text-3); font-variant-numeric: tabular-nums; }
+.g-rev-src { justify-self: start; height: 20px; padding: 0 7px; border-radius: 4px; background: var(--bg-hover); color: var(--text-2); font-size: 12px; line-height: 20px; }
+.g-rev-list { display: flex; flex-direction: column; gap: 3px; min-width: 0; overflow-wrap: anywhere; }
+.g-chg-done { color: #1f7a17; }
+.g-chg-undone { color: var(--text-3); }
+.g-chg-add { color: var(--text); }
+.g-chg-del { color: var(--red); text-decoration: line-through; }
+.g-chg-note { color: var(--text-3); }
+.g-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 900px) { .g-stats { grid-template-columns: minmax(0, 1fr); } }
+.g-stat { display: flex; flex-direction: column; gap: 6px; border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; min-width: 0; }
+.g-label { color: var(--text-3); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.g-num { font-size: 26px; font-weight: 600; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.g-num small { margin-left: 4px; color: var(--text-2); font-size: 13px; font-weight: 400; }
+.g-track { height: 6px; border-radius: 3px; background: var(--line-2); overflow: hidden; }
+.g-fill { height: 100%; border-radius: 3px; background: var(--blue); }
+.g-fill.done { background: var(--green); }
+.g-secs { margin-top: 12px; border: 1px solid var(--line); border-radius: 8px; padding: 6px 14px; }
+.g-sec { display: grid; grid-template-columns: minmax(0, 1fr) 160px 48px; align-items: center; gap: 12px; height: 32px; font-size: 13px; }
+.g-sec-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.g-sec-n { text-align: right; color: var(--text-2); font-variant-numeric: tabular-nums; }
 
 .settings { flex: 1; overflow: auto; padding: 28px 40px; }
 .card { max-width: 640px; border: 1px solid var(--line); border-radius: 8px; }
@@ -240,7 +343,11 @@ body.dragging .data:not(.drop-inside) .cell.editable:hover { box-shadow: none; }
 .u-psub { color: var(--text-3); font-size: 12px; font-variant-numeric: tabular-nums; }
 .u-stats-pills { margin-left: auto; display: flex; align-items: center; flex-wrap: wrap; gap: 8px; font-size: 12px; color: var(--text-2); font-variant-numeric: tabular-nums; }
 .u-stat-pill { padding: 2px 9px; border-radius: 10px; background: var(--bg-hover); }
+.u-stat-pill.accent { background: var(--blue-bg); color: var(--blue); font-weight: 500; cursor: pointer; border: 0; font-family: inherit; font-size: inherit; }
+.u-stat-pill.accent:hover { filter: brightness(.96); }
 .u-stat-pill strong { font-weight: 600; color: var(--text); }
+#view-usage .top { gap: 10px; }
+@media (max-width: 1200px) { #view-usage .top .sub { display: none; } }
 
 .hm-scroll { overflow-x: auto; padding-bottom: 2px; }
 .hm-grid-wrap { display: flex; flex-direction: column; width: 100%; min-width: 780px; }
@@ -270,10 +377,10 @@ body.dragging .data:not(.drop-inside) .cell.editable:hover { box-shadow: none; }
 .u-leg-item { display: inline-flex; align-items: center; gap: 5px; max-width: 220px; }
 .u-dot { width: 9px; height: 9px; border-radius: 50%; flex: none; display: inline-block; }
 .u-chart { position: relative; height: 212px; display: flex; flex-direction: column; padding-top: 6px; }
-.u-plot { position: relative; flex: 1; display: flex; margin-left: 46px; border-bottom: 1px solid var(--line); }
-.u-ylines { position: absolute; inset: 0 0 0 -46px; pointer-events: none; display: flex; flex-direction: column; justify-content: space-between; }
+.u-plot { position: relative; flex: 1; display: flex; margin-left: 60px; border-bottom: 1px solid var(--line); }
+.u-ylines { position: absolute; inset: 0 0 0 -60px; pointer-events: none; display: flex; flex-direction: column; justify-content: space-between; }
 .u-yline { display: flex; align-items: center; gap: 6px; width: 100%; height: 0; }
-.u-yline span { width: 40px; text-align: right; color: var(--text-3); font-size: 11px; font-variant-numeric: tabular-nums; transform: translateY(-1px); }
+.u-yline span { width: 54px; flex: none; white-space: nowrap; text-align: right; color: var(--text-3); font-size: 11px; font-variant-numeric: tabular-nums; transform: translateY(-1px); }
 .u-yline i { flex: 1; border-top: 1px dashed var(--line-2); }
 .u-yline:last-child i { border-top-color: transparent; }
 .u-bars { position: relative; z-index: 1; flex: 1; display: flex; align-items: flex-end; gap: 4px; padding: 0 4px; height: 100%; }
@@ -284,26 +391,33 @@ body.dragging .data:not(.drop-inside) .cell.editable:hover { box-shadow: none; }
 .u-bcol.active { background: rgba(51,112,255,.09); }
 .u-bstack { width: 100%; max-width: 34px; display: flex; flex-direction: column-reverse; border-radius: 4px 4px 0 0; overflow: hidden; min-height: 0; }
 .u-bseg { width: 100%; min-height: 1.5px; transition: height .18s ease; }
-.u-xlabels { display: flex; gap: 4px; margin-left: 46px; padding: 6px 4px 0; height: 22px; }
+.u-xlabels { display: flex; gap: 4px; margin-left: 60px; padding: 6px 4px 0; height: 22px; }
 .u-xlabel { flex: 1; min-width: 0; text-align: center; color: var(--text-3); font-size: 11px; font-variant-numeric: tabular-nums;
   white-space: nowrap; overflow: visible; }
 
-.u-split { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 16px; align-items: start; }
-@media (max-width: 1040px) { .u-split { grid-template-columns: minmax(0, 1fr); } }
+.u-split { display: grid; grid-template-columns: minmax(0, 1.85fr) minmax(300px, 1fr); gap: 16px; align-items: start; }
+@media (max-width: 1120px) { .u-split { grid-template-columns: minmax(0, 1fr); } }
 .u-share-bar { display: flex; height: 10px; border-radius: 5px; overflow: hidden; background: var(--line-2); margin-bottom: 14px; gap: 1px; }
 .u-share-bar i { display: block; height: 100%; min-width: 3px; }
+.u-table-wrap { overflow-x: auto; }
 .u-table { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
 .u-table th { text-align: right; color: var(--text-3); font-weight: 500; font-size: 12px; padding: 6px 8px; border-bottom: 1px solid var(--line-2); white-space: nowrap; }
-.u-table th:first-child, .u-table td:first-child { text-align: left; padding-left: 2px; }
-.u-table td { text-align: right; padding: 9px 8px; border-bottom: 1px solid var(--line-2); vertical-align: middle; }
+.u-table th:first-child, .u-table td:first-child { text-align: left; padding-left: 2px; white-space: normal; }
+.u-table th:last-child, .u-table td:last-child { padding-right: 2px; }
+.u-table td { text-align: right; padding: 10px 8px; border-bottom: 1px solid var(--line-2); vertical-align: top; white-space: nowrap; line-height: 1.35; }
 .u-table tr:last-child td { border-bottom: 0; }
 .u-table tr:hover td { background: #fafbfc; }
-.u-mcell { display: flex; align-items: center; gap: 8px; min-width: 0; }
-.u-mname { font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 230px; }
-.u-src-tag { display: inline-flex; align-items: center; height: 18px; padding: 0 6px; border-radius: 4px;
-  background: var(--bg-hover); color: var(--text-2); font-size: 11px; font-weight: 400; flex: none; }
-.u-subnum { display: block; color: var(--text-3); font-size: 11px; }
-.u-bar-inline { display: flex; align-items: center; justify-content: flex-end; gap: 6px; }
+.u-mcell { display: flex; align-items: flex-start; gap: 8px; min-width: 0; }
+.u-mcell .u-dot { margin-top: 4px; }
+.u-mbody { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.u-mname { font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 240px; }
+.u-mtags { display: flex; align-items: center; flex-wrap: wrap; gap: 4px; }
+.u-src-tag { display: inline-flex; align-items: center; height: 17px; padding: 0 5px; border-radius: 4px;
+  background: var(--bg-hover); color: var(--text-2); font-size: 11px; font-weight: 400; line-height: 1; flex: none; }
+.u-subnum { display: block; color: var(--text-3); font-size: 11px; margin-top: 2px; white-space: nowrap; }
+.u-tot-val { display: block; font-weight: 600; color: var(--text); white-space: nowrap; }
+.u-tot-sub { display: flex; align-items: center; justify-content: flex-end; gap: 6px; margin-top: 2px; white-space: nowrap; }
+.u-tot-pct { color: var(--text-3); font-size: 11px; min-width: 36px; text-align: right; }
 .u-mini-track { width: 48px; height: 5px; border-radius: 3px; background: var(--line-2); overflow: hidden; flex: none; }
 .u-mini-fill { height: 100%; border-radius: 3px; }
 
@@ -311,8 +425,9 @@ body.dragging .data:not(.drop-inside) .cell.editable:hover { box-shadow: none; }
 .u-src-row { display: flex; flex-direction: column; gap: 5px; padding: 8px 10px; border-radius: 7px; cursor: pointer; }
 .u-src-row:hover { background: var(--bg-hover); }
 .u-src-row.on { background: var(--blue-bg); }
-.u-src-top { display: flex; align-items: center; justify-content: space-between; font-size: 13px; font-variant-numeric: tabular-nums; }
-.u-src-name { font-weight: 500; display: flex; align-items: center; gap: 6px; }
+.u-src-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; font-variant-numeric: tabular-nums; }
+.u-src-top > span:last-child { white-space: nowrap; flex: none; }
+.u-src-name { font-weight: 500; display: flex; align-items: center; gap: 6px; min-width: 0; white-space: nowrap; }
 .u-src-track { height: 6px; border-radius: 3px; background: var(--line-2); overflow: hidden; }
 .u-src-fill { height: 100%; border-radius: 3px; background: var(--blue); }
 .u-days-list { display: flex; flex-direction: column; max-height: 310px; overflow: auto; }
@@ -323,7 +438,7 @@ body.dragging .data:not(.drop-inside) .cell.editable:hover { box-shadow: none; }
 .u-day-row.on { background: var(--blue-bg); color: var(--blue); }
 .u-day-date { font-weight: 500; width: 84px; flex: none; }
 .u-day-models { flex: 1; min-width: 0; color: var(--text-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; }
-.u-day-tot { font-weight: 600; flex: none; }
+.u-day-tot { font-weight: 600; flex: none; white-space: nowrap; }
 .u-empty { padding: 32px 16px; text-align: center; color: var(--text-3); font-size: 13px; }
 
 .u-tip { position: fixed; z-index: 40; pointer-events: none; background: #1f2329; color: #fff; padding: 9px 12px;
@@ -333,6 +448,7 @@ body.dragging .data:not(.drop-inside) .cell.editable:hover { box-shadow: none; }
 .u-tip-sub { color: rgba(255,255,255,.72); font-size: 11.5px; }
 .u-tip-models { margin-top: 5px; padding-top: 5px; border-top: 1px solid rgba(255,255,255,.14); display: flex; flex-direction: column; gap: 2px; }
 .u-tip-mrow { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 11.5px; }
+.u-tip-mrow > span:last-child { white-space: nowrap; flex: none; }
 .u-tip-mname { display: flex; align-items: center; gap: 5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 </style>
 <style id="colw"></style>
@@ -341,12 +457,38 @@ body.dragging .data:not(.drop-inside) .cell.editable:hover { box-shadow: none; }
 <div class="app">
 <nav class="side">
   <div class="brand">NOESIS<small data-t="brand"></small></div>
+  <button class="nav" data-view="goal"><svg viewBox="0 0 16 16"><path d="M3.5 14.5V2M3.5 2.5h8.5l-2 3 2 3H3.5"/></svg><span data-t="goal"></span><span class="badge" id="goal-badge"></span></button>
+  <button class="nav" data-view="routine"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6"/><path d="M8 4.8V8l2.2 1.6"/></svg><span data-t="routine"></span><span class="badge" id="routine-badge"></span></button>
   <button class="nav" data-view="todo"><svg viewBox="0 0 16 16"><rect x="2" y="2" width="12" height="12" rx="2.5"/><path d="M5 8.2l2 2 4-4.2"/></svg><span data-t="todo"></span><span class="badge" id="todo-count"></span></button>
   <button class="nav" data-view="daily"><svg viewBox="0 0 16 16"><rect x="2.5" y="1.5" width="11" height="13" rx="2"/><path d="M5 5h6M5 8h6M5 11h3.5"/></svg><span data-t="daily"></span><span class="badge" id="daily-count"></span></button>
   <button class="nav" data-view="usage"><svg viewBox="0 0 16 16"><path d="M2.5 13.5h11M4.5 11V7.5M8 11V3.5M11.5 11V5.5"/></svg><span data-t="usage"></span><span class="badge" id="usage-badge"></span></button>
   <button class="nav bottom" data-view="settings"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="2.2"/><path d="M8 1.8v1.6M8 12.6v1.6M1.8 8h1.6M12.6 8h1.6M3.6 3.6l1.1 1.1M11.3 11.3l1.1 1.1M3.6 12.4l1.1-1.1M11.3 4.7l1.1-1.1"/></svg><span data-t="settings"></span></button>
 </nav>
 <main>
+<section class="view" id="view-goal" hidden>
+  <div class="top">
+    <h1 data-t="goal"></h1><span class="sub" data-t="goalSub"></span>
+    <span class="spacer"></span>
+    <div class="segment" id="goal-tab">
+      <button data-tab="plan" data-t="goalPlan"></button>
+      <button data-tab="history"></button>
+    </div>
+    <button class="btn" id="goal-open" data-t="goalOpen" hidden></button>
+  </div>
+  <div class="doc goal-doc" id="goal-doc"></div>
+</section>
+<section class="view" id="view-routine" hidden>
+  <div class="top">
+    <h1 data-t="routine"></h1><span class="sub" data-t="routineSub"></span>
+    <span class="spacer"></span>
+    <div class="r-weeknav" id="routine-weeknav" hidden>
+      <button class="btn" id="routine-prev">‹</button><button class="btn" id="routine-this"></button><button class="btn" id="routine-next">›</button>
+    </div>
+    <div class="segment" id="routine-mode" hidden><button data-mode="day" data-t="rDay"></button><button data-mode="week" data-t="rWeek"></button></div>
+    <button class="btn" id="routine-open" data-t="goalOpen" hidden></button>
+  </div>
+  <div class="usage-wrap" id="routine-wrap"><div class="usage-inner" id="routine-inner"></div></div>
+</section>
 <section class="view" id="view-todo">
   <div class="top">
     <h1 data-t="todo"></h1><span class="sub" data-t="todoSub"></span>
@@ -370,15 +512,19 @@ body.dragging .data:not(.drop-inside) .cell.editable:hover { box-shadow: none; }
     <div class="segment" id="usage-source">
       <button data-src="all" data-t="srcAll"></button>
       <button data-src="codex">Codex</button>
+      <button data-src="antigravity" data-t="srcAntigravity"></button>
       <button data-src="claude_code">Claude</button>
       <button data-src="dsh">DSH</button>
+      <button data-src="magpie">Magpie</button>
       <button data-src="noesis">NOESIS</button>
     </div>
     <div class="segment" id="usage-period">
       <button data-period="today" data-t="pToday"></button>
       <button data-period="7d" data-t="p7d"></button>
       <button data-period="30d" data-t="p30d"></button>
+      <button data-period="year" data-t="pYear"></button>
       <button data-period="365d" data-t="p365d"></button>
+      <button data-period="all" data-t="pAll"></button>
     </div>
     <button class="btn" id="usage-sync" data-t="syncUsage"></button>
   </div>
@@ -405,7 +551,28 @@ if (BRIDGE) document.documentElement.classList.add('native');
 // Interface text only; task contents and daily logs stay as written.
 const TEXT = {
   zh: {
-    brand: '求是', todo: '待办', daily: '日报', usage: '额度消耗', settings: '设置',
+    brand: '求是', goal: '目标', todo: '待办', daily: '日报', usage: '额度消耗', settings: '设置',
+    goalSub: '人生方向、当前阶段与决策记录', goalOpen: '编辑原文', goalCreate: '创建目标文件',
+    goalEmpty: '还没有目标。创建后会在数据目录生成 goal.md，可用 Obsidian 或任意编辑器修改，勾选会同步回文件。',
+    goalDaysLeft: '距阶段截止', goalDaysUnit: '天', goalToday: '就是今天', goalOverdue: n => '已超期 ' + n + ' 天',
+    goalDeadline: d => '截止 ' + d, goalNoDeadline: '未设置截止日期', goalElapsed: '时间进度',
+    goalChecks: '检查项完成', goalBadge: n => n + ' 天', goalStage: '当前阶段', goalSince: d => d + ' 立下',
+    goalPlan: '计划', goalHistory: n => '修订记录 ' + n, goalNoHistory: '还没有修订记录。',
+    goalSources: {first: '首次记录', create: '创建', check: '页面勾选', edit: '编辑文件'},
+    goalFirst: '记下了完整计划，作为之后对比的起点。', goalMore: n => '…另有 ' + n + ' 处改动，完整快照见 goal-history.jsonl',
+    goalKinds: {done: '✓ 完成 ', undone: '↺ 取消完成 ', add: '＋ ', del: '－ '},
+    routine: '作息', routineSub: '每天的时间安排与打卡', rDay: '日', rWeek: '周', rThisWeek: '本周',
+    rPrevWeek: '上一周', rNextWeek: '下一周', rCreate: '创建作息文件',
+    rEmpty: '还没有作息规划。创建后会在数据目录生成 routine.toml，用任意编辑器修改，切回应用即刷新。',
+    rError: 'routine.toml 有问题，修正后切回应用即可刷新：',
+    rKinds: {side: '副业', work: '上班', move: '运动', rest: '休息', life: '生活', commute: '通勤', sleep: '睡眠', gap: '空闲'},
+    rToday: '今天', rNow: '现在', rFree: '空闲', rLightsOut: '熄灯睡觉', rSleeping: '睡眠时间',
+    rLeft: d => '进行中 · 还剩 ' + d, rNext: (t, title) => '接下来 ' + t + ' · ' + title,
+    rWakeAt: t => t + ' 起床', rUntilWake: (t, d) => '到 ' + t + ' 起床，共 ' + d,
+    rDur: (h, m) => (h ? h + ' 小时' + (m ? ' ' + m + ' 分' : '') : m + ' 分钟'),
+    rTips: '当天要点', rAlloc: '时间分配', rSleepTonight: '今晚睡眠', rAvgSleep: '平均睡眠', rSideTotal: '副业时长',
+    rMoveTotal: '运动时长', rWeekChecks: '打卡完成', rLowSleep: '低于 7 小时，注意补觉', rOkSleep: '每晚不少于 7 小时',
+    rWeekSum: '本周合计', rChecksSub: '只统计到今天', rWeekHint: '点击某一天或某个时间块，查看当天详情',
     todoSub: '本机保存，可关联文件夹', dailySub: '每日活动日志', usageSub: '本机 AI 模型与 Token 消耗记录',
     search: '搜索任务、类别、备忘', create: '＋ 新建任务', bulk: n => '删除所选（' + n + '）',
     cols: {title: '任务名称', tag: '任务标签', status: '状态', cat: '任务类别', note: '解决办法/备忘', folder: '关联文件夹',
@@ -426,9 +593,9 @@ const TEXT = {
     dragHandle: '拖动排序、拖入子任务或向左/向外拖出', dragOutTop: '拖出到顶层', dragOutUp: '拖出到上一级',
     dragInto: title => '设为「' + title + '」的子任务', dragToGroup: name => '移至「' + name + '」',
     dragOutToGroup: name => '拖出到「' + name + '」', dragReorder: '调整顺序',
-    srcAll: '全部', pToday: '当天', p7d: '近 7 天', p30d: '近 30 天', p365d: '近 365 天',
+    srcAll: '全部', srcAntigravity: '反重力', pToday: '当天', p7d: '近 7 天', p30d: '近 30 天', pYear: '本年度', p365d: '近 365 天', pAll: '累计',
     syncUsage: '↻ 同步', syncingUsage: '同步中…',
-    sourceNames: {codex: 'Codex', claude_code: 'Claude Code', dsh: 'DSH', noesis: 'NOESIS'},
+    sourceNames: {codex: 'Codex', antigravity: '反重力', claude_code: 'Claude Code', dsh: 'DSH', magpie: 'Magpie', noesis: 'NOESIS'},
     otherModels: '其他模型',
     uTotal: '总 Token 消耗', uInput: '输入与缓存', uOutput: '输出与思考', uPace: '节奏与峰值', uTopModel: '主力模型与峰值',
     uCalls: n => n + ' 次调用',
@@ -442,24 +609,49 @@ const TEXT = {
     uNoDataSub: '当前范围内暂无消耗',
     hmTitle: '近 365 天 AI 消耗记录',
     hmHint: '点击任意日期方格可下钻查看当日 24 小时与模型明细',
-    hmYearTotal: v => '累计 ' + v, hmActive: n => '活跃 ' + n + ' 天',
+    hmAllTime: v => '总累计 ' + v,
+    hmAnnual: (y, v, d) => y + ' 年度 ' + v + '（' + d + ' 天）',
+    hmYearTotal: v => '近一年 ' + v, hmActive: n => '活跃 ' + n + ' 天',
     hmStreak: n => '连续 ' + n + ' 天', hmBestStreak: n => '最长 ' + n + ' 天',
     hmLess: '少', hmMore: '多',
     hmMonths: '1月 2月 3月 4月 5月 6月 7月 8月 9月 10月 11月 12月'.split(' '),
     hmWeekRows: ['', '周一', '', '周三', '', '周五', ''],
     trendDayTitle: d => d + ' 按小时消耗分布',
-    trendTitles: {today: '今日 24 小时消耗分布', '7d': '近 7 天每日消耗趋势', '30d': '近 30 天每日消耗趋势', '365d': '近 365 天按月消耗趋势'},
+    trendYearTitle: y => y + ' 年度按月消耗趋势',
+    trendAllTitle: s => (s ? s.slice(0, 7) + ' 至今按月消耗趋势' : '全历史按月消耗趋势'),
+    trendTitles: {today: '今日 24 小时消耗分布', '7d': '近 7 天每日消耗趋势', '30d': '近 30 天每日消耗趋势', year: '本年度按月消耗趋势', '365d': '近 365 天按月消耗趋势', all: '全历史按月消耗趋势'},
     modelsTitle: '模型消耗排行',
     modelsCols: {model: '模型', calls: '调用', input: '输入', cache: '缓存命中', output: '输出', total: '总 Token / 占比'},
     thinkTag: v => '思考 ' + v,
     sourcesTitle: '客户端来源占比',
     dailyListTitle: '每日消耗明细',
-    emptyUsage: '暂无 AI Token 消耗记录。使用 Codex、Claude Code 或 DSH 后点击右上角「同步」即可更新。',
+    emptyUsage: '暂无 AI Token 消耗记录。使用 Codex、反重力、Claude Code、DSH 或 Magpie 后点击右上角「同步」即可更新。',
     tipInputOut: (inp, cache, out) => '输入 ' + inp + '（缓存 ' + cache + '）· 输出 ' + out,
     clearDay: d => '📅 ' + d + '  ×',
   },
   en: {
-    brand: 'Seek truth', todo: 'To-do', daily: 'Daily', usage: 'AI Usage', settings: 'Settings',
+    brand: 'Seek truth', goal: 'Goal', todo: 'To-do', daily: 'Daily', usage: 'AI Usage', settings: 'Settings',
+    goalSub: 'Life direction, current stage and decisions', goalOpen: 'Edit source', goalCreate: 'Create goal file',
+    goalEmpty: 'No goal yet. Creating one writes goal.md to the data folder; edit it in Obsidian or any editor, and ticks sync back.',
+    goalDaysLeft: 'Days to stage deadline', goalDaysUnit: 'days', goalToday: 'Today', goalOverdue: n => n + ' days overdue',
+    goalDeadline: d => 'Due ' + d, goalNoDeadline: 'No deadline set', goalElapsed: 'Time elapsed',
+    goalChecks: 'Checks done', goalBadge: n => n + 'd', goalStage: 'Current stage', goalSince: d => 'Set on ' + d,
+    goalPlan: 'Plan', goalHistory: n => 'History ' + n, goalNoHistory: 'No revisions yet.',
+    goalSources: {first: 'First record', create: 'Created', check: 'Ticked', edit: 'File edit'},
+    goalFirst: 'Saved the full plan as the baseline for later comparison.', goalMore: n => '…' + n + ' more changes; full snapshots in goal-history.jsonl',
+    goalKinds: {done: '✓ Done ', undone: '↺ Reopened ', add: '+ ', del: '− '},
+    routine: 'Routine', routineSub: 'Daily schedule and check-ins', rDay: 'Day', rWeek: 'Week', rThisWeek: 'This week',
+    rPrevWeek: 'Previous week', rNextWeek: 'Next week', rCreate: 'Create routine file',
+    rEmpty: 'No routine yet. Creating one writes routine.toml to the data folder; edit it anywhere and switch back to refresh.',
+    rError: 'routine.toml has a problem; fix it and switch back to refresh:',
+    rKinds: {side: 'Side', work: 'Work', move: 'Move', rest: 'Rest', life: 'Life', commute: 'Commute', sleep: 'Sleep', gap: 'Free'},
+    rToday: 'Today', rNow: 'Now', rFree: 'Free time', rLightsOut: 'Lights out', rSleeping: 'Sleep time',
+    rLeft: d => 'In progress · ' + d + ' left', rNext: (t, title) => 'Next ' + t + ' · ' + title,
+    rWakeAt: t => 'Wake at ' + t, rUntilWake: (t, d) => 'Until ' + t + ', ' + d,
+    rDur: (h, m) => (h ? h + 'h' + (m ? ' ' + m + 'm' : '') : m + 'm'),
+    rTips: 'Notes for the day', rAlloc: 'Time allocation', rSleepTonight: 'Sleep tonight', rAvgSleep: 'Avg sleep', rSideTotal: 'Side work',
+    rMoveTotal: 'Exercise', rWeekChecks: 'Check-ins', rLowSleep: 'Under 7h, catch up on sleep', rOkSleep: 'At least 7h a night',
+    rWeekSum: 'This week', rChecksSub: 'Counted up to today', rWeekHint: 'Click a day or block for details',
     todoSub: 'Stored locally · link folders to tasks', dailySub: 'Daily activity logs',
     usageSub: 'Local AI model & token consumption', search: 'Search tasks, categories, notes', create: '＋ New task', bulk: n => 'Delete selected (' + n + ')',
     cols: {title: 'Task', tag: 'Priority', status: 'Status', cat: 'Category', note: 'Notes', folder: 'Folders',
@@ -482,9 +674,9 @@ const TEXT = {
     dragHandle: 'Drag to reorder, nest, or pull out', dragOutTop: 'Move out to top level', dragOutUp: 'Move up one level',
     dragInto: title => 'Subtask of “' + title + '”', dragToGroup: name => 'Move to “' + name + '”',
     dragOutToGroup: name => 'Move out to “' + name + '”', dragReorder: 'Reorder',
-    srcAll: 'All', pToday: 'Today', p7d: '7D', p30d: '30D', p365d: '365D',
+    srcAll: 'All', srcAntigravity: 'Antigravity', pToday: 'Today', p7d: '7D', p30d: '30D', pYear: 'YTD', p365d: '365D', pAll: 'All',
     syncUsage: '↻ Sync', syncingUsage: 'Syncing…',
-    sourceNames: {codex: 'Codex', claude_code: 'Claude Code', dsh: 'DSH', noesis: 'NOESIS'},
+    sourceNames: {codex: 'Codex', antigravity: 'Antigravity', claude_code: 'Claude Code', dsh: 'DSH', magpie: 'Magpie', noesis: 'NOESIS'},
     otherModels: 'Other models',
     uTotal: 'Total Tokens', uInput: 'Input & Cache', uOutput: 'Output & Thinking', uPace: 'Daily Pace & Peak', uTopModel: 'Top Model & Peak',
     uCalls: n => n + (n === 1 ? ' call' : ' calls'),
@@ -498,19 +690,23 @@ const TEXT = {
     uNoDataSub: 'No usage in selected window',
     hmTitle: '365-Day AI Activity',
     hmHint: 'Click any square to inspect hourly & per-model usage for that day',
-    hmYearTotal: v => 'Total ' + v, hmActive: n => n + ' active days',
+    hmAllTime: v => 'All-Time ' + v,
+    hmAnnual: (y, v, d) => y + ' YTD ' + v + ' (' + d + 'd)',
+    hmYearTotal: v => '365D ' + v, hmActive: n => n + ' active days',
     hmStreak: n => n + 'd streak', hmBestStreak: n => 'Best ' + n + 'd',
     hmLess: 'Less', hmMore: 'More',
     hmMonths: 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' '),
     hmWeekRows: ['', 'Mon', '', 'Wed', '', 'Fri', ''],
     trendDayTitle: d => d + ' Hourly Usage',
-    trendTitles: {today: "Today's Hourly Usage", '7d': 'Last 7 Days Trend', '30d': 'Last 30 Days Trend', '365d': 'Last 365 Days Monthly Trend'},
+    trendYearTitle: y => y + ' Monthly Usage Trend',
+    trendAllTitle: s => (s ? s.slice(0, 7) + ' – Present Monthly Trend' : 'All-Time Monthly Trend'),
+    trendTitles: {today: "Today's Hourly Usage", '7d': 'Last 7 Days Trend', '30d': 'Last 30 Days Trend', year: 'This Year Monthly Trend', '365d': 'Last 365 Days Monthly Trend', all: 'All-Time Monthly Trend'},
     modelsTitle: 'Usage by Model',
     modelsCols: {model: 'Model', calls: 'Calls', input: 'Input', cache: 'Cached', output: 'Output', total: 'Total / Share'},
     thinkTag: v => 'think ' + v,
     sourcesTitle: 'Usage by Client',
     dailyListTitle: 'Daily Ledger',
-    emptyUsage: 'No AI token usage recorded yet. Click “Sync” after using Codex, Claude Code, or DSH.',
+    emptyUsage: 'No AI token usage recorded yet. Click “Sync” after using Codex, Antigravity, Claude Code, DSH, or Magpie.',
     tipInputOut: (inp, cache, out) => 'In ' + inp + ' (cache ' + cache + ') · Out ' + out,
     clearDay: d => '📅 ' + d + '  ×',
   },
@@ -1237,6 +1433,408 @@ async function openDay(value) {
   await loadDays();
 }
 const MODEL_COLORS = ['#3370ff', '#00b42a', '#ff7d00', '#722ed1', '#14c9c9', '#f53f3f', '#eb0aa4', '#0fc6c2'];
+let goalData = null;
+let goalTab = 'plan';
+async function loadGoal() {
+  try { goalData = await api('GET', '/api/goal'); } catch (error) { toast(error.message); return; }
+  renderGoalBadge();
+  if (!document.getElementById('view-goal').hidden) renderGoal();
+}
+function renderGoalBadge() {
+  const left = goalData ? goalData.days_left : null;
+  document.getElementById('goal-badge').textContent = left == null ? '' : left >= 0 ? T().goalBadge(left) : '!';
+}
+function goalTrack(ratio, done) {
+  const track = el('div', 'g-track');
+  const fill = el('div', 'g-fill' + (done ? ' done' : ''));
+  fill.style.width = Math.round(ratio * 1000) / 10 + '%';
+  track.append(fill);
+  return track;
+}
+function goalStat(label, value, unit, sub, ratio, done) {
+  const card = el('div', 'g-stat');
+  const num = el('div', 'g-num', value);
+  if (unit) num.append(el('small', '', unit));
+  card.append(el('span', 'g-label', label), num);
+  if (ratio != null) card.append(goalTrack(ratio, done));
+  if (sub) card.append(el('span', 'g-label', sub));
+  return card;
+}
+// goal.md is the user's own file; the server renders it escaped and maps each checkbox to its source line.
+function renderGoal() {
+  const root = document.getElementById('goal-doc');
+  const goal = goalData;
+  document.getElementById('goal-open').hidden = !(goal && goal.exists);
+  const tabs = document.getElementById('goal-tab');
+  tabs.hidden = !(goal && goal.exists);
+  tabs.querySelector('[data-tab="history"]').textContent = T().goalHistory(goal && goal.history ? goal.history.length : 0);
+  tabs.querySelectorAll('button').forEach(node => node.classList.toggle('on', node.dataset.tab === goalTab));
+  reportDragArea();
+  if (!goal) return;
+  if (!goal.exists) {
+    const create = el('button', 'btn primary', T().goalCreate);
+    create.onclick = async () => {
+      try { goalData = await api('POST', '/api/goal/create'); } catch (error) { toast(error.message); return; }
+      renderGoalBadge(); renderGoal();
+    };
+    const box = el('div', 'empty-board');
+    box.append(el('p', '', T().goalEmpty), create);
+    root.replaceChildren(box);
+    return;
+  }
+  if (goalTab === 'history') { renderGoalHistory(root, goal.history); return; }
+  const hero = el('div', 'g-hero');
+  if (goal.title) hero.append(el('h1', 'g-title', goal.title));
+  if (goal.motto) hero.append(el('p', 'g-motto', goal.motto));
+  if (goal.stage) {
+    const stage = el('div', 'g-stage');
+    stage.append(el('span', 'g-stage-label', T().goalStage), el('span', 'g-stage-name', goal.stage));
+    if (goal.start) stage.append(el('span', 'g-stage-date', T().goalSince(goal.start)));
+    hero.append(stage);
+  }
+  const stats = el('div', 'g-stats');
+  const left = goal.days_left;
+  if (left == null) stats.append(goalStat(T().goalDaysLeft, '—', '', T().goalNoDeadline));
+  else if (left > 0) stats.append(goalStat(T().goalDaysLeft, String(left), T().goalDaysUnit, T().goalDeadline(goal.deadline)));
+  else stats.append(goalStat(T().goalDaysLeft, left === 0 ? T().goalToday : T().goalOverdue(-left), '', T().goalDeadline(goal.deadline)));
+  if (goal.elapsed != null) {
+    stats.append(goalStat(T().goalElapsed, Math.round(goal.elapsed * 100) + '%', '', goal.start + ' → ' + goal.deadline, goal.elapsed));
+  }
+  stats.append(goalStat(T().goalChecks, goal.done + ' / ' + goal.total, '', '',
+    goal.total ? goal.done / goal.total : 0, goal.total > 0 && goal.done === goal.total));
+  hero.append(stats);
+  if (goal.sections.length) {
+    const sections = el('div', 'g-secs');
+    for (const section of goal.sections) {
+      const row = el('div', 'g-sec');
+      row.append(el('span', 'g-sec-name', section.title), goalTrack(section.done / section.total, section.done === section.total),
+        el('span', 'g-sec-n', section.done + '/' + section.total));
+      sections.append(row);
+    }
+    hero.append(sections);
+  }
+  const article = el('article');
+  article.innerHTML = goal.html;
+  article.querySelectorAll('a[href^="http"]').forEach(a => { a.target = '_blank'; a.rel = 'noopener noreferrer'; });
+  article.querySelectorAll('.task-list-item-checkbox').forEach((box, index) => {
+    const line = goal.tasks[index];
+    if (line === undefined) return;
+    box.disabled = false;
+    box.onchange = async () => {
+      try {
+        goalData = await api('POST', '/api/goal/check', {line, done: box.checked, version: goal.version});
+      } catch (error) { toast(error.message); await loadGoal(); return; }
+      renderGoalBadge(); renderGoal();
+    };
+  });
+  const scroll = root.scrollTop;
+  root.replaceChildren(hero, article);
+  root.scrollTop = scroll;
+}
+// Revisions come from goal-history.jsonl: every change to goal.md, from the page or any editor, newest first.
+function renderGoalHistory(root, history) {
+  const box = el('div', 'g-hist');
+  if (!history.length) box.append(el('div', 'empty-board', T().goalNoHistory));
+  let day = null;
+  for (const entry of history) {
+    if (entry.ts.slice(0, 10) !== day) {
+      day = entry.ts.slice(0, 10);
+      box.append(el('div', 'g-hist-day', day));
+    }
+    const row = el('div', 'g-rev');
+    const list = el('div', 'g-rev-list');
+    if (entry.source === 'first') list.append(el('span', 'g-chg-note', T().goalFirst));
+    for (const change of entry.changes) list.append(el('span', 'g-chg-' + change.kind, T().goalKinds[change.kind] + change.text));
+    if (entry.more) list.append(el('span', 'g-chg-note', T().goalMore(entry.more)));
+    row.append(el('span', 'g-rev-time', entry.ts.slice(11, 16)),
+      el('span', 'g-rev-src', T().goalSources[entry.source] || entry.source), list);
+    box.append(row);
+  }
+  root.replaceChildren(box);
+  root.scrollTop = 0;
+}
+const KIND_COLORS = {side: '#3370ff', work: '#8f959e', move: '#00b42a', rest: '#14b8a6', life: '#f0a020',
+  commute: '#9b6bdf', sleep: '#8b8fd8', gap: '#c9cdd4'};
+const ROUTINE_PX = 0.9;
+let routineData = null;
+let routineMode = 'day';
+let routineDate = null;
+let routineAnchor = null;
+const rPad = n => String(n).padStart(2, '0');
+const rIso = d => d.getFullYear() + '-' + rPad(d.getMonth() + 1) + '-' + rPad(d.getDate());
+function rShift(iso, days) { const d = new Date(iso + 'T12:00:00'); d.setDate(d.getDate() + days); return rIso(d); }
+function rClock(minutes) { return rPad(Math.floor(minutes / 60) % 24) + ':' + rPad(minutes % 60); }
+function rDur(minutes) { return T().rDur(Math.floor(minutes / 60), Math.round(minutes % 60)); }
+function rWeekday(iso) { return T().week[new Date(iso + 'T12:00:00').getDay()]; }
+function rMonthDay(iso) { return Number(iso.slice(5, 7)) + '/' + Number(iso.slice(8)); }
+// A routine day runs from 04:00 to 28:00, so 01:30 is minute 1530 of the previous day.
+function routineNow() {
+  const start = routineData ? routineData.day_start : 240;
+  const shifted = new Date(Date.now() - start * 60000);
+  return {date: rIso(shifted), minutes: shifted.getHours() * 60 + shifted.getMinutes() + start};
+}
+function routineLocate(blocks, minutes) {
+  for (let i = 0; i < blocks.length; i++) {
+    if (minutes < blocks[i].start) return i ? {state: 'gap', from: blocks[i - 1].end, next: blocks[i]} : {state: 'before', next: blocks[i]};
+    if (minutes < blocks[i].end) return {state: 'block', block: blocks[i], next: blocks[i + 1] || null};
+  }
+  return {state: 'after'};
+}
+function routineSpotKind(spot) { return spot.state === 'block' ? spot.block.kind : spot.state === 'gap' ? 'gap' : 'sleep'; }
+async function loadRoutine() {
+  try { routineData = await api('GET', '/api/routine' + (routineAnchor ? '?date=' + routineAnchor : '')); } catch (error) { toast(error.message); return; }
+  renderRoutineBadge();
+  if (!document.getElementById('view-routine').hidden) renderRoutine();
+}
+function renderRoutineBadge() {
+  const badge = document.getElementById('routine-badge');
+  const data = routineData;
+  if (!data || !data.templates) { badge.textContent = ''; return; }
+  badge.textContent = T().rKinds[routineSpotKind(routineLocate(data.templates[data.today_template].blocks, routineNow().minutes))];
+}
+function renderRoutine() {
+  const root = document.getElementById('routine-inner');
+  const data = routineData;
+  const ready = !!(data && data.templates);
+  document.getElementById('routine-open').hidden = !(data && data.exists);
+  document.getElementById('routine-mode').hidden = !ready;
+  document.getElementById('routine-weeknav').hidden = !ready;
+  document.querySelectorAll('#routine-mode button').forEach(node => node.classList.toggle('on', node.dataset.mode === routineMode));
+  if (ready) {
+    const thisWeek = data.days.some(day => day.date === data.today);
+    const label = document.getElementById('routine-this');
+    label.textContent = thisWeek ? T().rThisWeek : rMonthDay(data.days[0].date) + ' – ' + rMonthDay(data.days[6].date);
+    label.classList.toggle('primary', !thisWeek);
+    document.getElementById('routine-prev').title = T().rPrevWeek;
+    document.getElementById('routine-next').title = T().rNextWeek;
+  }
+  reportDragArea();
+  if (!data) return;
+  if (!data.exists) {
+    const create = el('button', 'btn primary', T().rCreate);
+    create.onclick = async () => {
+      try { routineData = await api('POST', '/api/routine/create'); } catch (error) { toast(error.message); return; }
+      renderRoutineBadge(); renderRoutine();
+    };
+    const box = el('div', 'empty-board');
+    box.append(el('p', '', T().rEmpty), create);
+    root.replaceChildren(box);
+    return;
+  }
+  if (data.error) {
+    const box = el('div', 'r-error');
+    box.append(el('div', 'u-ptitle', T().rError), el('div', '', data.error));
+    root.replaceChildren(box);
+    return;
+  }
+  if (!data.days.some(day => day.date === routineDate)) routineDate = (data.days.find(day => day.date === data.today) || data.days[0]).date;
+  root.replaceChildren(...(routineMode === 'week' ? routineWeek(data) : routineDay(data)));
+}
+function openRoutineDay(date) {
+  routineDate = date;
+  routineMode = 'day';
+  renderRoutine();
+  document.getElementById('routine-wrap').scrollTop = 0;
+}
+function routineCheckable(data, day) { return data.templates[day.template].blocks.filter(block => block.check).length; }
+function routineDayHead(node, data, day) {
+  const checkable = routineCheckable(data, day);
+  node.classList.toggle('today', day.date === data.today);
+  node.append(el('span', 'r-dw', rWeekday(day.date) + (day.date === data.today ? ' · ' + T().rToday : '')),
+    el('span', 'r-dd', rMonthDay(day.date)),
+    el('span', 'r-dn', data.templates[day.template].name + (checkable && day.date <= data.today ? ' · ' + day.checked.length + '/' + checkable : '')));
+  node.onclick = () => openRoutineDay(day.date);
+  return node;
+}
+function routineRow(kind, start, end, minutes, title) {
+  const row = el('div', 'r-row' + (kind === 'gap' ? ' gap' : '') + (minutes >= end ? ' past' : minutes >= start ? ' now' : ''));
+  row.style.setProperty('--k', KIND_COLORS[kind]);
+  const time = el('div', 'r-time');
+  time.append(el('b', '', rClock(start)), el('span', '', rClock(end)));
+  const rail = el('div', 'r-rail');
+  rail.append(el('span', 'r-dot'));
+  const body = el('div', 'r-body');
+  const meta = el('div', 'r-meta');
+  meta.append(el('span', 'r-kind', T().rKinds[kind]), el('span', '', rDur(end - start)));
+  body.append(el('div', 'r-title', title), meta);
+  if (row.classList.contains('now')) {
+    const prog = el('div', 'r-prog');
+    prog.append(goalTrack((minutes - start) / (end - start)), el('div', 'r-prog-text', T().rLeft(rDur(end - minutes))));
+    body.append(prog);
+  }
+  row.append(time, rail, body);
+  return {row, body};
+}
+async function toggleRoutineCheck(day, title, box) {
+  try {
+    routineData = await api('POST', '/api/routine/check', {date: day.date, title, done: box.checked});
+  } catch (error) { toast(error.message); await loadRoutine(); return; }
+  renderRoutineBadge(); renderRoutine();
+}
+function routineDay(data) {
+  const day = data.days.find(item => item.date === routineDate);
+  const template = data.templates[day.template];
+  const blocks = template.blocks;
+  const isToday = day.date === data.today;
+  const minutes = isToday ? routineNow().minutes : day.date < data.today ? Infinity : -Infinity;
+  const strip = el('div', 'r-strip');
+  for (const item of data.days) strip.append(routineDayHead(el('button', 'r-dbtn' + (item.date === routineDate ? ' on' : '')), data, item));
+
+  const line = el('div', 'u-panel');
+  blocks.forEach((block, index) => {
+    if (index && block.start > blocks[index - 1].end) {
+      line.append(routineRow('gap', blocks[index - 1].end, block.start, minutes, T().rFree).row);
+    }
+    const {row, body} = routineRow(block.kind, block.start, block.end, minutes, block.title);
+    if (block.note) body.append(el('div', 'r-note', block.note));
+    if (block.check) {
+      const box = el('input', 'r-check');
+      box.type = 'checkbox';
+      box.checked = day.checked.includes(block.title);
+      box.disabled = day.date > data.today;
+      box.onchange = () => toggleRoutineCheck(day, block.title, box);
+      row.append(box);
+    }
+    line.append(row);
+  });
+  const bed = blocks[blocks.length - 1].end;
+  const sleepRow = routineRow('sleep', bed, bed + day.sleep, minutes, T().rLightsOut);
+  sleepRow.body.append(el('div', 'r-note', T().rUntilWake(rClock(bed + day.sleep), rDur(day.sleep))));
+  line.append(sleepRow.row);
+
+  const side = el('div', 'r-side');
+  if (isToday) side.append(routineNowCard(data, day, blocks, minutes));
+  if (template.note) {
+    const tips = el('div', 'u-panel');
+    const head = el('div', 'u-phead');
+    head.append(el('span', 'u-ptitle', T().rTips), el('span', 'u-psub', template.name));
+    tips.append(head, el('div', 'r-tip', template.note));
+    side.append(tips);
+  }
+  side.append(routineAlloc(blocks, day.sleep));
+  const split = el('div', 'r-split');
+  split.append(line, side);
+  return [strip, split];
+}
+function routineNowCard(data, day, blocks, minutes) {
+  const card = el('div', 'u-panel');
+  const spot = routineLocate(blocks, minutes);
+  const kind = routineSpotKind(spot);
+  const wake = blocks[blocks.length - 1].end + day.sleep;
+  const head = el('div', 'r-meta');
+  head.style.setProperty('--k', KIND_COLORS[kind]);
+  head.append(el('span', 'u-ptitle', T().rNow), el('span', 'r-kind', T().rKinds[kind]));
+  card.append(head);
+  if (spot.state === 'block') {
+    card.append(el('div', 'r-now-title', spot.block.title),
+      el('div', 'r-now-sub', rClock(spot.block.start) + ' – ' + rClock(spot.block.end) + ' · ' + T().rLeft(rDur(spot.block.end - minutes))));
+    const bar = el('div', 'r-prog');
+    bar.append(goalTrack((minutes - spot.block.start) / (spot.block.end - spot.block.start)));
+    card.append(bar);
+  } else if (spot.state === 'gap') {
+    card.append(el('div', 'r-now-title', T().rFree), el('div', 'r-now-sub', rClock(spot.from) + ' – ' + rClock(spot.next.start)));
+  } else {
+    const until = spot.state === 'before' ? blocks[0].start : wake;
+    card.append(el('div', 'r-now-title', T().rSleeping), el('div', 'r-now-sub', T().rWakeAt(rClock(until))));
+  }
+  const next = spot.state === 'after' ? null : spot.next || {start: blocks[blocks.length - 1].end, title: T().rLightsOut};
+  if (next) card.append(el('div', 'r-next', T().rNext(rClock(next.start), next.title)));
+  return card;
+}
+function routineAlloc(blocks, sleep) {
+  const panel = el('div', 'u-panel');
+  const head = el('div', 'u-phead');
+  head.append(el('span', 'u-ptitle', T().rAlloc));
+  const list = el('div', 'r-alloc');
+  const totals = {};
+  for (const block of blocks) totals[block.kind] = (totals[block.kind] || 0) + block.end - block.start;
+  const rows = [['sleep', sleep, T().rSleepTonight], ...['side', 'work', 'move', 'commute', 'life', 'rest']
+    .filter(kind => totals[kind]).map(kind => [kind, totals[kind], T().rKinds[kind]])];
+  for (const [kind, value, label] of rows) {
+    const row = el('div', 'r-arow');
+    row.style.setProperty('--k', KIND_COLORS[kind]);
+    row.append(el('span', '', label), goalTrack(Math.min(1, value / (10 * 60))), el('span', 'r-aval', rDur(value)));
+    list.append(row);
+  }
+  panel.append(head, list);
+  return panel;
+}
+function routineStat(label, value, sub) {
+  const card = el('div', 'u-card');
+  card.append(el('div', 'k-label', label), el('div', 'k-val', value), el('div', 'k-sub', sub));
+  return card;
+}
+function routineWeek(data) {
+  const days = data.days;
+  const total = kind => days.reduce((sum, day) => sum + data.templates[day.template].blocks
+    .filter(block => block.kind === kind).reduce((acc, block) => acc + block.end - block.start, 0), 0);
+  const avgSleep = Math.round(days.reduce((sum, day) => sum + day.sleep, 0) / days.length);
+  const past = days.filter(day => day.date <= data.today);
+  const checkable = past.reduce((sum, day) => sum + routineCheckable(data, day), 0);
+  const checked = past.reduce((sum, day) => sum + day.checked.length, 0);
+  const cards = el('div', 'u-cards');
+  cards.append(routineStat(T().rAvgSleep, rDur(avgSleep), avgSleep < 420 ? T().rLowSleep : T().rOkSleep),
+    routineStat(T().rSideTotal, rDur(total('side')), T().rWeekSum),
+    routineStat(T().rMoveTotal, rDur(total('move')), T().rWeekSum),
+    routineStat(T().rWeekChecks, checkable ? checked + ' / ' + checkable : '—', T().rChecksSub));
+
+  const first = Math.min(...data.templates.map(template => template.blocks[0].start));
+  const last = Math.max(...data.templates.map(template => template.blocks[template.blocks.length - 1].end));
+  const axisStart = Math.max(data.day_start, Math.floor(first / 60) * 60 - 60);
+  const axisEnd = Math.min(28 * 60, Math.ceil(last / 60) * 60 + 60);
+  const height = (axisEnd - axisStart) * ROUTINE_PX + 'px';
+  const y = minutes => (minutes - axisStart) * ROUTINE_PX;
+  const grid = el('div', 'r-week');
+  grid.append(el('div'));
+  for (const day of days) grid.append(routineDayHead(el('button', 'r-wh'), data, day));
+  const axis = el('div', 'r-axis');
+  axis.style.height = height;
+  for (let m = axisStart; m <= axisEnd; m += 60) {
+    const tick = el('span', '', rClock(m));
+    tick.style.top = y(m) + 'px';
+    axis.append(tick);
+  }
+  grid.append(axis);
+  const now = routineNow();
+  for (const day of days) {
+    const blocks = data.templates[day.template].blocks;
+    const col = el('div', 'r-col' + (day.date === data.today ? ' today' : ''));
+    col.style.height = height;
+    col.style.setProperty('--hour', 60 * ROUTINE_PX + 'px');
+    const place = (node, start, end) => {
+      node.style.top = y(start) + 1 + 'px';
+      node.style.height = Math.max(4, (end - start) * ROUTINE_PX - 2) + 'px';
+      col.append(node);
+    };
+    if (blocks[0].start > axisStart) place(el('div', 'r-blk sleep'), axisStart, blocks[0].start);
+    for (const block of blocks) {
+      const node = el('button', 'r-blk' + (block.check && day.checked.includes(block.title) ? ' done' : ''));
+      node.style.setProperty('--k', KIND_COLORS[block.kind]);
+      node.title = rClock(block.start) + '–' + rClock(block.end) + ' ' + block.title + (block.note ? '\n' + block.note : '');
+      if ((block.end - block.start) * ROUTINE_PX >= 16) node.append(el('b', '', block.title));
+      if ((block.end - block.start) * ROUTINE_PX >= 32) node.append(el('small', '', rClock(block.start) + '–' + rClock(block.end)));
+      node.onclick = () => openRoutineDay(day.date);
+      place(node, block.start, block.end);
+    }
+    const bed = blocks[blocks.length - 1].end;
+    if (bed < axisEnd) {
+      const sleep = el('div', 'r-blk sleep');
+      if ((axisEnd - bed) * ROUTINE_PX >= 16) sleep.append(el('b', '', '🌙 ' + rDur(day.sleep)));
+      place(sleep, bed, axisEnd);
+    }
+    if (day.date === now.date && now.minutes >= axisStart && now.minutes <= axisEnd) {
+      const line = el('div', 'r-nowline');
+      line.style.top = y(now.minutes) + 'px';
+      col.append(line);
+    }
+    grid.append(col);
+  }
+  const panel = el('div', 'u-panel');
+  const head = el('div', 'u-phead');
+  head.append(el('span', 'u-ptitle', rMonthDay(days[0].date) + ' – ' + rMonthDay(days[6].date)), el('span', 'u-psub', T().rWeekHint));
+  panel.append(head, grid);
+  return [cards, panel];
+}
 let usageData = null;
 let usagePeriod = '30d';
 let usageDay = null;
@@ -1247,9 +1845,15 @@ let usageSyncCount = 0;
 
 function fmtTokens(num) {
   const val = Number(num || 0);
-  if (val >= 1e9) return (val / 1e9).toFixed(2).replace(/\.?0+$/, '') + 'B';
-  if (val >= 1e6) return (val / 1e6).toFixed(val >= 1e8 ? 1 : 2).replace(/\.0$/, '') + 'M';
-  if (val >= 1e3) return (val / 1e3).toFixed(val >= 1e5 ? 0 : 1).replace(/\.0$/, '') + 'K';
+  const trim = text => text.replace(/\.0+$|(\.\d*[1-9])0+$/, '$1');
+  if (prefs.lang === 'zh') {
+    if (val >= 1e8) return trim((val / 1e8).toFixed(val >= 1e10 ? 1 : 2)) + '亿';
+    if (val >= 1e4) return trim((val / 1e4).toFixed(val >= 1e6 ? 1 : 2)) + '万';
+    return val.toLocaleString('en-US');
+  }
+  if (val >= 1e9) return trim((val / 1e9).toFixed(2)) + 'B';
+  if (val >= 1e6) return trim((val / 1e6).toFixed(val >= 1e8 ? 1 : 2)) + 'M';
+  if (val >= 1e3) return trim((val / 1e3).toFixed(val >= 1e5 ? 0 : 1)) + 'K';
   return String(val);
 }
 function fmtExact(num) { return Number(num || 0).toLocaleString('en-US'); }
@@ -1309,6 +1913,13 @@ function bindUsageTip(node, title, stats, models, colorMap) {
 }
 function toggleUsageDay(day) {
   usageDay = usageDay === day ? null : day;
+  loadUsage(false);
+}
+
+function selectUsagePeriod(period) {
+  usageDay = null;
+  usagePeriod = period;
+  savePrefs({usage_period: usagePeriod});
   loadUsage(false);
 }
 
@@ -1402,10 +2013,28 @@ function renderUsage() {
   root.append(cards);
 
   const hm = usageData.heatmap;
+  const annual = usageData.annual;
+  const allTime = usageData.all_time;
   const hmPanel = el('div', 'u-panel');
   const hmHead = el('div', 'u-phead');
   hmHead.append(el('span', 'u-ptitle', T().hmTitle), el('span', 'u-psub', T().hmHint));
   const hmPills = el('div', 'u-stats-pills');
+  if (allTime && allTime.total_tokens > 0) {
+    const allBtn = el('button', 'u-stat-pill accent', T().hmAllTime(fmtTokens(allTime.total_tokens)));
+    allBtn.type = 'button';
+    allBtn.title = fmtExact(allTime.total_tokens) + ' tokens'
+      + (allTime.start ? ' · ' + allTime.start + ' – ' + allTime.end : '');
+    allBtn.onclick = () => selectUsagePeriod('all');
+    hmPills.append(allBtn);
+  }
+  if (annual) {
+    const annualBtn = el('button', 'u-stat-pill accent',
+      T().hmAnnual(annual.year, fmtTokens(annual.total_tokens), annual.active_days));
+    annualBtn.type = 'button';
+    annualBtn.title = fmtExact(annual.total_tokens) + ' tokens · ' + T().perDay(fmtTokens(annual.daily_average));
+    annualBtn.onclick = () => selectUsagePeriod('year');
+    hmPills.append(annualBtn);
+  }
   for (const text of [T().hmYearTotal(fmtTokens(hm.total_tokens)), T().hmActive(hm.active_days),
                       T().hmStreak(hm.current_streak), T().hmBestStreak(hm.longest_streak)]) {
     hmPills.append(el('span', 'u-stat-pill', text));
@@ -1478,7 +2107,13 @@ function renderUsage() {
   const ser = usageData.series;
   const chartPanel = el('div', 'u-panel');
   const chartHead = el('div', 'u-phead');
-  const chartTitle = usageData.selected_day ? T().trendDayTitle(usageData.selected_day) : T().trendTitles[usageData.period];
+  const chartTitle = usageData.selected_day
+    ? T().trendDayTitle(usageData.selected_day)
+    : (usageData.period === 'year' && annual
+        ? T().trendYearTitle(annual.year)
+        : (usageData.period === 'all' && allTime
+            ? T().trendAllTitle(allTime.start)
+            : T().trendTitles[usageData.period]));
   chartHead.append(el('span', 'u-ptitle', chartTitle));
   if (ser.models.length) {
     const leg = el('div', 'u-legend');
@@ -1581,41 +2216,52 @@ function renderUsage() {
       const mWrap = el('div', 'u-mcell');
       const dot = el('span', 'u-dot');
       dot.style.background = colorMap.get(item.model) || '#3370ff';
+      const mBody = el('div', 'u-mbody');
       const nameNode = el('span', 'u-mname', item.model);
       nameNode.title = item.model;
-      mWrap.append(dot, nameNode);
-      for (const src of item.sources) {
-        mWrap.append(el('span', 'u-src-tag', T().sourceNames[src] || src));
+      mBody.append(nameNode);
+      if (item.sources.length) {
+        const tags = el('div', 'u-mtags');
+        for (const src of item.sources) {
+          tags.append(el('span', 'u-src-tag', T().sourceNames[src] || src));
+        }
+        mBody.append(tags);
       }
+      mWrap.append(dot, mBody);
       tdModel.append(mWrap);
 
       const tdCalls = el('td', '', fmtExact(item.calls));
       const tdIn = el('td', '', fmtTokens(item.input_tokens));
+      tdIn.title = fmtExact(item.input_tokens) + ' tokens';
       const tdCache = el('td');
       tdCache.append(el('span', '', fmtTokens(item.cache_read_tokens)));
       if (item.cache_read_tokens > 0) tdCache.append(el('span', 'u-subnum', fmtPct(item.cache_hit_rate)));
+      tdCache.title = fmtExact(item.cache_read_tokens) + ' tokens';
 
       const tdOut = el('td');
       tdOut.append(el('span', '', fmtTokens(item.output_tokens)));
       if (item.reasoning_tokens > 0) tdOut.append(el('span', 'u-subnum', T().thinkTag(fmtTokens(item.reasoning_tokens))));
+      tdOut.title = fmtExact(item.output_tokens) + ' tokens';
 
       const tdTot = el('td');
-      const inline = el('div', 'u-bar-inline');
-      inline.append(el('strong', '', fmtTokens(item.total_tokens)), el('span', 'muted', fmtPct(item.share)));
+      tdTot.append(el('strong', 'u-tot-val', fmtTokens(item.total_tokens)));
+      const totSub = el('div', 'u-tot-sub');
       const track = el('span', 'u-mini-track');
       const fill = el('div', 'u-mini-fill');
       fill.style.width = Math.max(3, Math.round(item.share * 100)) + '%';
       fill.style.background = colorMap.get(item.model) || '#3370ff';
       track.append(fill);
-      inline.append(track);
-      tdTot.append(inline);
+      totSub.append(track, el('span', 'u-tot-pct', fmtPct(item.share)));
+      tdTot.append(totSub);
       tdTot.title = fmtExact(item.total_tokens) + ' tokens';
 
       tr.append(tdModel, tdCalls, tdIn, tdCache, tdOut, tdTot);
       tbody.append(tr);
     }
     table.append(thead, tbody);
-    modelPanel.append(table);
+    const tableWrap = el('div', 'u-table-wrap');
+    tableWrap.append(table);
+    modelPanel.append(tableWrap);
   }
 
   const sideStack = el('div', 'u-side-stack');
@@ -1674,9 +2320,9 @@ function renderUsage() {
 
 async function route() {
   const [view, day] = location.hash.slice(1).split('/');
-  const name = ['daily', 'usage', 'settings'].includes(view) ? view : 'todo';
+  const name = ['goal', 'routine', 'daily', 'usage', 'settings'].includes(view) ? view : 'todo';
   closeFloating();
-  for (const key of ['todo', 'daily', 'usage', 'settings']) document.getElementById('view-' + key).hidden = name !== key;
+  for (const key of ['goal', 'routine', 'todo', 'daily', 'usage', 'settings']) document.getElementById('view-' + key).hidden = name !== key;
   document.querySelectorAll('.nav').forEach(node => node.classList.toggle('active', node.dataset.view === name));
   document.title = 'NOESIS · ' + T()[name];
   reportDragArea();
@@ -1688,12 +2334,16 @@ async function route() {
     await openDay(wanted);
   } else if (name === 'usage') {
     await loadUsage(false);
+  } else if (name === 'goal') {
+    await loadGoal();
+  } else if (name === 'routine') {
+    await loadRoutine();
   }
 }
 function setLanguage(lang) {
   if (lang === prefs.lang) return;
   savePrefs({lang});
-  applyText(); render(); if (usageData) renderUsage(); loadDays(); route();
+  applyText(); render(); if (usageData) renderUsage(); renderGoalBadge(); renderRoutineBadge(); loadDays(); route();
 }
 
 document.getElementById('create').onclick = () => createIn('todo');
@@ -1706,13 +2356,40 @@ document.getElementById('search').oninput = render;
 document.getElementById('wrap').addEventListener('scroll', closeFloating);
 document.getElementById('usage-wrap').addEventListener('scroll', hideUsageTip, {capture: true, passive: true});
 document.getElementById('usage-sync').onclick = () => loadUsage(true);
-document.getElementById('usage-day-chip').onclick = () => { usageDay = null; loadUsage(false); };
-document.querySelectorAll('#usage-period button').forEach(node => node.onclick = () => {
-  usageDay = null;
-  usagePeriod = node.dataset.period;
-  savePrefs({usage_period: usagePeriod});
-  loadUsage(false);
+document.getElementById('goal-open').onclick = () => api('POST', '/api/goal/open').catch(error => toast(error.message));
+document.querySelectorAll('#goal-tab button').forEach(node => node.onclick = () => {
+  goalTab = node.dataset.tab;
+  renderGoal();
 });
+document.getElementById('routine-open').onclick = () => api('POST', '/api/routine/open').catch(error => toast(error.message));
+document.querySelectorAll('#routine-mode button').forEach(node => node.onclick = () => {
+  routineMode = node.dataset.mode;
+  renderRoutine();
+});
+document.getElementById('routine-prev').onclick = () => {
+  routineAnchor = rShift(routineData.days[0].date, -7);
+  routineDate = rShift(routineDate, -7);
+  loadRoutine();
+};
+document.getElementById('routine-next').onclick = () => {
+  routineAnchor = rShift(routineData.days[0].date, 7);
+  routineDate = rShift(routineDate, 7);
+  loadRoutine();
+};
+document.getElementById('routine-this').onclick = () => {
+  routineAnchor = null;
+  routineDate = null;
+  loadRoutine();
+};
+// Keep the badge, timeline and now-line current; reload when the routine day rolls over at 04:00.
+setInterval(() => {
+  if (!routineData || !routineData.templates) return;
+  if (routineNow().date !== routineData.today) { loadRoutine(); return; }
+  renderRoutineBadge();
+  if (!document.getElementById('view-routine').hidden) renderRoutine();
+}, 30000);
+document.getElementById('usage-day-chip').onclick = () => { usageDay = null; loadUsage(false); };
+document.querySelectorAll('#usage-period button').forEach(node => node.onclick = () => selectUsagePeriod(node.dataset.period));
 document.querySelectorAll('#usage-source button').forEach(node => node.onclick = () => {
   usageSource = node.dataset.src;
   loadUsage(false);
@@ -1728,6 +2405,8 @@ window.addEventListener('blur', hideUsageTip);
 window.addEventListener('focus', () => {
   if (!document.querySelector('.editor, .menu') && !document.body.classList.contains('dragging')) load();
   loadDays();
+  loadGoal();
+  loadRoutine();
   if (!document.getElementById('view-usage').hidden) loadUsage(false);
 });
 (async () => {
@@ -1738,7 +2417,7 @@ window.addEventListener('focus', () => {
   applyWidths();
   if (!location.hash && prefs.view !== 'todo') history.replaceState(null, '', '#' + prefs.view);
   applyText();
-  await Promise.all([load(), loadDays(), ...(location.hash.startsWith('#usage') ? [] : [loadUsage(false)])]);
+  await Promise.all([load(), loadDays(), loadGoal(), loadRoutine(), ...(location.hash.startsWith('#usage') ? [] : [loadUsage(false)])]);
   route();
 })();
 </script>

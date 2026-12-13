@@ -19,6 +19,8 @@ data_dir = __DATA_DIR__
 claude_code = true
 codex = true
 dsh = true
+antigravity = true
+magpie = true
 browser_history = true
 git = true
 
@@ -37,6 +39,12 @@ injected_prefixes = ["<environment_context>", "<user_instructions>", "# AGENTS.m
 [dsh]
 root = "~/.dsh/sessions"
 max_assistant_chars = 4000
+
+[antigravity]
+roots = ["~/.gemini/antigravity", "~/.gemini/antigravity-cli"]
+
+[magpie]
+usage_file = "~/.config/magpie/usage.jsonl"
 
 [browser]
 enabled = ["chrome", "arc", "safari"]
@@ -209,9 +217,17 @@ def load_config(override: str | Path | None = None) -> Config:
             re.compile(pattern)
     except re.error:
         raise ConfigError('browser.blacklist_url_regex 不是有效正则。') from None
-    for section, keys in {"claude_code": ["root"], "codex": ["sessions_root", "history_file"], "dsh": ["root"]}.items():
+    for section, keys in {
+        "claude_code": ["root"],
+        "codex": ["sessions_root", "history_file"],
+        "dsh": ["root"],
+        "antigravity": ["roots"],
+        "magpie": ["usage_file"],
+    }.items():
         for key in keys:
-            if not Path(values[section][key]).expanduser().is_absolute():
+            raw_paths = values[section][key]
+            entries = raw_paths if isinstance(raw_paths, list) else [raw_paths]
+            if any(not Path(entry).expanduser().is_absolute() for entry in entries):
                 raise ConfigError(f"{section}.{key} 必须是绝对路径或 ~/ 路径。")
     return Config(root, values)
 

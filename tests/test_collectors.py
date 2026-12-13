@@ -19,6 +19,8 @@ def config(tmp_path):
     values = original.values
     values['sources']['git']=False
     values['sources']['browser_history']=False
+    values['sources']['antigravity']=False
+    values['sources']['magpie']=False
     for name, key in [("claude_code", "root"), ("codex", "sessions_root")]:
         root = tmp_path / name
         root.mkdir()

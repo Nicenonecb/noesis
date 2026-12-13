@@ -15,7 +15,7 @@ SOURCE_KINDS = {
 }
 
 
-USAGE_SOURCES = {"claude_code", "codex", "dsh", "noesis"}
+USAGE_SOURCES = {"claude_code", "codex", "dsh", "antigravity", "magpie", "noesis"}
 
 
 def utc_timestamp(value: str | datetime) -> str:

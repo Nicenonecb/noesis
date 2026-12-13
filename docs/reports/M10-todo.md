@@ -241,6 +241,56 @@
   时区跨日分桶、热力图连续天数、接口鉴权与 CLI）；Node VM JS 语法检查与
   `git diff --check` 通过；无头 Chrome 1440×1040 核对当天/30天/365天及中英文截图无异常。
 - 未验证：若需在已安装的 `~/Applications/NOESIS.app` 中直接看到新界面，需运行 `scripts/install.sh` 更新本地运行包后实机查看。
+- Gemini / Magpie 多账号网关与反重力桌面端对账增强（schema v6）：
+  - `noesis/migrations/v006.py` 扩展 `token_usage.source` 支持 `antigravity`（反重力桌面端与 CLI）和 `magpie`，
+    并在升级时保留 `noesis` 自有账本记录、重置外部会话的 `token_usage` 游标以按统一去重键重建。
+  - `noesis/usage.py` 新增反重力 `brain/*/.system_generated/logs/transcript.jsonl`（仅读取 `transcript.jsonl`，
+    忽略 `transcript_full.jsonl` 镜像防重）、Magpie 网关账本 `~/.config/magpie/usage.jsonl`（覆盖多账号路由、
+    已删除会话、后台标题/守护请求及桥接内部多步推理完整 Token）以及 Codex `~/.codex/archived_sessions` 扫描。
+  - 跨源去重与模型名归一化：Codex 与 Magpie 按 `resp:<response_id>`、Claude Code 与 Magpie 按 `msg:<message_id>`
+    在同一 `source` 下幂等合并并取完整 Token 上界；DSH 的 `magpie*` provider 与反重力 CLI 的 `BYOM` 占位请求在
+    Magpie 账本启用时交由网关账本统一记账；`normalize_model` 统一剥离路由前缀（如 `agy-cli/`、`deepseek/`）与
+    反重力推理档位后缀（`-low/-medium/-high/-xhigh`，保留 `-lite` 等真实型号后缀）。
+  - 已直接精简：`cli.py` 直接复用 `models.USAGE_SOURCES` 生成 `--source` 选项；`config.py` 合并字符串与列表路径的绝对路径校验循环；
+    移除反重力与 Magpie 解析器中无真实 schema 支撑的推测性字段兜底。
+  - Bug（已修复）：
+    1. 先在禁用 Magpie 时同步过 DSH（`magpie*` provider）或反重力 CLI（`BYOM`），随后再启用 Magpie 账本时，
+       原先仅跳过旧源写入而未清理已入库的回退记录，会导致切换后双倍计数；已在状态切换同步时按跳过 ID / BYOM 占位模型原子清理旧回退行，
+       并在无残留行时保持空闲同步零写事务。
+    2. `db.upsert_token_usage` 合并同 `usage_id` 记录时确保通用回退模型名（如 `codex`）不会覆盖网关记录的真实模型名，
+       并保证 `total_tokens >= input_tokens + output_tokens`。
+  - Bug：除此之外本轮未发现已证实 bug。
+  - 验证：`.venv/bin/python -m pytest -q` **271 passed**（新增 `v5→v6` 迁移、Codex 归档与分叉去重、Magpie 多账号与多客户端对账、
+    反重力 `transcript_full.jsonl` 排除、Magpie 启停切换防重及模型名归一化测试）；Node VM JS 语法检查与 `git diff --check` 通过。
+- Codex 历史压缩会话与 `state_*.sqlite` 遗留线程补采：
+  - `noesis/usage.py` 补齐 `~/.codex/sessions` 与 `~/.codex/archived_sessions` 下 `.jsonl.zst` 压缩历史 rollout 的流式解压同步
+    （`zstd -dc` 逐行流式读取 + 字节级标记预过滤 + `(dev, ino, size, mtime)` 游标缓存，兼容 Finder 启动时 `/opt/homebrew/bin/zstd` 路径回退）。
+  - 通过 `sqlite_snapshot.history_snapshot` 安全只读拷贝最新版 `~/.codex/state_*.sqlite`（含 `-wal`），
+    仅为磁盘已无 rollout 文件且 `token_usage` 中尚无细粒度记录的历史线程写入 `state:<thread_id>` 汇总行，
+    并为缺少内联模型名的 rollout 按需提供 `threads.model` 回退；已知限制：仅可还原机器本地保留的 Codex 历史，无法拉取远端账号云端统计。
+  - 已直接精简：审查后移除 `_sync_jsonl_file` / `_sync_codex_zst_file` 的 `initial_state` 提前注入参数，
+    改为在 `_parse_codex_record` 真正缺少内联模型时才惰性读取 `state_*.sqlite`，避免活跃 `.jsonl` 每次增量同步都拷贝状态库；
+    移除生产代码中的 `assert` 并为 `rollout_path` 存在性检查增加绝对路径守卫。
+  - Bug（已修复）：
+    1. 历史 Codex rollout 经 zstd 压缩为 `.jsonl.zst` 后原先完全被跳过；已支持流式解析，并将 `_rollout_stem` 对 `.jsonl` 与 `.jsonl.zst` 归一化，避免压缩前后无 `response_id` 记录重复计数。
+    2. 分叉/子线程 rollout 中 `session_meta` 的 `session_id` 指向父线程或重复出现拷贝的父 `session_meta`，原先会覆盖本线程 ID；已改为优先取首个 `session_meta` 的 `id`。
+    3. 老版 `token_count` 在压缩上下文/重载会话后 `total_token_usage.total_tokens` 回落重置，原先会丢弃重置后的回合；已增加 `tc_epoch` 纪元后缀保留全部回合且兼容既有 `tc:<total>` 键。
+    4. 已删除 rollout 的旧线程在 `state_*.sqlite` 中保留总消耗，但未来新会话若在同步后被 Codex 清理磁盘 rollout 不能重复入账；已在回填前交叉排除磁盘 UUID/stem 与 `token_usage` 中已有的非 `state:` 会话 ID。
+  - Bug：除此之外本轮未发现已证实 bug。
+  - 验证：`.venv/bin/python -m pytest -q` **273 passed**（新增 `.jsonl.zst` 流式解析、压缩前后去重、`token_count` 重置、分叉 `session_meta`、`state_*.sqlite` 回填与已删 rollout 防重，以及缺失/损坏 `zstd` 降级测试）；`git diff --check` 通过。
+- 本地历史补录与年度 Token 消耗视图（`year` / `annual`）：
+  - `noesis/usage.py` 新增数据目录外置补录文件 `manual_usage.jsonl` 同步（`_sync_manual_usage`）：支持按日/时间戳补录历史用量，
+    默认 `skip_if_present=true` 自动让位给同日真实会话日志，文件修改或删除时自动替换/清理 `manual:%` 记录，不将用户个人数据写入仓库。
+  - `noesis/usage.py`、`noesis/cli.py` 与 `noesis/todo_page.py` 新增 `year`（本年度，自然年 `YYYY-01-01` 至今日）周期与 `annual` 年度汇总块，
+    在热力图头部新增可点击的年度总消耗胶囊（展示当年累计 Token、活跃天数与悬停日均），点击即切入完整年度按月趋势、模型排行与明细。
+  - 进一步扩展 `all`（累计全历史）周期、`all_time` 汇总与总累计胶囊，使超过 365 天的历史补录也能完整按月展示；中文界面 `fmtTokens` 改为 `亿 / 万`（英文保留 `B / M / K`）。
+  - 已直接精简：前端提取 `selectUsagePeriod` 合并年度胶囊与周期分段栏的重复切换逻辑；`cli.py` 直接复用 `usage.PERIODS`。
+  - Bug（已修复）：
+    1. 初版 `_sync_manual_usage` 对已是 `ZoneInfo` 实例的 `config.timezone` 再次调用 `ZoneInfo(...)` 抛出 `TypeError`；已兼容字符串与 `ZoneInfo`，并补充单行 `TokenUsage` 异常隔离。
+    2. 初版年度胶囊点击处理误写了未定义变量名；已修正并收敛至 `selectUsagePeriod`。
+    3. `all_time` 查询补齐 `ts < today_end_utc` 截止边界，与返回 `end` 一致。
+  - Bug：除此之外本轮未发现已证实 bug。
+  - 验证：`.venv/bin/python -m pytest -q` **274 passed**（新增 `manual_usage.jsonl` 补录/让位去重/修改/删除及 `year`/`all` 跨年与全历史统计、API、偏好与 CLI 测试）；Node VM JS 语法检查与 `git diff --check` 通过。
 
 ## 已知限制
 

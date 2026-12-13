@@ -79,6 +79,10 @@ def test_inbox_and_organize_defaults_and_validation(tmp_path):
     assert config.values["organize"]["enabled"] is False
     assert config.values["sources"]["dsh"] is True
     assert config.values["dsh"]["root"] == "~/.dsh/sessions"
+    assert config.values["sources"]["antigravity"] is True
+    assert config.values["sources"]["magpie"] is True
+    assert config.values["antigravity"]["roots"] == ["~/.gemini/antigravity", "~/.gemini/antigravity-cli"]
+    assert config.values["magpie"]["usage_file"] == "~/.config/magpie/usage.jsonl"
     path = config.root / "config.toml"
     assert path.exists()
 
@@ -89,6 +93,8 @@ def test_inbox_and_organize_defaults_and_validation(tmp_path):
     ('watch_dirs = ["inbox"]', 'watch_dirs = ["inbox", 1]'),
     ('[organize]\nenabled = false', '[organize]\nenabled = "yes"'),
     ('[dsh]\nroot = "~/.dsh/sessions"', '[dsh]\nroot = "relative"'),
+    ('[magpie]\nusage_file = "~/.config/magpie/usage.jsonl"', '[magpie]\nusage_file = "relative.jsonl"'),
+    ('roots = ["~/.gemini/antigravity", "~/.gemini/antigravity-cli"]', 'roots = ["relative"]'),
 ])
 def test_inbox_and_organize_config_validation(tmp_path, old, new):
     root = tmp_path / "data"

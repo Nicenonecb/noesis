@@ -1,6 +1,6 @@
 """Loopback-only todo board. Requests need the per-launch token, so other sites cannot drive it."""
 
-from datetime import datetime
+from datetime import date, datetime
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
 import re
@@ -15,6 +15,8 @@ from urllib.parse import parse_qs, urlsplit
 
 from .config import ConfigError
 from .files import atomic_write
+from .goal import check_goal, create_goal, goal_path, load_goal
+from .routine import check_routine, create_routine, read_routine, routine_path
 from .runtime import file_lock
 from .projects import resolve_project
 from .todo import STATUSES, TAGS, change_todo, read_todos
@@ -126,7 +128,8 @@ class Board:
 
     def save_prefs(self, changes):
         """Interface choices live in the data dir: the app's loopback origin changes port every launch."""
-        checks = {'lang': lambda v: v in ('zh', 'en'), 'view': lambda v: v in ('todo', 'daily', 'usage', 'settings'),
+        checks = {'lang': lambda v: v in ('zh', 'en'),
+                  'view': lambda v: v in ('goal', 'routine', 'todo', 'daily', 'usage', 'settings'),
                   'usage_period': lambda v: v in PERIODS,
                   'folded': lambda v: isinstance(v, list) and set(v) <= set(GROUPS),
                   'expanded': lambda v: isinstance(v, list) and len(v) <= 500
@@ -179,6 +182,29 @@ class Board:
                 result = self.usage(parse_qs(parsed.query))
             elif route == ('POST', '/api/usage/sync'):
                 result = self.usage(parse_qs(parsed.query), force_sync=True)
+            elif route == ('GET', '/api/goal'):
+                result = load_goal(self.config)
+            elif route == ('POST', '/api/goal/check'):
+                result = check_goal(self.config, **{key: data.get(key) for key in ('line', 'done', 'version')})
+            elif route == ('POST', '/api/goal/create'):
+                result = create_goal(self.config)
+            elif route == ('POST', '/api/goal/open'):
+                if not goal_path(self.config).is_file():
+                    raise ConfigError('目标文件不存在，请先创建。')
+                subprocess.run(['open', '-t', str(goal_path(self.config))], check=True, timeout=10)
+                result = {'status': 'opened'}
+            elif route == ('GET', '/api/routine'):
+                anchor = parse_qs(parsed.query).get('date', [''])[0]
+                result = read_routine(self.config, date.fromisoformat(anchor) if anchor else None)
+            elif route == ('POST', '/api/routine/check'):
+                result = check_routine(self.config, day=data.get('date'), title=data.get('title'), done=data.get('done'))
+            elif route == ('POST', '/api/routine/create'):
+                result = create_routine(self.config)
+            elif route == ('POST', '/api/routine/open'):
+                if not routine_path(self.config).is_file():
+                    raise ConfigError('作息文件不存在，请先创建。')
+                subprocess.run(['open', '-t', str(routine_path(self.config))], check=True, timeout=10)
+                result = {'status': 'opened'}
             elif route == ('POST', '/api/todos'):
                 result = change_todo(self.config, 'create', **data)
             elif method == 'PATCH' and parsed.path.startswith('/api/todos/'):

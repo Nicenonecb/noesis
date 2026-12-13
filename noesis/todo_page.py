@@ -8,9 +8,9 @@ PAGE = r'''<!doctype html>
 <title>NOESIS</title>
 <style>
 :root {
-  --text: #1f2329; --text-2: #646a73; --text-3: #8f959e; --line: #dee0e3; --line-2: #eff0f1;
-  --bg: #ffffff; --bg-hover: #f5f6f7; --bg-side: #f5f6f7; --blue: #3370ff; --blue-bg: #e1eaff;
-  --red: #d83931; --orange: #ff8800; --yellow: #dc9b04; --gray: #8f959e; --green: #34c724;
+  --text: #1f2329; --text-2: #646a73; --text-3: #8f959e; --line: #e5e7eb; --line-2: #eff0f2;
+  --bg: #ffffff; --bg-hover: #f5f6f7; --bg-side: #f7f7f8; --blue: #3370ff; --blue-bg: #eef3ff;
+  --red: #d83931; --orange: #ff8800; --yellow: #dc9b04; --gray: #8f959e; --green: #22b14c;
   --row: 42px;
 }
 * { box-sizing: border-box; scrollbar-width: none; }
@@ -19,18 +19,22 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: var(--bg); c
   font: 13px/1.5 -apple-system, "PingFang SC", "Helvetica Neue", "Microsoft YaHei", sans-serif; }
 button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
 .app { display: flex; height: 100vh; }
-.side { width: 208px; flex: none; background: var(--bg-side); border-right: 1px solid var(--line); padding: 16px 8px 12px;
+.side { width: 208px; flex: none; background: var(--bg-side); border-right: 1px solid rgba(15,23,42,.07); padding: 16px 10px 12px;
   display: flex; flex-direction: column; gap: 2px; }
-.brand { font-size: 15px; font-weight: 600; padding: 2px 10px 18px; letter-spacing: .5px; }
-.brand small { color: var(--text-3); font-weight: 400; margin-left: 6px; font-size: 12px; letter-spacing: 0; }
-.nav { display: flex; align-items: center; gap: 10px; width: 100%; height: 36px; padding: 0 10px; border-radius: 6px; text-align: left; }
-.nav svg { width: 16px; height: 16px; flex: none; stroke: currentColor; fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-.nav:hover { background: #e9eaec; }
-.nav.active { background: var(--blue-bg); color: var(--blue); font-weight: 500; }
-.nav .badge { margin-left: auto; min-width: 20px; padding: 0 6px; border-radius: 9px; line-height: 18px; text-align: center;
-  color: var(--text-2); background: rgba(31,35,41,.06); font-size: 11px; font-weight: 400; font-variant-numeric: tabular-nums; }
+.brand { font-size: 14.5px; font-weight: 600; padding: 2px 10px 14px; letter-spacing: .3px; color: #16181d; }
+.brand small { color: var(--text-3); font-weight: 400; margin-left: 6px; font-size: 11.5px; letter-spacing: 0; }
+.nav { display: flex; align-items: center; gap: 9px; width: 100%; height: 34px; padding: 0 10px; border-radius: 8px; text-align: left;
+  color: #373c46; transition: background .12s, color .12s; }
+.nav svg { width: 15px; height: 15px; flex: none; stroke: currentColor; fill: none; stroke-width: 1.55; stroke-linecap: round; stroke-linejoin: round; opacity: .78; }
+.nav:hover { background: rgba(15,23,42,.045); color: #16181d; }
+.nav.active { background: rgba(15,23,42,.075); color: #16181d; font-weight: 500; }
+.nav.active svg { opacity: 1; }
+.nav .badge { margin-left: auto; padding: 0 4px; border-radius: 6px; line-height: 18px; text-align: right;
+  color: var(--text-3); background: transparent; font-size: 11.5px; font-weight: 400; font-variant-numeric: tabular-nums; }
 .nav .badge:empty { display: none; }
-.nav.active .badge { color: var(--blue); background: rgba(51,112,255,.12); }
+.nav.active .badge { color: #525866; background: transparent; }
+body.docked-side .side { width: 100%; border-right: 0; }
+body.docked-side main { display: none; }
 /* Inside the Dock app the page runs under a transparent title bar: leave room for the window buttons. */
 .native .side { padding-top: 46px; }
 .side .bottom { margin-top: auto; }
@@ -450,15 +454,16 @@ body.dragging .data:not(.drop-inside) .cell.editable:hover { box-shadow: none; }
 .u-tip-mrow { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 11.5px; }
 .u-tip-mrow > span:last-child { white-space: nowrap; flex: none; }
 .u-tip-mname { display: flex; align-items: center; gap: 5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.side-sep { margin: 12px 10px 4px; padding-top: 10px; border-top: 1px solid var(--line); font-size: 11px; color: var(--text-3);
-  letter-spacing: .4px; display: flex; align-items: center; justify-content: space-between; }
-.nav .wb-dot { margin-left: auto; width: 8px; height: 8px; border-radius: 50%; flex: none; display: none; }
-.nav .wb-dot.running { display: inline-block; background: var(--blue); box-shadow: 0 0 0 3px rgba(51,112,255,.18); animation: wbPulse 1.4s ease-in-out infinite; }
-.nav .wb-dot.waiting { display: inline-block; background: var(--orange); box-shadow: 0 0 0 3px rgba(255,136,0,.18); }
-.nav .wb-dot.done { display: inline-block; background: var(--green); box-shadow: 0 0 0 3px rgba(52,199,36,.2); }
-.nav .wb-key { margin-left: auto; font-size: 11px; color: var(--text-3); opacity: .7; font-variant-numeric: tabular-nums; }
+.side-sep { margin: 12px 10px 4px; padding-top: 11px; border-top: 1px solid rgba(15,23,42,.06); font-size: 11px; color: var(--text-3);
+  letter-spacing: .3px; display: flex; align-items: center; justify-content: space-between; }
+.nav .wb-dot { margin-left: auto; width: 7px; height: 7px; border-radius: 50%; flex: none; display: none; }
+.nav .wb-dot.running { display: inline-block; background: #4a7cff; box-shadow: 0 0 0 2px rgba(74,124,255,.16); animation: wbPulse 1.6s ease-in-out infinite; }
+.nav .wb-dot.waiting { display: inline-block; background: #e68a00; box-shadow: 0 0 0 2px rgba(230,138,0,.15); }
+.nav .wb-dot.done { display: inline-block; background: var(--green); box-shadow: 0 0 0 2px rgba(34,177,76,.16); }
+.nav .wb-key { margin-left: auto; font-size: 11px; color: var(--text-3); opacity: 0; transition: opacity .15s; font-variant-numeric: tabular-nums; }
+.nav:hover .wb-key { opacity: .5; }
 .nav .wb-dot.running ~ .wb-key, .nav .wb-dot.waiting ~ .wb-key, .nav .wb-dot.done ~ .wb-key { margin-left: 6px; }
-@keyframes wbPulse { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.25); opacity: .55; } }
+@keyframes wbPulse { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.2); opacity: .5; } }
 .wb-dock-wrap { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; padding: 32px; background: #fafbfc; }
 .wb-dock-card { width: 100%; max-width: 520px; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 24px;
   display: flex; flex-direction: column; gap: 14px; }
@@ -2988,6 +2993,9 @@ window.noesisDockState = payload => {
   const activeTool = wbActiveToolView();
   if (activeTool && !document.getElementById('view-tool').hidden) renderToolView(activeTool);
   if (!document.getElementById('view-settings').hidden) renderWorkbenchSettings();
+};
+window.noesisDockedMode = payload => {
+  document.body.classList.toggle('docked-side', Boolean(payload && payload.collapsed));
 };
 window.noesisShortcut = payload => {
   if (payload && payload.target) location.hash = payload.target;

@@ -55,3 +55,12 @@
 - macOS 窗口贴合依赖系统「辅助功能」权限，且无法与 macOS 原生绿色全屏模式同时使用（建议使用最大化窗口铺满屏幕）。
 - 桌面 GUI 辅助粘贴（`pasteToApp`）依赖目标应用当前处于打开状态且焦点可接受粘贴，建议保持默认「仅填入不自动回车」以防发错对话上下文。
 - 修改源码后需重新运行 `scripts/install.sh` 更新 `~/Applications/NOESIS.app` 与 `~/NOESIS/bin/noesis.pyz`。
+
+## 实机反馈迭代：磁吸双向联动与克制侧边栏样式（2026-12-14）
+
+- **磁吸双向联动（`noesis/todo_app.swift`）**：
+  - 切入 AI 工具并成功定位窗口后，NOESIS 自动收窄为 `208px` 独立侧边栏窗口（记忆原大窗宽度），与右侧官方 App 保持 `6px` 呼吸间距且**零重叠**，彻底消除拖动 NOESIS 时遮挡右侧窗口的问题。
+  - 引入原生 `AXObserver` 监听目标窗口的 `kAXMovedNotification` / `kAXResizedNotification` 并配合双向防回环守卫：拖右侧工具标题栏时 NOESIS 侧边栏实时跟随，拉伸高度/宽度时自动同步；监听 `NSWorkspace.didActivateApplicationNotification`，切回右侧工具时 NOESIS 侧边栏自动 `orderFrontRegardless()` 同步浮起且不抢键盘焦点；切回待办/日报/协同派发时原地展开回完整宽窗。
+- **侧边栏视觉精简（`noesis/todo_page.py`）**：
+  - 统一侧边栏为柔和中性灰（`#f7f7f8`）与轻量中性选中态，移除突兀的高饱和蓝色块与灰底胶囊徽标；快捷键提示 `⌘0`–`⌘4` 默认隐藏、仅悬停淡入；收窄磁吸模式下隐藏右侧分隔线与主内容区，避免双层边框。
+- **审查与验证**：`swiftc -O noesis/todo_app.swift` 零警告通过，JS 语法、`git diff --check` 及 `pytest tests/test_workbench.py tests/test_todo.py` 28 passed，已通过 `scripts/install.sh` 重装并启动 `NOESIS.app`。

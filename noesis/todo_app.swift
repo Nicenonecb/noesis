@@ -9,18 +9,54 @@ final class DragStrip: NSView {
     }
 }
 
-// OS-level window docking manager: aligns official desktop apps strictly beside NOESIS's sidebar
-// using macOS Accessibility APIs. Never injects code, hooks processes, or intercepts network traffic.
+private func axObserverCallback(_ observer: AXObserver, _ element: AXUIElement, _ notification: CFString, _ refcon: UnsafeMutableRawPointer?) {
+    guard let refcon = refcon else { return }
+    let manager = Unmanaged<WindowDockManager>.fromOpaque(refcon).takeUnretainedValue()
+    manager.handleObservedNotification(notification as String)
+}
+
+// OS-level magnetic window docking manager: pairs official desktop apps seamlessly beside NOESIS's
+// collapsed sidebar using macOS Accessibility APIs with bidirectional move/resize/activation sync.
+// Never injects code, hooks processes, or intercepts network traffic.
 final class WindowDockManager {
     private(set) var activeTool: String?
+    private(set) var isCollapsedToSidebar = false
     private var activeBundleIds: [String] = []
     private var activeAppNames: [String] = []
+    private var activePid: pid_t = 0
     private var managedBundleIds: Set<String> = []
     private var managedAppNames: Set<String> = []
     private var sidebarWidth: CGFloat = 208
+    private var expandedWidth: CGFloat = 1440
+    private let dockGap: CGFloat = 6
     private var retryTimer: Timer?
     private var retryRemaining = 0
+    private var axObserver: AXObserver?
+    private var observedPid: pid_t = 0
+    private var suppressObserverUntil: CFAbsoluteTime = 0
+    private var isFollowingExternal = false
+    private weak var hostWindow: NSWindow?
+    private var activationObserver: NSObjectProtocol?
+
     var onStateChange: (([String: Any]) -> Void)?
+    var onSidebarModeChange: ((Bool) -> Void)?
+
+    init() {
+        activationObserver = NSWorkspace.shared.notificationCenter.addObserver(
+            forName: NSWorkspace.didActivateApplicationNotification,
+            object: nil,
+            queue: .main
+        ) { [weak self] note in
+            self?.handleAppActivated(note)
+        }
+    }
+
+    deinit {
+        detachObserver()
+        if let obs = activationObserver {
+            NSWorkspace.shared.notificationCenter.removeObserver(obs)
+        }
+    }
 
     func isAccessible(prompt: Bool) -> Bool {
         let key = kAXTrustedCheckOptionPrompt.takeUnretainedValue() as String
@@ -39,6 +75,12 @@ final class WindowDockManager {
         for name in appNames where !name.isEmpty { managedAppNames.insert(name) }
     }
 
+    func recordExpandedWidth(_ width: CGFloat) {
+        if !isCollapsedToSidebar && width >= 640 {
+            expandedWidth = width
+        }
+    }
+
     private func activateApp(_ app: NSRunningApplication) {
         if #available(macOS 14.0, *) {
             app.activate()
@@ -50,10 +92,14 @@ final class WindowDockManager {
     func dock(tool: String, bundleIds: [String], appNames: [String], sidebarWidth: CGFloat,
               launch: Bool, window: NSWindow) {
         cancelRetry()
+        detachObserver()
+        hostWindow = window
+        recordExpandedWidth(window.frame.width)
         activeTool = tool
         activeBundleIds = bundleIds
         activeAppNames = appNames
-        self.sidebarWidth = max(140, sidebarWidth)
+        activePid = 0
+        self.sidebarWidth = max(160, sidebarWidth)
         updateManaged(bundleIds: bundleIds, appNames: appNames)
 
         let accessible = isAccessible(prompt: false)
@@ -61,24 +107,26 @@ final class WindowDockManager {
 
         if let app = findRunningApp(bundleIds: bundleIds, appNames: appNames) {
             if !accessible {
+                expandFromSidebar(window: window)
                 app.unhide()
-                self.activateApp(app)
+                activateApp(app)
                 emit(accessible: false, docked: false, running: true, launching: false,
                      message: "needs_accessibility")
                 return
             }
-            if positionApp(app, beside: window) {
+            if engageMagneticDock(app: app, window: window) {
                 emit(accessible: true, docked: true, running: true, launching: false, message: "docked")
             } else {
-                // App may be running with no open window yet; activate and retry briefly.
+                expandFromSidebar(window: window)
                 app.unhide()
-                self.activateApp(app)
+                activateApp(app)
                 scheduleRetry(window: window, attempts: 8)
                 emit(accessible: true, docked: false, running: true, launching: true, message: "waiting_window")
             }
             return
         }
 
+        expandFromSidebar(window: window)
         guard launch else {
             emit(accessible: accessible, docked: false, running: false, launching: false, message: "not_running")
             return
@@ -99,8 +147,9 @@ final class WindowDockManager {
         }
     }
 
-    func undock(hideActive: Bool) {
+    func undock(hideActive: Bool, window: NSWindow? = nil) {
         cancelRetry()
+        detachObserver()
         if hideActive, activeTool != nil,
            let app = findRunningApp(bundleIds: activeBundleIds, appNames: activeAppNames) {
             app.hide()
@@ -108,11 +157,20 @@ final class WindowDockManager {
         activeTool = nil
         activeBundleIds = []
         activeAppNames = []
+        activePid = 0
+        if let win = window ?? hostWindow {
+            expandFromSidebar(window: win)
+        }
         emit(accessible: isAccessible(prompt: false), docked: false, running: false, launching: false,
              message: "undocked")
     }
 
     func syncGeometry(window: NSWindow) {
+        guard !isFollowingExternal else { return }
+        if !isCollapsedToSidebar {
+            recordExpandedWidth(window.frame.width)
+            return
+        }
         guard activeTool != nil, isAccessible(prompt: false),
               let app = findRunningApp(bundleIds: activeBundleIds, appNames: activeAppNames) else { return }
         _ = positionApp(app, beside: window, activate: false)
@@ -146,7 +204,7 @@ final class WindowDockManager {
         pasteboard.setString(text, forType: .string)
 
         app.unhide()
-        self.activateApp(app)
+        activateApp(app)
 
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.25) {
             self.sendKey(keyCode: 9, flags: .maskCommand) // Cmd+V
@@ -161,6 +219,150 @@ final class WindowDockManager {
                 completion(["ok": true, "autoSubmit": false])
             }
         }
+    }
+
+    func emitCurrentState(message: String) {
+        let running = activeTool != nil && findRunningApp(bundleIds: activeBundleIds, appNames: activeAppNames) != nil
+        emit(accessible: isAccessible(prompt: false), docked: isCollapsedToSidebar, running: running,
+             launching: false, message: message)
+    }
+
+    private func engageMagneticDock(app: NSRunningApplication, window: NSWindow) -> Bool {
+        collapseToSidebar(window: window)
+        guard positionApp(app, beside: window, activate: true) else {
+            expandFromSidebar(window: window)
+            return false
+        }
+        activePid = app.processIdentifier
+        attachObserver(pid: app.processIdentifier)
+        window.orderFrontRegardless()
+        return true
+    }
+
+    private func collapseToSidebar(window: NSWindow) {
+        guard !isCollapsedToSidebar else { return }
+        recordExpandedWidth(window.frame.width)
+        isFollowingExternal = true
+        defer { isFollowingExternal = false }
+        window.minSize = NSSize(width: sidebarWidth, height: 420)
+        var frame = window.frame
+        frame.size.width = sidebarWidth
+        window.setFrame(frame, display: true, animate: false)
+        isCollapsedToSidebar = true
+        onSidebarModeChange?(true)
+    }
+
+    private func expandFromSidebar(window: NSWindow) {
+        guard isCollapsedToSidebar else { return }
+        isFollowingExternal = true
+        defer { isFollowingExternal = false }
+        var frame = window.frame
+        let targetWidth = max(920, expandedWidth)
+        frame.size.width = targetWidth
+        if let visible = window.screen?.visibleFrame {
+            if frame.maxX > visible.maxX {
+                frame.origin.x = max(visible.minX, visible.maxX - targetWidth)
+            }
+            if frame.size.width > visible.width {
+                frame.size.width = visible.width
+                frame.origin.x = visible.minX
+            }
+        }
+        window.minSize = NSSize(width: 720, height: 480)
+        window.setFrame(frame, display: true, animate: false)
+        isCollapsedToSidebar = false
+        onSidebarModeChange?(false)
+    }
+
+    private func attachObserver(pid: pid_t) {
+        detachObserver()
+        var observer: AXObserver?
+        guard AXObserverCreate(pid, axObserverCallback, &observer) == .success,
+              let obs = observer else { return }
+        let appElem = AXUIElementCreateApplication(pid)
+        let refcon = Unmanaged.passUnretained(self).toOpaque()
+        let notifications = [
+            kAXMovedNotification,
+            kAXResizedNotification,
+            kAXWindowMiniaturizedNotification,
+            kAXWindowDeminiaturizedNotification,
+        ]
+        for notif in notifications {
+            AXObserverAddNotification(obs, appElem, notif as CFString, refcon)
+        }
+        CFRunLoopAddSource(CFRunLoopGetMain(), AXObserverGetRunLoopSource(obs), .defaultMode)
+        axObserver = obs
+        observedPid = pid
+    }
+
+    private func detachObserver() {
+        if let obs = axObserver {
+            CFRunLoopRemoveSource(CFRunLoopGetMain(), AXObserverGetRunLoopSource(obs), .defaultMode)
+        }
+        axObserver = nil
+        observedPid = 0
+    }
+
+    fileprivate func handleObservedNotification(_ notification: String) {
+        guard isCollapsedToSidebar, activePid > 0, let window = hostWindow else { return }
+        if CFAbsoluteTimeGetCurrent() < suppressObserverUntil { return }
+        if notification == (kAXWindowMiniaturizedNotification as String) {
+            return
+        }
+        followDockedApp(window: window)
+    }
+
+    private func handleAppActivated(_ note: Notification) {
+        guard isCollapsedToSidebar, let window = hostWindow,
+              let app = note.userInfo?[NSWorkspace.applicationUserInfoKey] as? NSRunningApplication else { return }
+        if app.processIdentifier == activePid {
+            followDockedApp(window: window)
+            // Keep NOESIS sidebar paired visibly beside the active tool without stealing keyboard focus.
+            window.orderFrontRegardless()
+        } else if app.processIdentifier == ProcessInfo.processInfo.processIdentifier {
+            if let docked = findRunningApp(bundleIds: activeBundleIds, appNames: activeAppNames), !docked.isHidden {
+                if let axWin = primaryAXWindow(for: docked.processIdentifier) {
+                    AXUIElementPerformAction(axWin, kAXRaiseAction as CFString)
+                }
+            }
+        }
+    }
+
+    private func followDockedApp(window: NSWindow) {
+        guard activePid > 0, isAccessible(prompt: false),
+              let primary = NSScreen.screens.first,
+              let axWin = primaryAXWindow(for: activePid),
+              let axRect = axWindowRect(axWin) else { return }
+
+        // Convert Quartz top-left rect back to AppKit bottom-left coordinates.
+        let appKitY = primary.frame.height - (axRect.origin.y + axRect.size.height)
+        let targetX = axRect.origin.x - sidebarWidth - dockGap
+        let targetHeight = max(420, axRect.size.height)
+        expandedWidth = max(920, sidebarWidth + dockGap + axRect.size.width)
+
+        let cur = window.frame
+        if abs(cur.origin.x - targetX) < 1.0 && abs(cur.origin.y - appKitY) < 1.0
+            && abs(cur.size.height - targetHeight) < 1.0 && abs(cur.size.width - sidebarWidth) < 1.0 {
+            return
+        }
+        isFollowingExternal = true
+        defer { isFollowingExternal = false }
+        window.setFrame(NSRect(x: targetX, y: appKitY, width: sidebarWidth, height: targetHeight),
+                        display: true, animate: false)
+    }
+
+    private func axWindowRect(_ element: AXUIElement) -> CGRect? {
+        var posRef: CFTypeRef?
+        var sizeRef: CFTypeRef?
+        guard AXUIElementCopyAttributeValue(element, kAXPositionAttribute as CFString, &posRef) == .success,
+              AXUIElementCopyAttributeValue(element, kAXSizeAttribute as CFString, &sizeRef) == .success,
+              let posVal = posRef, let sizeVal = sizeRef else { return nil }
+        var origin = CGPoint.zero
+        var size = CGSize.zero
+        guard AXValueGetValue(posVal as! AXValue, .cgPoint, &origin),
+              AXValueGetValue(sizeVal as! AXValue, .cgSize, &size),
+              size.width > 120, size.height > 120 else { return nil }
+        return CGRect(origin: origin, size: size)
     }
 
     private func restorePasteboard(_ previous: String?, expected: String) {
@@ -204,7 +406,7 @@ final class WindowDockManager {
                               message: "needs_accessibility")
                     return
                 }
-                if self.positionApp(app, beside: window) {
+                if self.engageMagneticDock(app: app, window: window) {
                     self.cancelRetry()
                     self.emit(accessible: true, docked: true, running: true, launching: false, message: "docked")
                     return
@@ -217,11 +419,6 @@ final class WindowDockManager {
                           launching: false, message: "window_timeout")
             }
         }
-    }
-
-    func emitCurrentState(message: String) {
-        let running = activeTool != nil && findRunningApp(bundleIds: activeBundleIds, appNames: activeAppNames) != nil
-        emit(accessible: isAccessible(prompt: false), docked: false, running: running, launching: false, message: message)
     }
 
     private func emit(accessible: Bool, docked: Bool, running: Bool, launching: Bool, message: String) {
@@ -288,9 +485,9 @@ final class WindowDockManager {
         // Quartz/Accessibility origin is top-left of the primary screen (NSScreen.screens[0]).
         guard let primary = NSScreen.screens.first else { return nil }
         let frame = window.frame
-        let x = frame.origin.x + sidebarWidth
-        let width = max(360, frame.size.width - sidebarWidth)
-        let height = max(300, frame.size.height)
+        let x = frame.origin.x + sidebarWidth + dockGap
+        let width = max(560, expandedWidth - sidebarWidth - dockGap)
+        let height = max(420, frame.size.height)
         let y = primary.frame.height - (frame.origin.y + frame.size.height)
         return CGRect(x: x, y: y, width: width, height: height)
     }
@@ -330,7 +527,8 @@ final class WindowDockManager {
         app.unhide()
         guard let target = primaryAXWindow(for: app.processIdentifier) else { return false }
 
-        // Unminimize if needed before setting position/size.
+        suppressObserverUntil = CFAbsoluteTimeGetCurrent() + 0.16
+
         var minRef: CFTypeRef?
         if AXUIElementCopyAttributeValue(target, kAXMinimizedAttribute as CFString, &minRef) == .success,
            let minimized = minRef as? Bool, minimized {
@@ -350,14 +548,14 @@ final class WindowDockManager {
         }
         AXUIElementPerformAction(target, kAXRaiseAction as CFString)
         if activate {
-            self.activateApp(app)
+            activateApp(app)
         }
         return true
     }
 }
 
 // Dock app for the todo board, daily logs and unified AI workbench.
-// The Python CLI owns data and serving; this window hosts the page and aligns docked desktop tools.
+// The Python CLI owns data and serving; this window hosts the page and magnetically pairs docked tools.
 final class TodoApp: NSObject, NSApplicationDelegate, NSWindowDelegate, WKNavigationDelegate, WKUIDelegate, WKScriptMessageHandler {
     private var window: NSWindow?
     private var webView: WKWebView?
@@ -377,6 +575,13 @@ final class TodoApp: NSObject, NSApplicationDelegate, NSWindowDelegate, WKNaviga
         dockManager.onStateChange = { [weak self] payload in
             self?.pushJS("window.noesisDockState", payload: payload)
         }
+        dockManager.onSidebarModeChange = { [weak self] collapsed in
+            guard let self = self else { return }
+            self.pushJS("window.noesisDockedMode", payload: ["collapsed": collapsed])
+            if collapsed {
+                self.setSidebarDragArea()
+            }
+        }
         let configuration = WKWebViewConfiguration()
         configuration.userContentController.add(self, name: "noesis")
         let view = WKWebView(frame: .zero, configuration: configuration)
@@ -394,7 +599,7 @@ final class TodoApp: NSObject, NSApplicationDelegate, NSWindowDelegate, WKNaviga
         // The page paints right up to the window edge, so the sidebar and header share one colour with the title bar.
         window.titlebarAppearsTransparent = true
         window.titleVisibility = .hidden
-        window.backgroundColor = .white
+        window.backgroundColor = NSColor(calibratedRed: 0.968, green: 0.968, blue: 0.973, alpha: 1.0)
         let container = NSView()
         view.frame = container.bounds
         view.autoresizingMask = [.width, .height]
@@ -460,7 +665,17 @@ final class TodoApp: NSObject, NSApplicationDelegate, NSWindowDelegate, WKNaviga
         }
     }
 
+    private func setSidebarDragArea() {
+        guard let view = window?.contentView else { return }
+        // In collapsed magnetic sidebar mode, leave traffic lights clickable and let the top header drag both windows.
+        dragStrip.frame = NSRect(x: 72, y: view.bounds.height - 68, width: max(40, view.bounds.width - 72), height: 68)
+    }
+
     private func setDragArea(width: Double, height: Double) {
+        if dockManager.isCollapsedToSidebar {
+            setSidebarDragArea()
+            return
+        }
         guard let view = window?.contentView else { return }
         // Before the page reports its header, only the title bar band itself drags.
         let w = width > 0 ? CGFloat(width) : view.bounds.width
@@ -475,7 +690,10 @@ final class TodoApp: NSObject, NSApplicationDelegate, NSWindowDelegate, WKNaviga
     }
 
     func windowDidResize(_ notification: Notification) {
-        if let window = window { dockManager.syncGeometry(window: window) }
+        if let window = window {
+            dockManager.syncGeometry(window: window)
+            if dockManager.isCollapsedToSidebar { setSidebarDragArea() }
+        }
     }
 
     func windowDidEndLiveResize(_ notification: Notification) {
@@ -547,7 +765,7 @@ final class TodoApp: NSObject, NSApplicationDelegate, NSWindowDelegate, WKNaviga
     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool { true }
 
     func applicationWillTerminate(_ notification: Notification) {
-        dockManager.undock(hideActive: false)
+        dockManager.undock(hideActive: false, window: window)
         let process = server
         server = nil
         process?.terminate()
@@ -609,7 +827,7 @@ final class TodoApp: NSObject, NSApplicationDelegate, NSWindowDelegate, WKNaviga
                              sidebarWidth: sw, launch: launch, window: window)
         case "undock":
             let hideActive = body["hideActive"] as? Bool ?? true
-            dockManager.undock(hideActive: hideActive)
+            dockManager.undock(hideActive: hideActive, window: window)
         case "resyncDock":
             dockManager.resync(window: window)
         case "checkAccessibility":

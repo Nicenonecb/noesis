@@ -96,6 +96,13 @@ max_input_chars = 60000
 max_events = 240
 max_tokens = 32768
 request_timeout = 180
+
+[workbench]
+cli_timeout = 600
+antigravity_cli = ""
+codex_cli = ""
+claude_cli = ""
+dsh_cli = ""
 '''
 
 GOALS_TEMPLATE = '''# 晨报目标模板；只采用 active: true 的目标。
@@ -212,6 +219,8 @@ def load_config(override: str | Path | None = None) -> Config:
         raise ConfigError('organize.max_tags 范围：1–8。')
     if len(values['capture']['watch_dirs']) > 8:
         raise ConfigError('capture.watch_dirs 最多 8 个目录。')
+    if not 10 <= values['workbench']['cli_timeout'] <= 3600:
+        raise ConfigError('workbench.cli_timeout 范围：10–3600 秒。')
     try:
         for pattern in values['browser']['blacklist_url_regex']:
             re.compile(pattern)
